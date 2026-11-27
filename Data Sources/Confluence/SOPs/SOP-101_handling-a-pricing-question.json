@@ -1,0 +1,59 @@
+{
+  "id": "880107",
+  "type": "page",
+  "status": "current",
+  "title": "SOP-101 Handling a drug pricing question",
+  "space": {
+    "key": "CCOPS",
+    "name": "Contact Center Operations"
+  },
+  "history": {
+    "createdBy": {
+      "displayName": "Kim Osei"
+    },
+    "createdDate": "2025-11-20T10:00:00.000Z"
+  },
+  "version": {
+    "number": 7,
+    "by": {
+      "displayName": "Kim Osei"
+    },
+    "when": "2026-11-03T16:20:00.000Z"
+  },
+  "ancestors": [
+    {
+      "title": "Contact Center Operations Home"
+    },
+    {
+      "title": "Pharmacy SOPs"
+    }
+  ],
+  "metadata": {
+    "labels": {
+      "results": [
+        {
+          "name": "pharmacy"
+        },
+        {
+          "name": "pricing"
+        },
+        {
+          "name": "sop"
+        }
+      ]
+    }
+  },
+  "restrictions": {
+    "read": []
+  },
+  "body": {
+    "storage": {
+      "representation": "storage",
+      "file": "SOP-101_handling-a-pricing-question.xhtml"
+    }
+  },
+  "_links": {
+    "webui": "/spaces/CCOPS/pages/880107/handling-a-pricing-question",
+    "base": "https://confluence.example.com"
+  }
+}

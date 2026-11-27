@@ -1,0 +1,303 @@
+{
+  "@odata.context": "https://sharepoint.example.com/sites/PlanDocuments/_api/v2.0/$metadata#drives('Rate-and-Copay-Tables')/items",
+  "library": "Rate-and-Copay-Tables",
+  "value": [
+    {
+      "id": "01F1D80CDB0DBFADED26A9AF85892891",
+      "name": "Rx_Copay_Table_2026_All_Plans.xlsx",
+      "webUrl": "https://sharepoint.example.com/sites/PlanDocuments/Rate-and-Copay-Tables/Rx_Copay_Table_2026_All_Plans.xlsx",
+      "createdBy": {
+        "user": {
+          "displayName": "Kim Osei"
+        }
+      },
+      "createdDateTime": "2025-12-01T09:00:00Z",
+      "lastModifiedBy": {
+        "user": {
+          "displayName": "Kim Osei"
+        }
+      },
+      "lastModifiedDateTime": "2026-01-10T15:30:00Z",
+      "listItem": {
+        "contentType": {
+          "name": "Rate table"
+        },
+        "fields": {
+          "Owner": "Pharmacy Operations",
+          "ReviewDate": "2027-01-10",
+          "PlanYear": "2026",
+          "Plans": [
+            "GOLD-HMO",
+            "SILVER-PPO",
+            "RX-PDP"
+          ],
+          "States": [],
+          "Language": "en",
+          "Audience": "Internal",
+          "Status": "Published"
+        }
+      },
+      "permissions": [
+        {
+          "grantedToV2": {
+            "group": {
+              "displayName": "Plan Documents Readers"
+            }
+          },
+          "roles": [
+            "read"
+          ]
+        },
+        {
+          "grantedToV2": {
+            "group": {
+              "displayName": "Advocates"
+            }
+          },
+          "roles": [
+            "read"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "017A503F50A68302161B26B22A0C6558",
+      "name": "Rx_Copay_Table_2026_FINAL_v2_copy.xlsx",
+      "webUrl": "https://sharepoint.example.com/sites/PlanDocuments/Rate-and-Copay-Tables/Rx_Copay_Table_2026_FINAL_v2_copy.xlsx",
+      "createdBy": {
+        "user": {
+          "displayName": "Jordan Lee"
+        }
+      },
+      "createdDateTime": "2026-02-03T09:00:00Z",
+      "lastModifiedBy": {
+        "user": {
+          "displayName": "Jordan Lee"
+        }
+      },
+      "lastModifiedDateTime": "2026-02-03T15:30:00Z",
+      "listItem": {
+        "contentType": {
+          "name": "Rate table"
+        },
+        "fields": {
+          "Owner": "",
+          "ReviewDate": "",
+          "PlanYear": "2026",
+          "Plans": [],
+          "States": [],
+          "Language": "en",
+          "Audience": "Internal",
+          "Status": "Published"
+        }
+      },
+      "permissions": [
+        {
+          "grantedToV2": {
+            "group": {
+              "displayName": "Plan Documents Readers"
+            }
+          },
+          "roles": [
+            "read"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "01B910EB58CB70CEFEC005E47B4C5A70",
+      "name": "Rx_Copay_Table_2027_All_Plans.xlsx",
+      "webUrl": "https://sharepoint.example.com/sites/PlanDocuments/Rate-and-Copay-Tables/Rx_Copay_Table_2027_All_Plans.xlsx",
+      "createdBy": {
+        "user": {
+          "displayName": "Kim Osei"
+        }
+      },
+      "createdDateTime": "2026-10-05T09:00:00Z",
+      "lastModifiedBy": {
+        "user": {
+          "displayName": "Kim Osei"
+        }
+      },
+      "lastModifiedDateTime": "2026-11-02T15:30:00Z",
+      "listItem": {
+        "contentType": {
+          "name": "Rate table"
+        },
+        "fields": {
+          "Owner": "Pharmacy Operations",
+          "ReviewDate": "2028-01-10",
+          "PlanYear": "2027",
+          "Plans": [
+            "GOLD-HMO",
+            "SILVER-PPO",
+            "RX-PDP"
+          ],
+          "States": [],
+          "Language": "en",
+          "Audience": "Internal",
+          "Status": "Published",
+          "EffectiveDate": "2027-01-01"
+        }
+      },
+      "permissions": [
+        {
+          "grantedToV2": {
+            "group": {
+              "displayName": "Plan Documents Readers"
+            }
+          },
+          "roles": [
+            "read"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "019ABA63A41368AD9A7169A47C55417F",
+      "name": "OTC_Allowance_by_Plan_and_State_2027.xlsx",
+      "webUrl": "https://sharepoint.example.com/sites/PlanDocuments/Rate-and-Copay-Tables/OTC_Allowance_by_Plan_and_State_2027.xlsx",
+      "createdBy": {
+        "user": {
+          "displayName": "Priya Natarajan"
+        }
+      },
+      "createdDateTime": "2026-09-20T09:00:00Z",
+      "lastModifiedBy": {
+        "user": {
+          "displayName": "Priya Natarajan"
+        }
+      },
+      "lastModifiedDateTime": "2026-10-15T15:30:00Z",
+      "listItem": {
+        "contentType": {
+          "name": "Rate table"
+        },
+        "fields": {
+          "Owner": "Benefits Content Team",
+          "ReviewDate": "2027-10-01",
+          "PlanYear": "2027",
+          "Plans": [
+            "GOLD-HMO",
+            "SILVER-PPO",
+            "RX-PDP"
+          ],
+          "States": [
+            "FL",
+            "TX",
+            "AZ"
+          ],
+          "Language": "en",
+          "Audience": "Internal",
+          "Status": "Published",
+          "EffectiveDate": "2027-01-01"
+        }
+      },
+      "permissions": [
+        {
+          "grantedToV2": {
+            "group": {
+              "displayName": "Plan Documents Readers"
+            }
+          },
+          "roles": [
+            "read"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "01E12E74ECB3F07D922088FDB640B1B4",
+      "name": "Dental_Vision_Allowances_2027.csv",
+      "webUrl": "https://sharepoint.example.com/sites/PlanDocuments/Rate-and-Copay-Tables/Dental_Vision_Allowances_2027.csv",
+      "createdBy": {
+        "user": {
+          "displayName": "Priya Natarajan"
+        }
+      },
+      "createdDateTime": "2026-09-22T09:00:00Z",
+      "lastModifiedBy": {
+        "user": {
+          "displayName": "Priya Natarajan"
+        }
+      },
+      "lastModifiedDateTime": "2026-09-22T15:30:00Z",
+      "listItem": {
+        "contentType": {
+          "name": "Rate table"
+        },
+        "fields": {
+          "Owner": "Benefits Content Team",
+          "ReviewDate": "2027-10-01",
+          "PlanYear": "2027",
+          "Plans": [
+            "GOLD-HMO",
+            "SILVER-PPO",
+            "RX-PDP"
+          ],
+          "States": [],
+          "Language": "en",
+          "Audience": "Internal",
+          "Status": "Published",
+          "EffectiveDate": "2027-01-01"
+        }
+      },
+      "permissions": [
+        {
+          "grantedToV2": {
+            "group": {
+              "displayName": "Plan Documents Readers"
+            }
+          },
+          "roles": [
+            "read"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "012E72ACA011CED8B21EE6400B467C84",
+      "name": "Legacy_Copay_Grid_2023.pdf",
+      "webUrl": "https://sharepoint.example.com/sites/PlanDocuments/Rate-and-Copay-Tables/Legacy_Copay_Grid_2023.pdf",
+      "createdBy": {
+        "user": {
+          "displayName": "Scanner Service"
+        }
+      },
+      "createdDateTime": "2023-02-14T09:00:00Z",
+      "lastModifiedBy": {
+        "user": {
+          "displayName": "Scanner Service"
+        }
+      },
+      "lastModifiedDateTime": "2023-02-14T15:30:00Z",
+      "listItem": {
+        "contentType": {
+          "name": "Document"
+        },
+        "fields": {
+          "Owner": "",
+          "ReviewDate": "",
+          "PlanYear": "2023",
+          "Plans": [],
+          "States": [],
+          "Language": "en",
+          "Audience": "Internal",
+          "Status": "Published"
+        }
+      },
+      "permissions": [
+        {
+          "grantedToV2": {
+            "group": {
+              "displayName": "Plan Documents Readers"
+            }
+          },
+          "roles": [
+            "read"
+          ]
+        }
+      ]
+    }
+  ]
+}

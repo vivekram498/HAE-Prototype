@@ -1,0 +1,281 @@
+{
+  "@odata.context": "https://sharepoint.example.com/sites/PlanDocuments/_api/v2.0/$metadata#drives('Legal-Disclaimers-and-Compliance-Letters')/items",
+  "library": "Legal-Disclaimers-and-Compliance-Letters",
+  "value": [
+    {
+      "id": "019BCB3E307F585D78A2914EEA8A09C7",
+      "name": "Pricing_Disclaimer_and_Copay_Notice_2027.docx",
+      "webUrl": "https://sharepoint.example.com/sites/PlanDocuments/Legal-Disclaimers-and-Compliance-Letters/Pricing_Disclaimer_and_Copay_Notice_2027.docx",
+      "createdBy": {
+        "user": {
+          "displayName": "Morgan Blake"
+        }
+      },
+      "createdDateTime": "2026-10-20T09:00:00Z",
+      "lastModifiedBy": {
+        "user": {
+          "displayName": "Morgan Blake"
+        }
+      },
+      "lastModifiedDateTime": "2026-11-05T15:30:00Z",
+      "listItem": {
+        "contentType": {
+          "name": "Verbatim script"
+        },
+        "fields": {
+          "Owner": "Contact Center Compliance",
+          "ReviewDate": "2027-11-05",
+          "PlanYear": "2027",
+          "Plans": [
+            "GOLD-HMO"
+          ],
+          "States": [],
+          "Language": "en;es",
+          "Audience": "Advocate",
+          "Status": "Published",
+          "EffectiveDate": "2027-01-01",
+          "LegalApprover": "Morgan Blake"
+        }
+      },
+      "permissions": [
+        {
+          "grantedToV2": {
+            "group": {
+              "displayName": "Plan Documents Readers"
+            }
+          },
+          "roles": [
+            "read"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "01AECABCD9AAA05DD6311E0E2CCBC310",
+      "name": "Pricing_Disclaimer_2025_SUPERSEDED.docx",
+      "webUrl": "https://sharepoint.example.com/sites/PlanDocuments/Legal-Disclaimers-and-Compliance-Letters/Pricing_Disclaimer_2025_SUPERSEDED.docx",
+      "createdBy": {
+        "user": {
+          "displayName": "Morgan Blake"
+        }
+      },
+      "createdDateTime": "2024-11-01T09:00:00Z",
+      "lastModifiedBy": {
+        "user": {
+          "displayName": "Morgan Blake"
+        }
+      },
+      "lastModifiedDateTime": "2024-11-01T15:30:00Z",
+      "listItem": {
+        "contentType": {
+          "name": "Verbatim script"
+        },
+        "fields": {
+          "Owner": "Contact Center Compliance",
+          "ReviewDate": "2025-11-01",
+          "PlanYear": "2025",
+          "Plans": [],
+          "States": [],
+          "Language": "en",
+          "Audience": "Advocate",
+          "Status": "Superseded"
+        }
+      },
+      "permissions": [
+        {
+          "grantedToV2": {
+            "group": {
+              "displayName": "Plan Documents Readers"
+            }
+          },
+          "roles": [
+            "read"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "01B044EA620AE2110979000A3C6E475F",
+      "name": "Call_Recording_Disclosure_Verbatim.docx",
+      "webUrl": "https://sharepoint.example.com/sites/PlanDocuments/Legal-Disclaimers-and-Compliance-Letters/Call_Recording_Disclosure_Verbatim.docx",
+      "createdBy": {
+        "user": {
+          "displayName": "Morgan Blake"
+        }
+      },
+      "createdDateTime": "2026-01-02T09:00:00Z",
+      "lastModifiedBy": {
+        "user": {
+          "displayName": "Morgan Blake"
+        }
+      },
+      "lastModifiedDateTime": "2026-01-02T15:30:00Z",
+      "listItem": {
+        "contentType": {
+          "name": "Verbatim script"
+        },
+        "fields": {
+          "Owner": "Contact Center Compliance",
+          "ReviewDate": "2027-01-02",
+          "PlanYear": "2026",
+          "Plans": [],
+          "States": [],
+          "Language": "en",
+          "Audience": "Advocate",
+          "Status": "Published"
+        }
+      },
+      "permissions": [
+        {
+          "grantedToV2": {
+            "group": {
+              "displayName": "Plan Documents Readers"
+            }
+          },
+          "roles": [
+            "read"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "0124E4DF8B93820390A277EDE0181E22",
+      "name": "Appeal_Rights_Notice_Template.docx",
+      "webUrl": "https://sharepoint.example.com/sites/PlanDocuments/Legal-Disclaimers-and-Compliance-Letters/Appeal_Rights_Notice_Template.docx",
+      "createdBy": {
+        "user": {
+          "displayName": "Morgan Blake"
+        }
+      },
+      "createdDateTime": "2026-02-01T09:00:00Z",
+      "lastModifiedBy": {
+        "user": {
+          "displayName": "Morgan Blake"
+        }
+      },
+      "lastModifiedDateTime": "2026-02-01T15:30:00Z",
+      "listItem": {
+        "contentType": {
+          "name": "Letter template"
+        },
+        "fields": {
+          "Owner": "Contact Center Compliance",
+          "ReviewDate": "2027-02-01",
+          "PlanYear": "2026",
+          "Plans": [],
+          "States": [],
+          "Language": "en",
+          "Audience": "Member",
+          "Status": "Published"
+        }
+      },
+      "permissions": [
+        {
+          "grantedToV2": {
+            "group": {
+              "displayName": "Plan Documents Readers"
+            }
+          },
+          "roles": [
+            "read"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "0121B39513D4C63EE7C43203995526F9",
+      "name": "Annual_Notice_of_Change_2027_Gold_HMO.pdf",
+      "webUrl": "https://sharepoint.example.com/sites/PlanDocuments/Legal-Disclaimers-and-Compliance-Letters/Annual_Notice_of_Change_2027_Gold_HMO.pdf",
+      "createdBy": {
+        "user": {
+          "displayName": "Member Communications"
+        }
+      },
+      "createdDateTime": "2026-08-15T09:00:00Z",
+      "lastModifiedBy": {
+        "user": {
+          "displayName": "Member Communications"
+        }
+      },
+      "lastModifiedDateTime": "2026-09-01T15:30:00Z",
+      "listItem": {
+        "contentType": {
+          "name": "Compliance letter"
+        },
+        "fields": {
+          "Owner": "Member Communications",
+          "ReviewDate": "2027-09-01",
+          "PlanYear": "2027",
+          "Plans": [
+            "GOLD-HMO"
+          ],
+          "States": [
+            "FL",
+            "TX",
+            "AZ"
+          ],
+          "Language": "en;es",
+          "Audience": "Member",
+          "Status": "Published",
+          "EffectiveDate": "2027-01-01"
+        }
+      },
+      "permissions": [
+        {
+          "grantedToV2": {
+            "group": {
+              "displayName": "Plan Documents Readers"
+            }
+          },
+          "roles": [
+            "read"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "01F8C232822B7C194A66119C68DCAAC1",
+      "name": "Legal_Memo_Verbatim_Review_RESTRICTED.docx",
+      "webUrl": "https://sharepoint.example.com/sites/PlanDocuments/Legal-Disclaimers-and-Compliance-Letters/Legal_Memo_Verbatim_Review_RESTRICTED.docx",
+      "createdBy": {
+        "user": {
+          "displayName": "Morgan Blake"
+        }
+      },
+      "createdDateTime": "2026-11-12T09:00:00Z",
+      "lastModifiedBy": {
+        "user": {
+          "displayName": "Morgan Blake"
+        }
+      },
+      "lastModifiedDateTime": "2026-11-12T15:30:00Z",
+      "listItem": {
+        "contentType": {
+          "name": "Memo"
+        },
+        "fields": {
+          "Owner": "Legal",
+          "ReviewDate": "",
+          "PlanYear": "",
+          "Plans": [],
+          "States": [],
+          "Language": "en",
+          "Audience": "Internal",
+          "Status": "Restricted"
+        }
+      },
+      "permissions": [
+        {
+          "grantedToV2": {
+            "group": {
+              "displayName": "Legal"
+            }
+          },
+          "roles": [
+            "read"
+          ]
+        }
+      ]
+    }
+  ]
+}

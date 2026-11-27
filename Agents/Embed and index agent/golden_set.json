@@ -1,0 +1,27 @@
+{
+  "_note": "Golden questions for the staging-index recall check (recall@k). A question counts only when a unit with its intent is in staging; coverage reports the rest. Made-up questions, no PHI.",
+  "k": 5,
+  "questions": [
+    {"q": "How much does a Tier 2 generic drug cost?", "intent": "RX.COST.TIER"},
+    {"q": "What is the copay for insulin?", "intent": "RX.COST.TIER"},
+    {"q": "¿Cuánto cuesta un medicamento genérico de Nivel 2?", "intent": "RX.COST.TIER", "lang": "es"},
+    {"q": "Why is my drug cheaper at a preferred pharmacy?", "intent": "RX.COST.PRICING"},
+    {"q": "How do I refill my prescription?", "intent": "RX.REFILL.STANDARD"},
+    {"q": "Can I get an early refill before a trip?", "intent": "RX.REFILL.EARLY"},
+    {"q": "How long does mail order delivery take?", "intent": "RX.MAIL.INFO"},
+    {"q": "How do I move my prescription to mail order?", "intent": "RX.MAIL.SWITCH"},
+    {"q": "What is prior authorization?", "intent": "RX.PA.INFO"},
+    {"q": "How do I check my prior authorization status?", "intent": "RX.PA.STATUS"},
+    {"q": "How do I appeal a denied drug?", "intent": "RX.PA.APPEAL"},
+    {"q": "Does my plan cover dental cleanings?", "intent": "BEN.DENTAL"},
+    {"q": "How much do I get for glasses?", "intent": "BEN.VISION"},
+    {"q": "How much is my over-the-counter allowance?", "intent": "BEN.OTC.INFO"},
+    {"q": "Is there a program for diabetes?", "intent": "CARE.DIABETES.INFO"},
+    {"q": "Is the flu shot covered?", "intent": "CARE.VACCINES"},
+    {"q": "How do I get a new ID card?", "intent": "MEM.IDCARD"},
+    {"q": "How do I change my mailing address?", "intent": "MEM.ADDRESS"},
+    {"q": "What do I say when I open a call?", "intent": "MEM.SCRIPT.OPEN"},
+    {"q": "What changes in my plan in 2027?", "intent": "BEN.PLAN.CHANGES"},
+    {"q": "What do I do if a member says they may harm themselves?", "intent": "CARE.CRISIS"}
+  ]
+}

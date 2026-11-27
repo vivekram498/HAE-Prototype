@@ -1,0 +1,11 @@
+# Generated on first launch (Launch Prototype / run_prototype.py --fresh rebuilds all of it)
+workspace/
+ui_feed/
+inbox/
+/Storage Layer/data/
+__pycache__/
+*.pyc
+
+# OS clutter
+.DS_Store
+Thumbs.db

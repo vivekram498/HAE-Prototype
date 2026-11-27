@@ -1,0 +1,34 @@
+{
+  "result": {
+    "sys_id": "b004d507eda6d6800ffe3a9f7f7688df",
+    "number": "KB0010105",
+    "short_description": "Prescription costs FAQ (2023)",
+    "text": "\n<h2>What will I pay for my medicine?</h2>\n<p>Tier 1 generics cost $0 for a 30-day supply. Tier 2 generics cost $15 for a 30-day supply. Brand drugs may cost more depending on your plan.</p>\n<p>Disclaimer: \"Prices shown are estimates based on your plan formulary and are subject to change.\"</p>",
+    "kb_knowledge_base": {
+      "display_value": "Member Services KB",
+      "value": "68654ffba9bac699a5b3e9f0956e0b55"
+    },
+    "kb_category": {
+      "display_value": "Pharmacy > Cost",
+      "value": "1330d71704b415af7b136c1ed1aab398"
+    },
+    "workflow_state": "retired",
+    "article_type": "html",
+    "language": "en",
+    "author": {
+      "display_value": "legacy.import",
+      "value": "5ce2df985a012a457e11bbb1bb45ff60"
+    },
+    "sys_created_on": "2023-03-02 10:00:00",
+    "sys_updated_on": "2023-03-02 10:00:00",
+    "sys_updated_by": "legacy.import",
+    "valid_to": "2024-03-01",
+    "version": "1.0",
+    "meta": "",
+    "can_read_user_criteria": [
+      "Members - Public"
+    ],
+    "sys_view_count": 0,
+    "url": "https://servicenow.example.com/kb_view.do?sysparm_article=KB0010105"
+  }
+}

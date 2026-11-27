@@ -1,0 +1,59 @@
+{
+  "id": "880191",
+  "type": "page",
+  "status": "current",
+  "title": "RB-301 IVR outage: fallback to the advocate queue",
+  "space": {
+    "key": "AEPLAT",
+    "name": "Answer Engine Platform"
+  },
+  "history": {
+    "createdBy": {
+      "displayName": "Telephony Team"
+    },
+    "createdDate": "2026-02-01T10:00:00.000Z"
+  },
+  "version": {
+    "number": 4,
+    "by": {
+      "displayName": "Telephony Team"
+    },
+    "when": "2026-09-10T16:20:00.000Z"
+  },
+  "ancestors": [
+    {
+      "title": "Answer Engine Platform Home"
+    },
+    {
+      "title": "Runbooks"
+    }
+  ],
+  "metadata": {
+    "labels": {
+      "results": [
+        {
+          "name": "runbook"
+        },
+        {
+          "name": "ivr"
+        },
+        {
+          "name": "incident"
+        }
+      ]
+    }
+  },
+  "restrictions": {
+    "read": []
+  },
+  "body": {
+    "storage": {
+      "representation": "storage",
+      "file": "RB-301_ivr-outage-fallback.xhtml"
+    }
+  },
+  "_links": {
+    "webui": "/spaces/AEPLAT/pages/880191/ivr-outage-fallback",
+    "base": "https://confluence.example.com"
+  }
+}

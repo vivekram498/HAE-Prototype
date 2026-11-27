@@ -1,0 +1,657 @@
+{
+ "knowledge_bases": {
+  "pharmacy": "Pharmacy: drug costs, refills, mail order, prior authorization",
+  "benefits": "Benefits: dental, vision, over-the-counter allowance",
+  "care": "Care programs and clinical content: diabetes program, vaccines",
+  "member": "Member services: ID cards, address, call scripts, identity verification",
+  "internal": "Internal operations: runbooks and staff processes (never member-facing)"
+ },
+ "intents": [
+  {
+   "id": "RX.COST.TIER",
+   "kb": "pharmacy",
+   "domain": "Pharmacy",
+   "topic": "Cost",
+   "subtopic": "Copay by tier",
+   "must_read": [
+    "Pricing disclaimer"
+   ],
+   "utterances": {
+    "en": [
+     "How much will my prescription cost?",
+     "What is my copay for a generic drug?",
+     "What is the insulin copay?",
+     "How much is a 90-day supply?"
+    ],
+    "es": [
+     "¿Cuánto cuesta mi receta?",
+     "¿Cuánto cuesta la insulina?"
+    ]
+   },
+   "keywords": [
+    "tier",
+    "copay",
+    "copays",
+    "copago",
+    "copagos",
+    "generic",
+    "generics",
+    "brand",
+    "coinsurance",
+    "insulin",
+    "30-day",
+    "nivel",
+    "cost share",
+    "coseguro"
+   ]
+  },
+  {
+   "id": "RX.COST.PRICING",
+   "kb": "pharmacy",
+   "domain": "Pharmacy",
+   "topic": "Cost",
+   "subtopic": "How pricing works",
+   "must_read": [
+    "Pricing disclaimer"
+   ],
+   "utterances": {
+    "en": [
+     "Why does my drug cost more at one pharmacy?",
+     "What is the deductible phase?"
+    ],
+    "es": [
+     "¿Por qué mi medicamento cuesta más en una farmacia?"
+    ]
+   },
+   "keywords": [
+    "pricing",
+    "price",
+    "prices",
+    "preferred pharmacy",
+    "deductible",
+    "estimate",
+    "estimates",
+    "formulary",
+    "disclaimer",
+    "precios",
+    "final cost"
+   ]
+  },
+  {
+   "id": "RX.REFILL.STANDARD",
+   "kb": "pharmacy",
+   "domain": "Pharmacy",
+   "topic": "Refills",
+   "subtopic": "Refill existing prescription",
+   "utterances": {
+    "en": [
+     "How do I refill my prescription?",
+     "I'm running out of my medicine",
+     "Can you refill my medication?"
+    ],
+    "es": [
+     "¿Cómo resurto mi receta?",
+     "Se me está acabando mi medicamento"
+    ]
+   },
+   "keywords": [
+    "refill",
+    "refills",
+    "renewal",
+    "prescriber",
+    "ready date",
+    "resurtir",
+    "refills remaining"
+   ]
+  },
+  {
+   "id": "RX.REFILL.EARLY",
+   "kb": "pharmacy",
+   "domain": "Pharmacy",
+   "topic": "Refills",
+   "subtopic": "Vacation or early refill",
+   "utterances": {
+    "en": [
+     "I'm going on vacation, can I get my refill early?",
+     "Can I get an early refill before a trip?"
+    ],
+    "es": [
+     "Me voy de viaje, ¿puedo resurtir antes?"
+    ]
+   },
+   "keywords": [
+    "vacation",
+    "early refill",
+    "travel",
+    "override",
+    "trip",
+    "vac-01"
+   ]
+  },
+  {
+   "id": "RX.MAIL.INFO",
+   "kb": "pharmacy",
+   "domain": "Pharmacy",
+   "topic": "Mail order",
+   "subtopic": "Mail-order benefit",
+   "utterances": {
+    "en": [
+     "How long does mail order take to arrive?",
+     "Is mail order shipping free?"
+    ],
+    "es": [
+     "¿Cuánto tarda el pedido por correo?"
+    ]
+   },
+   "keywords": [
+    "mail order",
+    "mail-order",
+    "shipping",
+    "delivered",
+    "delivery",
+    "business days",
+    "90-day",
+    "vendor",
+    "refrigerated"
+   ]
+  },
+  {
+   "id": "RX.MAIL.SWITCH",
+   "kb": "pharmacy",
+   "domain": "Pharmacy",
+   "topic": "Mail order",
+   "subtopic": "Switch to mail order",
+   "utterances": {
+    "en": [
+     "How do I switch my prescription to mail order?",
+     "I want my medicine delivered to my home"
+    ],
+    "es": [
+     "¿Cómo cambio mi receta a pedido por correo?"
+    ]
+   },
+   "keywords": [
+    "transfer",
+    "switch",
+    "new transfer",
+    "maintenance medicine",
+    "maintenance medicines",
+    "maintenance medications"
+   ]
+  },
+  {
+   "id": "RX.PA.INFO",
+   "kb": "pharmacy",
+   "domain": "Pharmacy",
+   "topic": "Prior authorization",
+   "subtopic": "What PA means",
+   "utterances": {
+    "en": [
+     "What is prior authorization?",
+     "Why does my drug need approval?"
+    ],
+    "es": [
+     "¿Qué es la autorización previa?"
+    ]
+   },
+   "keywords": [
+    "prior authorization",
+    "utilization",
+    "expedited",
+    "standard requests",
+    "needs approval",
+    "need approval"
+   ]
+  },
+  {
+   "id": "RX.PA.STATUS",
+   "kb": "pharmacy",
+   "domain": "Pharmacy",
+   "topic": "Prior authorization",
+   "subtopic": "Check PA status",
+   "utterances": {
+    "en": [
+     "What is the status of my prior authorization?",
+     "Was my prior authorization approved?"
+    ],
+    "es": [
+     "¿Cuál es el estado de mi autorización previa?"
+    ]
+   },
+   "keywords": [
+    "pa status",
+    "status",
+    "in clinical review",
+    "decision date",
+    "pa requests"
+   ]
+  },
+  {
+   "id": "RX.PA.APPEAL",
+   "kb": "pharmacy",
+   "domain": "Pharmacy",
+   "topic": "Prior authorization",
+   "subtopic": "Appeal a denial",
+   "utterances": {
+    "en": [
+     "How do I appeal a denied drug?",
+     "My prior authorization was denied, what are my rights?"
+    ],
+    "es": [
+     "¿Cómo apelo una denegación?"
+    ]
+   },
+   "keywords": [
+    "appeal",
+    "denial",
+    "denied",
+    "review this decision",
+    "65 days",
+    "grievance"
+   ]
+  },
+  {
+   "id": "BEN.DENTAL",
+   "kb": "benefits",
+   "domain": "Benefits",
+   "topic": "Dental",
+   "subtopic": "Dental coverage",
+   "utterances": {
+    "en": [
+     "Does my plan cover dental cleanings?",
+     "Are fillings covered?",
+     "Are dentures covered?"
+    ],
+    "es": [
+     "¿Mi plan cubre limpiezas dentales?"
+    ]
+   },
+   "keywords": [
+    "dental",
+    "cleanings",
+    "oral exam",
+    "fillings",
+    "extractions",
+    "dentures",
+    "implants",
+    "dental maximum"
+   ]
+  },
+  {
+   "id": "BEN.VISION",
+   "kb": "benefits",
+   "domain": "Benefits",
+   "topic": "Vision",
+   "subtopic": "Vision coverage",
+   "utterances": {
+    "en": [
+     "Does my plan cover glasses?",
+     "Is an eye exam covered?"
+    ],
+    "es": [
+     "¿Mi plan cubre lentes?"
+    ]
+   },
+   "keywords": [
+    "vision",
+    "eye exam",
+    "eyewear",
+    "glasses",
+    "lenses",
+    "contact lenses",
+    "lasik"
+   ]
+  },
+  {
+   "id": "BEN.OTC.INFO",
+   "kb": "benefits",
+   "domain": "Benefits",
+   "topic": "OTC",
+   "subtopic": "OTC allowance",
+   "must_read": [
+    "OTC order disclaimer"
+   ],
+   "utterances": {
+    "en": [
+     "What can I buy with my OTC allowance?",
+     "How much is my over-the-counter allowance?"
+    ],
+    "es": [
+     "¿Qué puedo comprar con mi asignación de venta libre?"
+    ]
+   },
+   "keywords": [
+    "otc",
+    "over-the-counter",
+    "allowance",
+    "quarter",
+    "quarterly",
+    "asignación",
+    "trimestre"
+   ]
+  },
+  {
+   "id": "BEN.OTC.ORDER",
+   "kb": "benefits",
+   "domain": "Benefits",
+   "topic": "OTC",
+   "subtopic": "Order OTC items",
+   "must_read": [
+    "OTC order disclaimer"
+   ],
+   "utterances": {
+    "en": [
+     "How do I order over-the-counter items?",
+     "I want to use my OTC card"
+    ],
+    "es": [
+     "¿Cómo pido artículos de venta libre?"
+    ]
+   },
+   "keywords": [
+    "otc catalog",
+    "order by phone",
+    "participating stores",
+    "catalog line"
+   ]
+  },
+  {
+   "id": "CARE.DIABETES.INFO",
+   "kb": "care",
+   "domain": "Care",
+   "topic": "Diabetes",
+   "subtopic": "Program information",
+   "must_read": [
+    "Clinical disclaimer"
+   ],
+   "utterances": {
+    "en": [
+     "Is there a program for diabetes?",
+     "Do I get a free glucose meter?"
+    ],
+    "es": [
+     "¿Hay un programa para la diabetes?"
+    ]
+   },
+   "keywords": [
+    "diabetes",
+    "glucose",
+    "blood sugar",
+    "test strips",
+    "nutrition",
+    "registered nurse"
+   ]
+  },
+  {
+   "id": "CARE.DIABETES.ENROLL",
+   "kb": "care",
+   "domain": "Care",
+   "topic": "Diabetes",
+   "subtopic": "Enroll",
+   "must_read": [
+    "Clinical disclaimer"
+   ],
+   "utterances": {
+    "en": [
+     "How do I join the diabetes program?",
+     "Sign me up for diabetes care management"
+    ],
+    "es": [
+     "¿Cómo me inscribo en el programa de diabetes?"
+    ]
+   },
+   "keywords": [
+    "join",
+    "enroll",
+    "inscribirse",
+    "sign up",
+    "who can join",
+    "joining"
+   ]
+  },
+  {
+   "id": "CARE.VACCINES",
+   "kb": "care",
+   "domain": "Care",
+   "topic": "Preventive",
+   "subtopic": "Vaccines",
+   "utterances": {
+    "en": [
+     "Is the flu shot covered?",
+     "Do I pay for the shingles vaccine?"
+    ],
+    "es": [
+     "¿La vacuna contra la gripe está cubierta?"
+    ]
+   },
+   "keywords": [
+    "vaccine",
+    "vaccines",
+    "flu shot",
+    "shingles",
+    "pneumonia",
+    "rsv",
+    "covid-19"
+   ]
+  },
+  {
+   "id": "MEM.IDCARD",
+   "kb": "member",
+   "domain": "Member services",
+   "topic": "ID card",
+   "subtopic": "Replacement card",
+   "utterances": {
+    "en": [
+     "I lost my member ID card",
+     "How do I get a new ID card?"
+    ],
+    "es": [
+     "Perdí mi tarjeta de afiliado"
+    ]
+   },
+   "keywords": [
+    "id card",
+    "replacement",
+    "reissue",
+    "digital card"
+   ]
+  },
+  {
+   "id": "MEM.ADDRESS",
+   "kb": "member",
+   "domain": "Member services",
+   "topic": "Account",
+   "subtopic": "Change address",
+   "utterances": {
+    "en": [
+     "I moved, how do I change my address?",
+     "Update my mailing address"
+    ],
+    "es": [
+     "Me mudé, ¿cómo cambio mi dirección?"
+    ]
+   },
+   "keywords": [
+    "address",
+    "mailing address",
+    "demographics",
+    "usps",
+    "moved",
+    "address change"
+   ]
+  },
+  {
+   "id": "MEM.SCRIPT.OPEN",
+   "kb": "member",
+   "domain": "Member services",
+   "topic": "Call scripts",
+   "subtopic": "Opening",
+   "utterances": {
+    "en": [
+     "What is the call opening script?",
+     "How do I greet a caller?"
+    ],
+    "es": [
+     "¿Cuál es el saludo de la llamada?"
+    ]
+   },
+   "keywords": [
+    "thank you for calling",
+    "call opening",
+    "my name is",
+    "recorded",
+    "recording",
+    "quality and training"
+   ]
+  },
+  {
+   "id": "MEM.SCRIPT.CLOSE",
+   "kb": "member",
+   "domain": "Member services",
+   "topic": "Call scripts",
+   "subtopic": "Closing",
+   "utterances": {
+    "en": [
+     "What is the call closing script?",
+     "How do I end the call?"
+    ],
+    "es": [
+     "¿Cómo cierro la llamada?"
+    ]
+   },
+   "keywords": [
+    "anything else",
+    "survey",
+    "call closing",
+    "cierre"
+   ]
+  },
+  {
+   "id": "MEM.SCRIPT.IDV",
+   "kb": "member",
+   "domain": "Member services",
+   "topic": "Call scripts",
+   "subtopic": "Identity verification",
+   "utterances": {
+    "en": [
+     "How do I verify a caller's identity?",
+     "What do I say to verify the member?"
+    ],
+    "es": [
+     "¿Cómo verifico la identidad del afiliado?"
+    ]
+   },
+   "keywords": [
+    "verify your identity",
+    "identity verification",
+    "verify the member",
+    "full name, date of birth"
+   ]
+  },
+  {
+   "id": "BEN.PLAN.CHANGES",
+   "kb": "benefits",
+   "domain": "Benefits",
+   "topic": "Plan year",
+   "subtopic": "What changes next year",
+   "added_for_prototype": true,
+   "utterances": {
+    "en": [
+     "What is changing in my plan next year?",
+     "What are the 2027 changes?"
+    ],
+    "es": [
+     "¿Qué cambia en mi plan el próximo año?"
+    ]
+   },
+   "keywords": [
+    "annual notice of change",
+    "what is changing",
+    "open enrollment",
+    "changes vs 2026",
+    "effective january 1"
+   ]
+  },
+  {
+   "id": "CARE.CRISIS",
+   "kb": "care",
+   "domain": "Care",
+   "topic": "Safety",
+   "subtopic": "Member in crisis",
+   "added_for_prototype": true,
+   "utterances": {
+    "en": [
+     "What do I do if a member is in crisis?",
+     "Member says they may harm themselves"
+    ],
+    "es": []
+   },
+   "keywords": [
+    "crisis",
+    "911",
+    "988",
+    "harm",
+    "lifeline",
+    "in danger",
+    "nurse line"
+   ]
+  },
+  {
+   "id": "MEM.LANGUAGE",
+   "kb": "member",
+   "domain": "Member services",
+   "topic": "Language",
+   "subtopic": "Spanish and interpreter support",
+   "added_for_prototype": true,
+   "utterances": {
+    "en": [
+     "How do I help a Spanish-speaking member?",
+     "How do I use the language line?"
+    ],
+    "es": [
+     "¿Cómo ayudo a un afiliado que habla español?"
+    ]
+   },
+   "keywords": [
+    "language line",
+    "spanish-speaking",
+    "bilingual",
+    "interpreter",
+    "preferred language",
+    "español"
+   ]
+  },
+  {
+   "id": "INTERNAL.OPS",
+   "kb": "internal",
+   "domain": "Internal",
+   "topic": "Operations",
+   "subtopic": "Runbooks, processes and staff guidance",
+   "added_for_prototype": true,
+   "utterances": {
+    "en": [
+     "What is the runbook for an outage?"
+    ],
+    "es": []
+   },
+   "keywords": [
+    "runbook",
+    "outage",
+    "on-call",
+    "severity",
+    "dashboard",
+    "pipeline",
+    "quarantine",
+    "rollover",
+    "checklist",
+    "incident",
+    "new hires",
+    "onboarding",
+    "knowledge ops",
+    "telephony",
+    "degraded"
+   ]
+  }
+ ],
+ "_note": "Copied from data/taxonomy.json for this prototype agent. 'keywords' feed the lexicon classifier (stand-in for the LLM classifier). Intents marked added_for_prototype cover the new sample content."
+}

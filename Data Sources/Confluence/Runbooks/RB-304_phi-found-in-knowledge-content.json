@@ -1,0 +1,62 @@
+{
+  "id": "880212",
+  "type": "page",
+  "status": "current",
+  "title": "RB-304 PHI found in knowledge content",
+  "space": {
+    "key": "AEPLAT",
+    "name": "Answer Engine Platform"
+  },
+  "history": {
+    "createdBy": {
+      "displayName": "Privacy Office"
+    },
+    "createdDate": "2026-11-01T10:00:00.000Z"
+  },
+  "version": {
+    "number": 1,
+    "by": {
+      "displayName": "Privacy Office"
+    },
+    "when": "2026-11-01T16:20:00.000Z"
+  },
+  "ancestors": [
+    {
+      "title": "Answer Engine Platform Home"
+    },
+    {
+      "title": "Runbooks"
+    }
+  ],
+  "metadata": {
+    "labels": {
+      "results": [
+        {
+          "name": "runbook"
+        },
+        {
+          "name": "privacy"
+        },
+        {
+          "name": "phi"
+        },
+        {
+          "name": "incident"
+        }
+      ]
+    }
+  },
+  "restrictions": {
+    "read": []
+  },
+  "body": {
+    "storage": {
+      "representation": "storage",
+      "file": "RB-304_phi-found-in-knowledge-content.xhtml"
+    }
+  },
+  "_links": {
+    "webui": "/spaces/AEPLAT/pages/880212/phi-found-in-knowledge-content",
+    "base": "https://confluence.example.com"
+  }
+}

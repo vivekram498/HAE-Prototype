@@ -1,0 +1,34 @@
+{
+  "result": {
+    "sys_id": "feef9534fc87a66206d0a76d64656429",
+    "number": "KB0030305",
+    "short_description": "Call closing and survey notice",
+    "text": "\n<h2>Call closing</h2><p>Verbatim (Legal): \"Is there anything else I can help you with today? Thank you for being a Sample Health Plan member. You may receive a short survey about this call.\"</p>\n<h2>ES: Cierre de llamada</h2><p>Verbatim (Legal): \"¿Hay algo más en lo que pueda ayudarle hoy? Gracias por ser afiliado de Sample Health Plan. Es posible que reciba una breve encuesta sobre esta llamada.\"</p>",
+    "kb_knowledge_base": {
+      "display_value": "Contact Center Script Library",
+      "value": "657f4732045ede9e267bb73f574c7380"
+    },
+    "kb_category": {
+      "display_value": "Scripts > Opening and closing",
+      "value": "dd1683ccbbd1af52ec08c3aca83ff70e"
+    },
+    "workflow_state": "published",
+    "article_type": "html",
+    "language": "en",
+    "author": {
+      "display_value": "Contact Center Compliance",
+      "value": "cbd7ce161f347d6ab497a23d65498ab4"
+    },
+    "sys_created_on": "2025-12-15 09:00:00",
+    "sys_updated_on": "2026-01-02 09:00:00",
+    "sys_updated_by": "contact.center.compliance",
+    "valid_to": "2027-01-02",
+    "version": "1.0",
+    "meta": "",
+    "can_read_user_criteria": [
+      "Advocates"
+    ],
+    "sys_view_count": 0,
+    "url": "https://servicenow.example.com/kb_view.do?sysparm_article=KB0030305"
+  }
+}

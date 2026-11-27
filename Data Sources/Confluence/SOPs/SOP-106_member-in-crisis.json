@@ -1,0 +1,59 @@
+{
+  "id": "880142",
+  "type": "page",
+  "status": "current",
+  "title": "SOP-106 Member in crisis or at risk of harm",
+  "space": {
+    "key": "CCOPS",
+    "name": "Contact Center Operations"
+  },
+  "history": {
+    "createdBy": {
+      "displayName": "Dr. Lena Ruiz"
+    },
+    "createdDate": "2026-07-15T10:00:00.000Z"
+  },
+  "version": {
+    "number": 2,
+    "by": {
+      "displayName": "Dr. Lena Ruiz"
+    },
+    "when": "2026-07-15T16:20:00.000Z"
+  },
+  "ancestors": [
+    {
+      "title": "Contact Center Operations Home"
+    },
+    {
+      "title": "Clinical SOPs"
+    }
+  ],
+  "metadata": {
+    "labels": {
+      "results": [
+        {
+          "name": "clinical"
+        },
+        {
+          "name": "crisis"
+        },
+        {
+          "name": "sop"
+        }
+      ]
+    }
+  },
+  "restrictions": {
+    "read": []
+  },
+  "body": {
+    "storage": {
+      "representation": "storage",
+      "file": "SOP-106_member-in-crisis.xhtml"
+    }
+  },
+  "_links": {
+    "webui": "/spaces/CCOPS/pages/880142/member-in-crisis",
+    "base": "https://confluence.example.com"
+  }
+}

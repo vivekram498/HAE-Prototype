@@ -1,0 +1,7 @@
+<h1>Knowledge pipeline: quarantine triage</h1>
+<p>Daily, 9:00. Owner: Answer Engine Platform on-call.</p>
+<table><tbody><tr><th>Quarantine reason</th><th>Action</th></tr>
+<tr><td>parse_failed</td><td>Open the file; if corrupt, ask the owner to re-upload. Close after the next run succeeds.</td></tr>
+<tr><td>phi_low_confidence</td><td>Assign to the privacy reviewer queue.</td></tr>
+<tr><td>injection_suspected</td><td>Assign to security review; do not release until cleared.</td></tr>
+<tr><td>conflict_of_authority</td><td>Route to the content owner named in the taxonomy.</td></tr></tbody></table>

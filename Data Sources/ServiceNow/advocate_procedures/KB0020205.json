@@ -1,0 +1,34 @@
+{
+  "result": {
+    "sys_id": "a2bd079af7bba34b58e0f769ff236e2f",
+    "number": "KB0020205",
+    "short_description": "Order a replacement ID card",
+    "text": "\n<h2>Replacement ID card</h2>\n<ol><li>Verify identity.</li><li>Confirm the mailing address on file.</li><li>Order in <strong>Member > ID card > Reissue</strong>. Cards arrive in 7 to 10 days.</li>\n<li>Tell the member they can show the digital card in the app right away.</li></ol>",
+    "kb_knowledge_base": {
+      "display_value": "Advocate Knowledge",
+      "value": "bfb4c25f9d60ab55d64c4968036af3a9"
+    },
+    "kb_category": {
+      "display_value": "Member > ID cards",
+      "value": "f1408d9251eb68ec133dd4296932147a"
+    },
+    "workflow_state": "published",
+    "article_type": "html",
+    "language": "en",
+    "author": {
+      "display_value": "Pat Rivera",
+      "value": "0e683621a66f3d78b96d963c27fe177a"
+    },
+    "sys_created_on": "2024-05-02 09:00:00",
+    "sys_updated_on": "2024-05-02 09:00:00",
+    "sys_updated_by": "pat.rivera",
+    "valid_to": "",
+    "version": "1.0",
+    "meta": "",
+    "can_read_user_criteria": [
+      "Advocates"
+    ],
+    "sys_view_count": 0,
+    "url": "https://servicenow.example.com/kb_view.do?sysparm_article=KB0020205"
+  }
+}

@@ -1,0 +1,59 @@
+{
+  "id": "880170",
+  "type": "page",
+  "status": "current",
+  "title": "FAQ-204 Preventive vaccines",
+  "space": {
+    "key": "CCOPS",
+    "name": "Contact Center Operations"
+  },
+  "history": {
+    "createdBy": {
+      "displayName": "Dr. Lena Ruiz"
+    },
+    "createdDate": "2025-09-02T10:00:00.000Z"
+  },
+  "version": {
+    "number": 1,
+    "by": {
+      "displayName": "Dr. Lena Ruiz"
+    },
+    "when": "2025-09-02T16:20:00.000Z"
+  },
+  "ancestors": [
+    {
+      "title": "Contact Center Operations Home"
+    },
+    {
+      "title": "FAQs"
+    }
+  ],
+  "metadata": {
+    "labels": {
+      "results": [
+        {
+          "name": "vaccines"
+        },
+        {
+          "name": "clinical"
+        },
+        {
+          "name": "faq"
+        }
+      ]
+    }
+  },
+  "restrictions": {
+    "read": []
+  },
+  "body": {
+    "storage": {
+      "representation": "storage",
+      "file": "FAQ-204_vaccines-faq.xhtml"
+    }
+  },
+  "_links": {
+    "webui": "/spaces/CCOPS/pages/880170/vaccines-faq",
+    "base": "https://confluence.example.com"
+  }
+}

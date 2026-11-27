@@ -1,0 +1,59 @@
+{
+  "id": "880121",
+  "type": "page",
+  "status": "current",
+  "title": "SOP-103 Processing an address change",
+  "space": {
+    "key": "CCOPS",
+    "name": "Contact Center Operations"
+  },
+  "history": {
+    "createdBy": {
+      "displayName": "Pat Rivera"
+    },
+    "createdDate": "2026-04-01T10:00:00.000Z"
+  },
+  "version": {
+    "number": 1,
+    "by": {
+      "displayName": "Pat Rivera"
+    },
+    "when": "2026-04-01T16:20:00.000Z"
+  },
+  "ancestors": [
+    {
+      "title": "Contact Center Operations Home"
+    },
+    {
+      "title": "Member Services SOPs"
+    }
+  ],
+  "metadata": {
+    "labels": {
+      "results": [
+        {
+          "name": "member-services"
+        },
+        {
+          "name": "address"
+        },
+        {
+          "name": "sop"
+        }
+      ]
+    }
+  },
+  "restrictions": {
+    "read": []
+  },
+  "body": {
+    "storage": {
+      "representation": "storage",
+      "file": "SOP-103_processing-an-address-change.xhtml"
+    }
+  },
+  "_links": {
+    "webui": "/spaces/CCOPS/pages/880121/processing-an-address-change",
+    "base": "https://confluence.example.com"
+  }
+}

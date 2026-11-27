@@ -1,0 +1,34 @@
+{
+  "result": {
+    "sys_id": "b3ae747e3f5ab408d04ff13fed06eada",
+    "number": "KB0010102",
+    "short_description": "How mail-order pharmacy works",
+    "text": "\n<h2>Mail-order pharmacy</h2>\n<p>Members can get up to a 90-day supply of maintenance medicines delivered to their home. Standard shipping is free. Orders usually arrive within 5 to 7 business days after the prescription is approved. Refrigerated medicines ship in insulated packaging.</p>\n<h3>Cost</h3><p>A 90-day mail-order supply costs 2 times the 30-day copay for Tiers 1 to 3.</p>\n<h3>How to start</h3><ol><li>Ask the doctor to send a new 90-day prescription to the mail-order pharmacy, or</li><li>Transfer an existing prescription online, in the app, or by calling Member Services.</li></ol>\n<p>TODO: confirm Q1 shipping times with vendor (Kim)</p>",
+    "kb_knowledge_base": {
+      "display_value": "Member Services KB",
+      "value": "68654ffba9bac699a5b3e9f0956e0b55"
+    },
+    "kb_category": {
+      "display_value": "Pharmacy > Mail order",
+      "value": "3d20a2a4eceb9ddbbac3ded298de05b8"
+    },
+    "workflow_state": "published",
+    "article_type": "html",
+    "language": "en",
+    "author": {
+      "display_value": "Pat Rivera",
+      "value": "0e683621a66f3d78b96d963c27fe177a"
+    },
+    "sys_created_on": "2025-11-14 09:00:00",
+    "sys_updated_on": "2026-02-03 10:15:44",
+    "sys_updated_by": "pat.rivera",
+    "valid_to": "2027-02-01",
+    "version": "1.0",
+    "meta": "mail order, 90-day, shipping",
+    "can_read_user_criteria": [
+      "Members - Public"
+    ],
+    "sys_view_count": 0,
+    "url": "https://servicenow.example.com/kb_view.do?sysparm_article=KB0010102"
+  }
+}

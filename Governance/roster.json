@@ -1,0 +1,15 @@
+{
+  "_note": "Fictional reviewers for the prototype. Roles map to gates. 'name' is used only for the segregation-of-duties check against document owners and editors; decisions are recorded by user ID.",
+  "users": [
+    {"user_id": "U-KR1", "name": "Sam Okafor", "roles": ["knowledge_reviewer"]},
+    {"user_id": "U-KR2", "name": "Jordan Lee", "roles": ["knowledge_reviewer", "author"]},
+    {"user_id": "U-KR3", "name": "Avery Diaz", "roles": ["knowledge_reviewer"]},
+    {"user_id": "U-LG1", "name": "Morgan Blake", "roles": ["legal"]},
+    {"user_id": "U-LG2", "name": "Riley Chen", "roles": ["legal"]},
+    {"user_id": "U-CL1", "name": "Dr. Lena Ruiz", "roles": ["clinical"]},
+    {"user_id": "U-CL2", "name": "Dr. Ade Mensah", "roles": ["clinical"]},
+    {"user_id": "U-CO1", "name": "Kim Osei", "roles": ["content_owner"]},
+    {"user_id": "U-CO2", "name": "Priya Natarajan", "roles": ["content_owner"]},
+    {"user_id": "U-KO1", "name": "Taylor Brooks", "roles": ["knowledge_ops"]}
+  ]
+}

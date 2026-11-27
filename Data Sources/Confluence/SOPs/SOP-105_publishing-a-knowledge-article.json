@@ -1,0 +1,59 @@
+{
+  "id": "880135",
+  "type": "page",
+  "status": "current",
+  "title": "SOP-105 Publishing a knowledge article (Knowledge Ops)",
+  "space": {
+    "key": "KOPS",
+    "name": "Knowledge Operations"
+  },
+  "history": {
+    "createdBy": {
+      "displayName": "Jordan Lee"
+    },
+    "createdDate": "2026-06-10T10:00:00.000Z"
+  },
+  "version": {
+    "number": 5,
+    "by": {
+      "displayName": "Jordan Lee"
+    },
+    "when": "2026-10-01T16:20:00.000Z"
+  },
+  "ancestors": [
+    {
+      "title": "Knowledge Operations Home"
+    },
+    {
+      "title": "Knowledge Ops Processes"
+    }
+  ],
+  "metadata": {
+    "labels": {
+      "results": [
+        {
+          "name": "knowledge-ops"
+        },
+        {
+          "name": "governance"
+        },
+        {
+          "name": "internal"
+        }
+      ]
+    }
+  },
+  "restrictions": {
+    "read": []
+  },
+  "body": {
+    "storage": {
+      "representation": "storage",
+      "file": "SOP-105_publishing-a-knowledge-article.xhtml"
+    }
+  },
+  "_links": {
+    "webui": "/spaces/KOPS/pages/880135/publishing-a-knowledge-article",
+    "base": "https://confluence.example.com"
+  }
+}

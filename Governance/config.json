@@ -1,0 +1,8 @@
+{
+  "storage_layer": "../Storage Layer",
+  "workspace": "workspace",
+  "ui_feed": "ui_feed",
+  "inbox": "inbox",
+  "as_of": null,
+  "ui_api": {"host": "127.0.0.1", "port": 8765}
+}

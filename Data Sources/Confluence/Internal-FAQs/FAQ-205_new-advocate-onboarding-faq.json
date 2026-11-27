@@ -1,0 +1,63 @@
+{
+  "id": "880177",
+  "type": "page",
+  "status": "current",
+  "title": "FAQ-205 New advocate onboarding FAQ",
+  "space": {
+    "key": "CCOPS",
+    "name": "Contact Center Operations"
+  },
+  "history": {
+    "createdBy": {
+      "displayName": "Pat Rivera"
+    },
+    "createdDate": "2026-03-01T10:00:00.000Z"
+  },
+  "version": {
+    "number": 6,
+    "by": {
+      "displayName": "Pat Rivera"
+    },
+    "when": "2026-08-19T16:20:00.000Z"
+  },
+  "ancestors": [
+    {
+      "title": "Contact Center Operations Home"
+    },
+    {
+      "title": "FAQs"
+    }
+  ],
+  "metadata": {
+    "labels": {
+      "results": [
+        {
+          "name": "onboarding"
+        },
+        {
+          "name": "internal"
+        },
+        {
+          "name": "hr"
+        }
+      ]
+    }
+  },
+  "restrictions": {
+    "read": [
+      {
+        "group": "contact-center-staff"
+      }
+    ]
+  },
+  "body": {
+    "storage": {
+      "representation": "storage",
+      "file": "FAQ-205_new-advocate-onboarding-faq.xhtml"
+    }
+  },
+  "_links": {
+    "webui": "/spaces/CCOPS/pages/880177/new-advocate-onboarding-faq",
+    "base": "https://confluence.example.com"
+  }
+}

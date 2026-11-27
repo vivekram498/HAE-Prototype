@@ -1,0 +1,59 @@
+{
+  "id": "880219",
+  "type": "page",
+  "status": "current",
+  "title": "RB-305 Plan-year rollover checklist (1 January)",
+  "space": {
+    "key": "AEPLAT",
+    "name": "Answer Engine Platform"
+  },
+  "history": {
+    "createdBy": {
+      "displayName": "Jordan Lee"
+    },
+    "createdDate": "2025-11-25T10:00:00.000Z"
+  },
+  "version": {
+    "number": 9,
+    "by": {
+      "displayName": "Jordan Lee"
+    },
+    "when": "2026-11-24T16:20:00.000Z"
+  },
+  "ancestors": [
+    {
+      "title": "Answer Engine Platform Home"
+    },
+    {
+      "title": "Runbooks"
+    }
+  ],
+  "metadata": {
+    "labels": {
+      "results": [
+        {
+          "name": "runbook"
+        },
+        {
+          "name": "plan-year"
+        },
+        {
+          "name": "release"
+        }
+      ]
+    }
+  },
+  "restrictions": {
+    "read": []
+  },
+  "body": {
+    "storage": {
+      "representation": "storage",
+      "file": "RB-305_plan-year-rollover-checklist.xhtml"
+    }
+  },
+  "_links": {
+    "webui": "/spaces/AEPLAT/pages/880219/plan-year-rollover-checklist",
+    "base": "https://confluence.example.com"
+  }
+}

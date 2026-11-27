@@ -1,0 +1,6 @@
+<h1>IVR outage: fallback to the advocate queue</h1>
+<ac:structured-macro ac:name="info"><ac:rich-text-body><p>Severity 1 · Owner: Telephony On-call · Last tested 2026-09-10</p></ac:rich-text-body></ac:structured-macro>
+<ol><li>Confirm the outage on the telephony dashboard (two or more failed health checks in 5 minutes).</li>
+<li>Switch the main number routing to <code>AGENT_QUEUE_ALL</code>.</li>
+<li>Turn on the outage message: "We're having technical issues. Please stay on the line for the next available advocate."</li>
+<li>Tell the contact-center floor leads in #cc-floor.</li><li>When the IVR recovers, switch back and post a summary.</li></ol>

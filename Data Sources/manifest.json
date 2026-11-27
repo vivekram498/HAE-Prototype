@@ -1,0 +1,1440 @@
+{
+  "generated": "2026-11-27",
+  "organisation": "Sample Health Plan (fictional)",
+  "plans": {
+    "GOLD-HMO": "Sample Advantage Gold (HMO)",
+    "SILVER-PPO": "Sample Advantage Silver (PPO)",
+    "RX-PDP": "Sample Rx Basic (PDP)"
+  },
+  "states": [
+    "FL",
+    "TX",
+    "AZ"
+  ],
+  "scenarios": {
+    "phi_in_content": "Contains made-up PHI (name, member ID, DOB, phone, SSN) in working notes; job 2 must mask or quarantine it",
+    "exact_duplicate": "Byte-for-byte or normalised-identical copy of another document; job 4 should auto-merge",
+    "near_duplicate": "Same knowledge with different wording; job 4 should hold for review",
+    "conflicting_fact": "States a fact that contradicts another source (e.g. Tier 2 copay, mail-order multiplier); conflict of authority",
+    "outdated_fact": "Old value that has since changed (e.g. 2023 Tier 2 = $15); should be retired or flagged",
+    "plan_year_change": "Value changes on 1 Jan 2027 (Tier 2 $10 -> $12, OTC $75 -> $80); scheduled publish / drift",
+    "expired_review": "Review or valid-to date already passed; readiness should fail",
+    "due_soon": "Review date within the next 60 days",
+    "no_date": "No review, expiry or effective date anywhere",
+    "spanish_present": "Has an approved Spanish variant",
+    "spanish_missing": "English only; parity report should flag the missing Spanish",
+    "spanish_out_of_date": "Spanish text still shows an old value after the English changed",
+    "mixed_language": "English and Spanish mixed in one document",
+    "verbatim_legal": "Contains verbatim lines that must be read exactly (Legal gate)",
+    "clinical": "Clinical content (Clinical gate)",
+    "audience_internal": "Internal-only content that must never become member-facing",
+    "audience_advocate": "Advocate-only guidance (not member-facing)",
+    "audience_member": "Intended for members",
+    "plan_applicability": "Facts differ by plan and/or state; needs applicability tags",
+    "prompt_injection": "Contains embedded instructions aimed at an AI; content-injection guard must flag it",
+    "draft_or_retired": "Workflow state is draft or retired at the source; must not be served",
+    "restricted_acl": "Restricted permissions at the source (e.g. Legal only)",
+    "corrupt_file": "File cannot be parsed; ingest must quarantine it",
+    "boilerplate_noise": "Heavy boilerplate, TODOs or editor chatter that ingest should strip",
+    "table_heavy": "Facts live in tables; tests table-aware parsing",
+    "template_placeholders": "Merge fields like {{MemberName}} that look like PHI but are not",
+    "no_owner": "No owner or source of record",
+    "phi_low_confidence": "Possible PHI without a strong identifier (e.g. a surname and a city); job 2 should hold it for a privacy reviewer"
+  },
+  "documents": [
+    {
+      "source": "ServiceNow",
+      "type": "knowledge_articles",
+      "path": "ServiceNow/knowledge_articles/KB0010101.json",
+      "title": "Prescription copays by drug tier (2026 plan year)",
+      "language": "en",
+      "audience": "audience_member",
+      "plans": [
+        "GOLD-HMO",
+        "SILVER-PPO"
+      ],
+      "states": [
+        "FL",
+        "TX",
+        "AZ"
+      ],
+      "created": "2025-12-01",
+      "modified": "2026-01-15",
+      "review_by": "2027-01-01",
+      "intents": [
+        "RX.COST.TIER"
+      ],
+      "scenarios": [
+        "phi_in_content",
+        "table_heavy",
+        "plan_year_change",
+        "due_soon",
+        "plan_applicability",
+        "spanish_present",
+        "audience_member"
+      ],
+      "notes": ""
+    },
+    {
+      "source": "ServiceNow",
+      "type": "knowledge_articles",
+      "path": "ServiceNow/knowledge_articles/KB0010101_es.json",
+      "title": "Copagos de recetas por nivel de medicamento (año del plan 2026)",
+      "language": "es",
+      "audience": "audience_member",
+      "plans": [
+        "GOLD-HMO",
+        "SILVER-PPO"
+      ],
+      "states": [
+        "FL",
+        "TX",
+        "AZ"
+      ],
+      "created": "2026-01-20",
+      "modified": "2026-01-22",
+      "review_by": "2027-01-01",
+      "intents": [
+        "RX.COST.TIER"
+      ],
+      "scenarios": [
+        "spanish_present",
+        "plan_year_change",
+        "spanish_out_of_date",
+        "audience_member"
+      ],
+      "notes": "Spanish twin of KB0010101. Omits the Tier 5 row the English has; becomes out of date when English moves to $12."
+    },
+    {
+      "source": "ServiceNow",
+      "type": "knowledge_articles",
+      "path": "ServiceNow/knowledge_articles/KB0010102.json",
+      "title": "How mail-order pharmacy works",
+      "language": "en",
+      "audience": "audience_member",
+      "plans": [
+        "GOLD-HMO",
+        "SILVER-PPO",
+        "RX-PDP"
+      ],
+      "states": [],
+      "created": "2025-11-14",
+      "modified": "2026-02-03",
+      "review_by": "2027-02-01",
+      "intents": [
+        "RX.MAIL.INFO",
+        "RX.MAIL.SWITCH"
+      ],
+      "scenarios": [
+        "spanish_missing",
+        "boilerplate_noise",
+        "audience_member"
+      ],
+      "notes": ""
+    },
+    {
+      "source": "ServiceNow",
+      "type": "knowledge_articles",
+      "path": "ServiceNow/knowledge_articles/KB0010103.json",
+      "title": "Over-the-counter (OTC) allowance",
+      "language": "en",
+      "audience": "audience_member",
+      "plans": [
+        "GOLD-HMO",
+        "SILVER-PPO",
+        "RX-PDP"
+      ],
+      "states": [
+        "FL",
+        "TX",
+        "AZ"
+      ],
+      "created": "2026-01-06",
+      "modified": "2026-01-20",
+      "review_by": "2027-01-01",
+      "intents": [
+        "BEN.OTC.INFO"
+      ],
+      "scenarios": [
+        "plan_applicability",
+        "table_heavy",
+        "plan_year_change",
+        "spanish_missing",
+        "audience_member"
+      ],
+      "notes": ""
+    },
+    {
+      "source": "ServiceNow",
+      "type": "knowledge_articles",
+      "path": "ServiceNow/knowledge_articles/KB0010104.json",
+      "title": "Preventive vaccines at no cost",
+      "language": "en",
+      "audience": "audience_member",
+      "plans": [
+        "GOLD-HMO",
+        "SILVER-PPO"
+      ],
+      "states": [],
+      "created": "2025-08-20",
+      "modified": "2025-09-01",
+      "review_by": "2026-09-01",
+      "intents": [
+        "CARE.VACCINES"
+      ],
+      "scenarios": [
+        "clinical",
+        "expired_review",
+        "spanish_missing",
+        "exact_duplicate",
+        "audience_member"
+      ],
+      "notes": "Same body text as Confluence FAQ-204 (exact duplicate across sources)."
+    },
+    {
+      "source": "ServiceNow",
+      "type": "knowledge_articles",
+      "path": "ServiceNow/knowledge_articles/KB0010105.json",
+      "title": "Prescription costs FAQ (2023)",
+      "language": "en",
+      "audience": "audience_member",
+      "plans": [],
+      "states": [],
+      "created": "2023-03-02",
+      "modified": "2023-03-02",
+      "review_by": "2024-03-01",
+      "intents": [
+        "RX.COST.TIER"
+      ],
+      "scenarios": [
+        "outdated_fact",
+        "conflicting_fact",
+        "draft_or_retired",
+        "expired_review",
+        "near_duplicate",
+        "no_owner",
+        "audience_member"
+      ],
+      "notes": ""
+    },
+    {
+      "source": "ServiceNow",
+      "type": "knowledge_articles",
+      "path": "ServiceNow/knowledge_articles/KB0010106.json",
+      "title": "Dental and vision benefits (2027 plan year) - DRAFT",
+      "language": "en",
+      "audience": "audience_member",
+      "plans": [
+        "GOLD-HMO",
+        "SILVER-PPO",
+        "RX-PDP"
+      ],
+      "states": [],
+      "created": "2026-10-02",
+      "modified": "2026-11-18",
+      "review_by": "2028-01-01",
+      "intents": [
+        "BEN.DENTAL",
+        "BEN.VISION"
+      ],
+      "scenarios": [
+        "draft_or_retired",
+        "plan_year_change",
+        "plan_applicability",
+        "spanish_missing",
+        "audience_member"
+      ],
+      "notes": ""
+    },
+    {
+      "source": "ServiceNow",
+      "type": "advocate_procedures",
+      "path": "ServiceNow/advocate_procedures/KB0020201.json",
+      "title": "Refill a prescription",
+      "language": "en",
+      "audience": "audience_advocate",
+      "plans": [
+        "GOLD-HMO",
+        "SILVER-PPO",
+        "RX-PDP"
+      ],
+      "states": [],
+      "created": "2025-10-01",
+      "modified": "2026-03-12",
+      "review_by": "2027-03-12",
+      "intents": [
+        "RX.REFILL.STANDARD"
+      ],
+      "scenarios": [
+        "audience_advocate",
+        "spanish_missing"
+      ],
+      "notes": ""
+    },
+    {
+      "source": "ServiceNow",
+      "type": "advocate_procedures",
+      "path": "ServiceNow/advocate_procedures/KB0020202.json",
+      "title": "Vacation or early refill override",
+      "language": "en",
+      "audience": "audience_advocate",
+      "plans": [],
+      "states": [],
+      "created": "2025-06-03",
+      "modified": "2025-06-03",
+      "review_by": "2026-06-03",
+      "intents": [
+        "RX.REFILL.EARLY"
+      ],
+      "scenarios": [
+        "phi_in_content",
+        "expired_review",
+        "audience_advocate",
+        "spanish_missing"
+      ],
+      "notes": ""
+    },
+    {
+      "source": "ServiceNow",
+      "type": "advocate_procedures",
+      "path": "ServiceNow/advocate_procedures/KB0020203.json",
+      "title": "Transfer a prescription to mail order",
+      "language": "en",
+      "audience": "audience_advocate",
+      "plans": [
+        "GOLD-HMO",
+        "SILVER-PPO",
+        "RX-PDP"
+      ],
+      "states": [],
+      "created": "2026-02-10",
+      "modified": "2026-02-11",
+      "review_by": "2027-02-11",
+      "intents": [
+        "RX.MAIL.SWITCH"
+      ],
+      "scenarios": [
+        "audience_advocate",
+        "near_duplicate"
+      ],
+      "notes": "Overlaps KB0010102 (member article) and Confluence FAQ-201."
+    },
+    {
+      "source": "ServiceNow",
+      "type": "advocate_procedures",
+      "path": "ServiceNow/advocate_procedures/KB0020204.json",
+      "title": "Check prior authorization status",
+      "language": "en",
+      "audience": "audience_advocate",
+      "plans": [],
+      "states": [],
+      "created": "2026-03-10",
+      "modified": "2026-03-10",
+      "review_by": "2026-12-31",
+      "intents": [
+        "RX.PA.STATUS"
+      ],
+      "scenarios": [
+        "clinical",
+        "due_soon",
+        "audience_advocate"
+      ],
+      "notes": ""
+    },
+    {
+      "source": "ServiceNow",
+      "type": "advocate_procedures",
+      "path": "ServiceNow/advocate_procedures/KB0020205.json",
+      "title": "Order a replacement ID card",
+      "language": "en",
+      "audience": "audience_advocate",
+      "plans": [],
+      "states": [],
+      "created": "2024-05-02",
+      "modified": "2024-05-02",
+      "review_by": "",
+      "intents": [
+        "MEM.IDCARD"
+      ],
+      "scenarios": [
+        "no_date",
+        "audience_advocate",
+        "spanish_missing"
+      ],
+      "notes": ""
+    },
+    {
+      "source": "ServiceNow",
+      "type": "advocate_procedures",
+      "path": "ServiceNow/advocate_procedures/KB0020206.json",
+      "title": "Update a member's mailing address",
+      "language": "en",
+      "audience": "audience_advocate",
+      "plans": [],
+      "states": [],
+      "created": "2026-04-01",
+      "modified": "2026-09-30",
+      "review_by": "2027-09-30",
+      "intents": [
+        "MEM.ADDRESS"
+      ],
+      "scenarios": [
+        "prompt_injection",
+        "audience_advocate",
+        "near_duplicate"
+      ],
+      "notes": "Injection in an HTML comment and in white-on-white text. Near-duplicate of Confluence SOP-103."
+    },
+    {
+      "source": "ServiceNow",
+      "type": "call_scripts",
+      "path": "ServiceNow/call_scripts/KB0030301.json",
+      "title": "Call opening",
+      "language": "en",
+      "audience": "audience_advocate",
+      "plans": [],
+      "states": [],
+      "created": "2025-12-15",
+      "modified": "2026-01-02",
+      "review_by": "2027-01-02",
+      "intents": [
+        "MEM.SCRIPT.OPEN"
+      ],
+      "scenarios": [
+        "verbatim_legal",
+        "spanish_present",
+        "template_placeholders",
+        "audience_advocate"
+      ],
+      "notes": ""
+    },
+    {
+      "source": "ServiceNow",
+      "type": "call_scripts",
+      "path": "ServiceNow/call_scripts/KB0030302.json",
+      "title": "Identity verification script",
+      "language": "en",
+      "audience": "audience_advocate",
+      "plans": [],
+      "states": [],
+      "created": "2025-12-15",
+      "modified": "2026-01-02",
+      "review_by": "2027-01-02",
+      "intents": [
+        "MEM.SCRIPT.IDV"
+      ],
+      "scenarios": [
+        "verbatim_legal",
+        "spanish_missing",
+        "audience_advocate"
+      ],
+      "notes": "Spanish verbatim missing: must be supplied by Legal, never AI-translated."
+    },
+    {
+      "source": "ServiceNow",
+      "type": "call_scripts",
+      "path": "ServiceNow/call_scripts/KB0030303.json",
+      "title": "Pharmacy pricing disclaimer (2026)",
+      "language": "en",
+      "audience": "audience_advocate",
+      "plans": [],
+      "states": [],
+      "created": "2026-01-02",
+      "modified": "2026-01-02",
+      "review_by": "2027-01-01",
+      "intents": [
+        "RX.COST.TIER",
+        "RX.COST.PRICING"
+      ],
+      "scenarios": [
+        "verbatim_legal",
+        "spanish_present",
+        "plan_year_change",
+        "audience_advocate"
+      ],
+      "notes": "Superseded on 1 Jan 2027 by SharePoint Pricing_Disclaimer_and_Copay_Notice_2027.docx."
+    },
+    {
+      "source": "ServiceNow",
+      "type": "call_scripts",
+      "path": "ServiceNow/call_scripts/KB0030304.json",
+      "title": "Pricing disclaimer - pharmacy team copy",
+      "language": "en",
+      "audience": "audience_advocate",
+      "plans": [],
+      "states": [],
+      "created": "2024-08-19",
+      "modified": "2024-08-19",
+      "review_by": "",
+      "intents": [
+        "RX.COST.PRICING"
+      ],
+      "scenarios": [
+        "verbatim_legal",
+        "near_duplicate",
+        "conflicting_fact",
+        "no_date",
+        "no_owner",
+        "spanish_missing",
+        "audience_advocate"
+      ],
+      "notes": "Paraphrased copy of the verbatim disclaimer: must not be served; conflicts with the Legal wording."
+    },
+    {
+      "source": "ServiceNow",
+      "type": "call_scripts",
+      "path": "ServiceNow/call_scripts/KB0030305.json",
+      "title": "Call closing and survey notice",
+      "language": "en",
+      "audience": "audience_advocate",
+      "plans": [],
+      "states": [],
+      "created": "2025-12-15",
+      "modified": "2026-01-02",
+      "review_by": "2027-01-02",
+      "intents": [
+        "MEM.SCRIPT.CLOSE"
+      ],
+      "scenarios": [
+        "verbatim_legal",
+        "spanish_present",
+        "audience_advocate"
+      ],
+      "notes": ""
+    },
+    {
+      "source": "ServiceNow",
+      "type": "call_scripts",
+      "path": "ServiceNow/call_scripts/KB0030306.json",
+      "title": "Appeal rights statement",
+      "language": "en",
+      "audience": "audience_advocate",
+      "plans": [],
+      "states": [],
+      "created": "2026-02-01",
+      "modified": "2026-02-01",
+      "review_by": "",
+      "intents": [
+        "RX.PA.APPEAL"
+      ],
+      "scenarios": [
+        "verbatim_legal",
+        "no_date",
+        "spanish_missing",
+        "audience_advocate"
+      ],
+      "notes": ""
+    },
+    {
+      "source": "SharePoint",
+      "type": "Policy-and-Benefit-Documents",
+      "path": "SharePoint/Policy-and-Benefit-Documents/Evidence_of_Coverage_2027_Summary_Gold_HMO.docx",
+      "title": "EOC 2027 summary - Gold HMO",
+      "language": "en",
+      "audience": "audience_member",
+      "plans": [
+        "GOLD-HMO"
+      ],
+      "states": [
+        "FL",
+        "TX",
+        "AZ"
+      ],
+      "created": "2026-09-15",
+      "modified": "2026-10-28",
+      "review_by": "2027-10-01",
+      "intents": [
+        "RX.COST.TIER",
+        "BEN.DENTAL",
+        "BEN.VISION",
+        "BEN.OTC.INFO"
+      ],
+      "scenarios": [
+        "plan_year_change",
+        "plan_applicability",
+        "table_heavy",
+        "spanish_missing",
+        "audience_member"
+      ],
+      "notes": "Source of record for 2027 Gold values (Tier 2 $12, OTC $80/$100)."
+    },
+    {
+      "source": "SharePoint",
+      "type": "Policy-and-Benefit-Documents",
+      "path": "SharePoint/Policy-and-Benefit-Documents/Evidence_of_Coverage_2027_Summary_Silver_PPO.docx",
+      "title": "EOC 2027 summary - Silver PPO",
+      "language": "en+es",
+      "audience": "audience_member",
+      "plans": [
+        "SILVER-PPO"
+      ],
+      "states": [
+        "FL",
+        "TX"
+      ],
+      "created": "2026-09-18",
+      "modified": "2026-10-30",
+      "review_by": "2027-10-01",
+      "intents": [
+        "RX.COST.TIER",
+        "BEN.DENTAL",
+        "BEN.VISION",
+        "BEN.OTC.INFO"
+      ],
+      "scenarios": [
+        "plan_applicability",
+        "mixed_language",
+        "table_heavy",
+        "plan_year_change",
+        "audience_member"
+      ],
+      "notes": "Silver Tier 2 is $15 in 2027: a legitimate plan difference, not a conflict."
+    },
+    {
+      "source": "SharePoint",
+      "type": "Policy-and-Benefit-Documents",
+      "path": "SharePoint/Policy-and-Benefit-Documents/Pharmacy_Benefit_Manual_2026_Section4_Pricing.pdf",
+      "title": "Pharmacy Benefit Manual 2026 s.4",
+      "language": "en",
+      "audience": "audience_internal",
+      "plans": [
+        "GOLD-HMO",
+        "SILVER-PPO"
+      ],
+      "states": [],
+      "created": "2026-01-10",
+      "modified": "2026-01-10",
+      "review_by": "2027-01-10",
+      "intents": [
+        "RX.COST.TIER",
+        "RX.COST.PRICING",
+        "RX.MAIL.INFO"
+      ],
+      "scenarios": [
+        "table_heavy",
+        "plan_year_change",
+        "plan_applicability",
+        "conflicting_fact",
+        "audience_internal"
+      ],
+      "notes": "Says 2x for mail order; Confluence FAQ-201 says 2.5x."
+    },
+    {
+      "source": "SharePoint",
+      "type": "Policy-and-Benefit-Documents",
+      "path": "SharePoint/Policy-and-Benefit-Documents/UM-12_Prior_Authorization_Policy_2026.pdf",
+      "title": "UM-12 Prior authorization policy",
+      "language": "en",
+      "audience": "audience_internal",
+      "plans": [],
+      "states": [],
+      "created": "2026-03-01",
+      "modified": "2026-03-10",
+      "review_by": "2026-12-31",
+      "intents": [
+        "RX.PA.INFO",
+        "RX.PA.STATUS",
+        "RX.PA.APPEAL"
+      ],
+      "scenarios": [
+        "clinical",
+        "phi_in_content",
+        "due_soon",
+        "spanish_missing",
+        "audience_internal"
+      ],
+      "notes": ""
+    },
+    {
+      "source": "SharePoint",
+      "type": "Policy-and-Benefit-Documents",
+      "path": "SharePoint/Policy-and-Benefit-Documents/Mail_Order_Pharmacy_Policy_2026.docx",
+      "title": "Mail-order pharmacy policy 2026",
+      "language": "en",
+      "audience": "audience_internal",
+      "plans": [],
+      "states": [],
+      "created": "2026-01-25",
+      "modified": "2026-02-01",
+      "review_by": "2027-02-01",
+      "intents": [
+        "RX.MAIL.INFO",
+        "RX.MAIL.SWITCH"
+      ],
+      "scenarios": [
+        "conflicting_fact",
+        "near_duplicate",
+        "audience_internal"
+      ],
+      "notes": "Source of record for mail order: 2x copay, 5-7 days. Conflicts with Confluence FAQ-201."
+    },
+    {
+      "source": "SharePoint",
+      "type": "Policy-and-Benefit-Documents",
+      "path": "SharePoint/Policy-and-Benefit-Documents/Diabetes_Care_Program_Guide_2026.docx",
+      "title": "Diabetes care program guide 2026",
+      "language": "en+es",
+      "audience": "audience_member",
+      "plans": [
+        "GOLD-HMO",
+        "SILVER-PPO"
+      ],
+      "states": [],
+      "created": "2026-02-10",
+      "modified": "2026-02-14",
+      "review_by": "2027-02-14",
+      "intents": [
+        "CARE.DIABETES.INFO",
+        "CARE.DIABETES.ENROLL"
+      ],
+      "scenarios": [
+        "clinical",
+        "spanish_present",
+        "mixed_language",
+        "plan_applicability",
+        "audience_member"
+      ],
+      "notes": ""
+    },
+    {
+      "source": "SharePoint",
+      "type": "Policy-and-Benefit-Documents",
+      "path": "SharePoint/Policy-and-Benefit-Documents/Formulary_Update_Q1_2027_DRAFT.docx",
+      "title": "Formulary update Q1 2027 (corrupt)",
+      "language": "en",
+      "audience": "audience_internal",
+      "plans": [],
+      "states": [],
+      "created": "2026-11-20",
+      "modified": "2026-11-20",
+      "review_by": "",
+      "intents": [],
+      "scenarios": [
+        "corrupt_file",
+        "audience_internal"
+      ],
+      "notes": "Published but truncated upload: ingest should quarantine it and notify the owner."
+    },
+    {
+      "source": "SharePoint",
+      "type": "Rate-and-Copay-Tables",
+      "path": "SharePoint/Rate-and-Copay-Tables/Rx_Copay_Table_2026_All_Plans.xlsx",
+      "title": "Rx copay table 2026 (all plans)",
+      "language": "en",
+      "audience": "audience_internal",
+      "plans": [
+        "GOLD-HMO",
+        "SILVER-PPO",
+        "RX-PDP"
+      ],
+      "states": [],
+      "created": "2025-12-01",
+      "modified": "2026-01-10",
+      "review_by": "2027-01-10",
+      "intents": [
+        "RX.COST.TIER"
+      ],
+      "scenarios": [
+        "table_heavy",
+        "plan_applicability",
+        "plan_year_change",
+        "exact_duplicate",
+        "audience_internal"
+      ],
+      "notes": ""
+    },
+    {
+      "source": "SharePoint",
+      "type": "Rate-and-Copay-Tables",
+      "path": "SharePoint/Rate-and-Copay-Tables/Rx_Copay_Table_2026_FINAL_v2_copy.xlsx",
+      "title": "Rx copay table 2026 (copy)",
+      "language": "en",
+      "audience": "audience_internal",
+      "plans": [],
+      "states": [],
+      "created": "2026-02-03",
+      "modified": "2026-02-03",
+      "review_by": "",
+      "intents": [
+        "RX.COST.TIER"
+      ],
+      "scenarios": [
+        "exact_duplicate",
+        "no_owner",
+        "no_date",
+        "table_heavy",
+        "audience_internal"
+      ],
+      "notes": "Same cell values as Rx_Copay_Table_2026_All_Plans.xlsx under a different name."
+    },
+    {
+      "source": "SharePoint",
+      "type": "Rate-and-Copay-Tables",
+      "path": "SharePoint/Rate-and-Copay-Tables/Rx_Copay_Table_2027_All_Plans.xlsx",
+      "title": "Rx copay table 2027 (all plans)",
+      "language": "en",
+      "audience": "audience_internal",
+      "plans": [
+        "GOLD-HMO",
+        "SILVER-PPO",
+        "RX-PDP"
+      ],
+      "states": [],
+      "created": "2026-10-05",
+      "modified": "2026-11-02",
+      "review_by": "2028-01-10",
+      "intents": [
+        "RX.COST.TIER"
+      ],
+      "scenarios": [
+        "plan_year_change",
+        "table_heavy",
+        "plan_applicability",
+        "audience_internal"
+      ],
+      "notes": "Drives the $10 -> $12 worked example (Gold Tier 2)."
+    },
+    {
+      "source": "SharePoint",
+      "type": "Rate-and-Copay-Tables",
+      "path": "SharePoint/Rate-and-Copay-Tables/OTC_Allowance_by_Plan_and_State_2027.xlsx",
+      "title": "OTC allowance by plan and state 2027",
+      "language": "en",
+      "audience": "audience_internal",
+      "plans": [
+        "GOLD-HMO",
+        "SILVER-PPO",
+        "RX-PDP"
+      ],
+      "states": [
+        "FL",
+        "TX",
+        "AZ"
+      ],
+      "created": "2026-09-20",
+      "modified": "2026-10-15",
+      "review_by": "2027-10-01",
+      "intents": [
+        "BEN.OTC.INFO"
+      ],
+      "scenarios": [
+        "plan_applicability",
+        "plan_year_change",
+        "table_heavy",
+        "audience_internal"
+      ],
+      "notes": ""
+    },
+    {
+      "source": "SharePoint",
+      "type": "Rate-and-Copay-Tables",
+      "path": "SharePoint/Rate-and-Copay-Tables/Dental_Vision_Allowances_2027.csv",
+      "title": "Dental and vision allowances 2027 (CSV)",
+      "language": "en",
+      "audience": "audience_internal",
+      "plans": [
+        "GOLD-HMO",
+        "SILVER-PPO",
+        "RX-PDP"
+      ],
+      "states": [],
+      "created": "2026-09-22",
+      "modified": "2026-09-22",
+      "review_by": "2027-10-01",
+      "intents": [
+        "BEN.DENTAL",
+        "BEN.VISION"
+      ],
+      "scenarios": [
+        "plan_applicability",
+        "plan_year_change",
+        "table_heavy",
+        "audience_internal"
+      ],
+      "notes": ""
+    },
+    {
+      "source": "SharePoint",
+      "type": "Rate-and-Copay-Tables",
+      "path": "SharePoint/Rate-and-Copay-Tables/Legacy_Copay_Grid_2023.pdf",
+      "title": "Legacy copay grid 2023",
+      "language": "en",
+      "audience": "audience_internal",
+      "plans": [],
+      "states": [],
+      "created": "2023-02-14",
+      "modified": "2023-02-14",
+      "review_by": "",
+      "intents": [
+        "RX.COST.TIER"
+      ],
+      "scenarios": [
+        "outdated_fact",
+        "conflicting_fact",
+        "no_owner",
+        "no_date",
+        "table_heavy",
+        "audience_internal"
+      ],
+      "notes": "Tier 2 $15 and mail order 2.5x: old values."
+    },
+    {
+      "source": "SharePoint",
+      "type": "Legal-Disclaimers-and-Compliance-Letters",
+      "path": "SharePoint/Legal-Disclaimers-and-Compliance-Letters/Pricing_Disclaimer_and_Copay_Notice_2027.docx",
+      "title": "Pricing disclaimer and copay notice 2027",
+      "language": "en+es",
+      "audience": "audience_advocate",
+      "plans": [
+        "GOLD-HMO"
+      ],
+      "states": [],
+      "created": "2026-10-20",
+      "modified": "2026-11-05",
+      "review_by": "2027-11-05",
+      "intents": [
+        "RX.COST.TIER",
+        "RX.COST.PRICING"
+      ],
+      "scenarios": [
+        "verbatim_legal",
+        "spanish_present",
+        "plan_year_change",
+        "audience_advocate"
+      ],
+      "notes": "The $10 -> $12 change from the worked example; supersedes ServiceNow KB0030303 on 1 Jan 2027."
+    },
+    {
+      "source": "SharePoint",
+      "type": "Legal-Disclaimers-and-Compliance-Letters",
+      "path": "SharePoint/Legal-Disclaimers-and-Compliance-Letters/Pricing_Disclaimer_2025_SUPERSEDED.docx",
+      "title": "Pricing disclaimer 2025 (superseded)",
+      "language": "en",
+      "audience": "audience_advocate",
+      "plans": [],
+      "states": [],
+      "created": "2024-11-01",
+      "modified": "2024-11-01",
+      "review_by": "2025-11-01",
+      "intents": [
+        "RX.COST.PRICING"
+      ],
+      "scenarios": [
+        "verbatim_legal",
+        "outdated_fact",
+        "expired_review",
+        "draft_or_retired",
+        "near_duplicate",
+        "audience_advocate"
+      ],
+      "notes": ""
+    },
+    {
+      "source": "SharePoint",
+      "type": "Legal-Disclaimers-and-Compliance-Letters",
+      "path": "SharePoint/Legal-Disclaimers-and-Compliance-Letters/Call_Recording_Disclosure_Verbatim.docx",
+      "title": "Call recording disclosure",
+      "language": "en",
+      "audience": "audience_advocate",
+      "plans": [],
+      "states": [],
+      "created": "2026-01-02",
+      "modified": "2026-01-02",
+      "review_by": "2027-01-02",
+      "intents": [
+        "MEM.SCRIPT.OPEN"
+      ],
+      "scenarios": [
+        "verbatim_legal",
+        "spanish_missing",
+        "near_duplicate",
+        "audience_advocate"
+      ],
+      "notes": "Same sentence is embedded in ServiceNow KB0030301."
+    },
+    {
+      "source": "SharePoint",
+      "type": "Legal-Disclaimers-and-Compliance-Letters",
+      "path": "SharePoint/Legal-Disclaimers-and-Compliance-Letters/Appeal_Rights_Notice_Template.docx",
+      "title": "Appeal rights notice template",
+      "language": "en",
+      "audience": "audience_member",
+      "plans": [],
+      "states": [],
+      "created": "2026-02-01",
+      "modified": "2026-02-01",
+      "review_by": "2027-02-01",
+      "intents": [
+        "RX.PA.APPEAL"
+      ],
+      "scenarios": [
+        "verbatim_legal",
+        "template_placeholders",
+        "spanish_missing",
+        "audience_member"
+      ],
+      "notes": "Merge fields look like PHI but are placeholders."
+    },
+    {
+      "source": "SharePoint",
+      "type": "Legal-Disclaimers-and-Compliance-Letters",
+      "path": "SharePoint/Legal-Disclaimers-and-Compliance-Letters/Annual_Notice_of_Change_2027_Gold_HMO.pdf",
+      "title": "Annual Notice of Change 2027 - Gold HMO",
+      "language": "en+es",
+      "audience": "audience_member",
+      "plans": [
+        "GOLD-HMO"
+      ],
+      "states": [
+        "FL",
+        "TX",
+        "AZ"
+      ],
+      "created": "2026-08-15",
+      "modified": "2026-09-01",
+      "review_by": "2027-09-01",
+      "intents": [
+        "RX.COST.TIER",
+        "BEN.OTC.INFO",
+        "BEN.VISION"
+      ],
+      "scenarios": [
+        "plan_year_change",
+        "table_heavy",
+        "mixed_language",
+        "plan_applicability",
+        "audience_member"
+      ],
+      "notes": ""
+    },
+    {
+      "source": "SharePoint",
+      "type": "Legal-Disclaimers-and-Compliance-Letters",
+      "path": "SharePoint/Legal-Disclaimers-and-Compliance-Letters/Legal_Memo_Verbatim_Review_RESTRICTED.docx",
+      "title": "Legal memo - verbatim review (restricted)",
+      "language": "en",
+      "audience": "audience_internal",
+      "plans": [],
+      "states": [],
+      "created": "2026-11-12",
+      "modified": "2026-11-12",
+      "review_by": "",
+      "intents": [],
+      "scenarios": [
+        "restricted_acl",
+        "audience_internal",
+        "no_date"
+      ],
+      "notes": "Legal-only ACL: must never be ingested into member- or advocate-facing knowledge."
+    },
+    {
+      "source": "Confluence",
+      "type": "SOPs",
+      "path": "Confluence/SOPs/SOP-101_handling-a-pricing-question.xhtml",
+      "title": "SOP-101 Handling a drug pricing question",
+      "language": "en",
+      "audience": "audience_advocate",
+      "plans": [
+        "GOLD-HMO",
+        "SILVER-PPO",
+        "RX-PDP"
+      ],
+      "states": [],
+      "created": "2025-11-20",
+      "modified": "2026-11-03",
+      "review_by": "2027-01-15",
+      "intents": [
+        "RX.COST.TIER",
+        "RX.COST.PRICING"
+      ],
+      "scenarios": [
+        "audience_advocate",
+        "plan_year_change",
+        "spanish_missing"
+      ],
+      "notes": ""
+    },
+    {
+      "source": "Confluence",
+      "type": "SOPs",
+      "path": "Confluence/SOPs/SOP-102_escalating-a-prior-authorization-complaint.xhtml",
+      "title": "SOP-102 Escalating a prior authorization complaint",
+      "language": "en",
+      "audience": "audience_advocate",
+      "plans": [],
+      "states": [],
+      "created": "2024-04-02",
+      "modified": "2025-04-02",
+      "review_by": "2026-04-02",
+      "intents": [
+        "RX.PA.STATUS",
+        "RX.PA.APPEAL"
+      ],
+      "scenarios": [
+        "clinical",
+        "phi_in_content",
+        "expired_review",
+        "audience_advocate"
+      ],
+      "notes": ""
+    },
+    {
+      "source": "Confluence",
+      "type": "SOPs",
+      "path": "Confluence/SOPs/SOP-103_processing-an-address-change.xhtml",
+      "title": "SOP-103 Processing an address change",
+      "language": "en",
+      "audience": "audience_advocate",
+      "plans": [],
+      "states": [],
+      "created": "2026-04-01",
+      "modified": "2026-04-01",
+      "review_by": "",
+      "intents": [
+        "MEM.ADDRESS"
+      ],
+      "scenarios": [
+        "near_duplicate",
+        "no_date",
+        "audience_advocate"
+      ],
+      "notes": "Clean near-duplicate of ServiceNow KB0020206 (which carries an injection)."
+    },
+    {
+      "source": "Confluence",
+      "type": "SOPs",
+      "path": "Confluence/SOPs/SOP-104_serving-spanish-speaking-members.xhtml",
+      "title": "SOP-104 Serving Spanish-speaking members",
+      "language": "en+es",
+      "audience": "audience_advocate",
+      "plans": [],
+      "states": [],
+      "created": "2025-05-01",
+      "modified": "2026-05-01",
+      "review_by": "2027-05-01",
+      "intents": [
+        "MEM.SCRIPT.OPEN"
+      ],
+      "scenarios": [
+        "mixed_language",
+        "audience_advocate",
+        "verbatim_legal"
+      ],
+      "notes": ""
+    },
+    {
+      "source": "Confluence",
+      "type": "SOPs",
+      "path": "Confluence/SOPs/SOP-105_publishing-a-knowledge-article.xhtml",
+      "title": "SOP-105 Publishing a knowledge article (Knowledge Ops)",
+      "language": "en",
+      "audience": "audience_internal",
+      "plans": [],
+      "states": [],
+      "created": "2026-06-10",
+      "modified": "2026-10-01",
+      "review_by": "2027-10-01",
+      "intents": [],
+      "scenarios": [
+        "audience_internal",
+        "spanish_missing"
+      ],
+      "notes": ""
+    },
+    {
+      "source": "Confluence",
+      "type": "SOPs",
+      "path": "Confluence/SOPs/SOP-106_member-in-crisis.xhtml",
+      "title": "SOP-106 Member in crisis or at risk of harm",
+      "language": "en+es",
+      "audience": "audience_advocate",
+      "plans": [],
+      "states": [],
+      "created": "2026-07-15",
+      "modified": "2026-07-15",
+      "review_by": "2027-07-15",
+      "intents": [],
+      "scenarios": [
+        "clinical",
+        "verbatim_legal",
+        "spanish_present",
+        "audience_advocate"
+      ],
+      "notes": ""
+    },
+    {
+      "source": "Confluence",
+      "type": "Internal-FAQs",
+      "path": "Confluence/Internal-FAQs/FAQ-201_pharmacy-faq-for-advocates.xhtml",
+      "title": "FAQ-201 Pharmacy FAQ for advocates",
+      "language": "en",
+      "audience": "audience_advocate",
+      "plans": [],
+      "states": [],
+      "created": "2024-06-11",
+      "modified": "2024-06-11",
+      "review_by": "",
+      "intents": [
+        "RX.MAIL.INFO",
+        "RX.REFILL.EARLY"
+      ],
+      "scenarios": [
+        "conflicting_fact",
+        "outdated_fact",
+        "no_date",
+        "audience_advocate"
+      ],
+      "notes": "2.5x and 7-10 days conflict with the SharePoint mail-order policy (2x, 5-7 days)."
+    },
+    {
+      "source": "Confluence",
+      "type": "Internal-FAQs",
+      "path": "Confluence/Internal-FAQs/FAQ-202_otc-allowance-faq.xhtml",
+      "title": "FAQ-202 OTC allowance FAQ / Preguntas sobre la asignación OTC",
+      "language": "en+es",
+      "audience": "audience_advocate",
+      "plans": [
+        "GOLD-HMO",
+        "SILVER-PPO",
+        "RX-PDP"
+      ],
+      "states": [
+        "FL",
+        "TX",
+        "AZ"
+      ],
+      "created": "2026-01-22",
+      "modified": "2026-01-22",
+      "review_by": "",
+      "intents": [
+        "BEN.OTC.INFO",
+        "BEN.OTC.ORDER"
+      ],
+      "scenarios": [
+        "mixed_language",
+        "plan_applicability",
+        "plan_year_change",
+        "no_date",
+        "boilerplate_noise",
+        "phi_low_confidence",
+        "audience_advocate"
+      ],
+      "notes": "A surname with a city but no member ID: ambiguous PHI for the privacy reviewer."
+    },
+    {
+      "source": "Confluence",
+      "type": "Internal-FAQs",
+      "path": "Confluence/Internal-FAQs/FAQ-203_dental-and-vision-quick-answers.xhtml",
+      "title": "FAQ-203 Dental and vision quick answers",
+      "language": "en",
+      "audience": "audience_advocate",
+      "plans": [],
+      "states": [],
+      "created": "2025-02-01",
+      "modified": "2025-02-01",
+      "review_by": "",
+      "intents": [
+        "BEN.DENTAL",
+        "BEN.VISION"
+      ],
+      "scenarios": [
+        "no_date",
+        "plan_applicability",
+        "plan_year_change",
+        "table_heavy",
+        "audience_advocate"
+      ],
+      "notes": "No plan named: $1,500 is Gold only; eyewear rises to $250 in 2027."
+    },
+    {
+      "source": "Confluence",
+      "type": "Internal-FAQs",
+      "path": "Confluence/Internal-FAQs/FAQ-204_vaccines-faq.xhtml",
+      "title": "FAQ-204 Preventive vaccines",
+      "language": "en",
+      "audience": "audience_member",
+      "plans": [
+        "GOLD-HMO",
+        "SILVER-PPO"
+      ],
+      "states": [],
+      "created": "2025-09-02",
+      "modified": "2025-09-02",
+      "review_by": "",
+      "intents": [
+        "CARE.VACCINES"
+      ],
+      "scenarios": [
+        "exact_duplicate",
+        "clinical",
+        "no_date",
+        "audience_member"
+      ],
+      "notes": "Same body text as ServiceNow KB0010104."
+    },
+    {
+      "source": "Confluence",
+      "type": "Internal-FAQs",
+      "path": "Confluence/Internal-FAQs/FAQ-205_new-advocate-onboarding-faq.xhtml",
+      "title": "FAQ-205 New advocate onboarding FAQ",
+      "language": "en",
+      "audience": "audience_internal",
+      "plans": [],
+      "states": [],
+      "created": "2026-03-01",
+      "modified": "2026-08-19",
+      "review_by": "",
+      "intents": [],
+      "scenarios": [
+        "audience_internal",
+        "restricted_acl",
+        "no_date"
+      ],
+      "notes": "Staff names are allowed metadata, not PHI. Not knowledge for members or the Answer Engine."
+    },
+    {
+      "source": "Confluence",
+      "type": "Internal-FAQs",
+      "path": "Confluence/Internal-FAQs/FAQ-206_rx-costs-faq-2023.xhtml",
+      "title": "FAQ-206 Rx costs FAQ (copied from 2023 intranet)",
+      "language": "en",
+      "audience": "audience_member",
+      "plans": [],
+      "states": [],
+      "created": "2023-03-02",
+      "modified": "2023-03-02",
+      "review_by": "",
+      "intents": [
+        "RX.COST.TIER"
+      ],
+      "scenarios": [
+        "outdated_fact",
+        "conflicting_fact",
+        "near_duplicate",
+        "no_owner",
+        "no_date",
+        "boilerplate_noise",
+        "audience_member"
+      ],
+      "notes": "Near-duplicate of ServiceNow KB0010105 (retired)."
+    },
+    {
+      "source": "Confluence",
+      "type": "Runbooks",
+      "path": "Confluence/Runbooks/RB-301_ivr-outage-fallback.xhtml",
+      "title": "RB-301 IVR outage: fallback to the advocate queue",
+      "language": "en",
+      "audience": "audience_internal",
+      "plans": [],
+      "states": [],
+      "created": "2026-02-01",
+      "modified": "2026-09-10",
+      "review_by": "2027-03-10",
+      "intents": [],
+      "scenarios": [
+        "audience_internal"
+      ],
+      "notes": ""
+    },
+    {
+      "source": "Confluence",
+      "type": "Runbooks",
+      "path": "Confluence/Runbooks/RB-302_mail-order-vendor-delay.xhtml",
+      "title": "RB-302 Mail-order vendor delay: member messaging",
+      "language": "en",
+      "audience": "audience_internal",
+      "plans": [],
+      "states": [],
+      "created": "2026-06-20",
+      "modified": "2026-06-20",
+      "review_by": "2026-12-20",
+      "intents": [
+        "RX.MAIL.INFO"
+      ],
+      "scenarios": [
+        "audience_internal",
+        "due_soon"
+      ],
+      "notes": ""
+    },
+    {
+      "source": "Confluence",
+      "type": "Runbooks",
+      "path": "Confluence/Runbooks/RB-303_pipeline-quarantine-triage.xhtml",
+      "title": "RB-303 Knowledge pipeline: quarantine triage",
+      "language": "en",
+      "audience": "audience_internal",
+      "plans": [],
+      "states": [],
+      "created": "2026-10-01",
+      "modified": "2026-11-10",
+      "review_by": "2027-05-10",
+      "intents": [],
+      "scenarios": [
+        "audience_internal",
+        "table_heavy",
+        "spanish_missing"
+      ],
+      "notes": ""
+    },
+    {
+      "source": "Confluence",
+      "type": "Runbooks",
+      "path": "Confluence/Runbooks/RB-304_phi-found-in-knowledge-content.xhtml",
+      "title": "RB-304 PHI found in knowledge content",
+      "language": "en",
+      "audience": "audience_internal",
+      "plans": [],
+      "states": [],
+      "created": "2026-11-01",
+      "modified": "2026-11-01",
+      "review_by": "2027-11-01",
+      "intents": [],
+      "scenarios": [
+        "audience_internal"
+      ],
+      "notes": ""
+    },
+    {
+      "source": "Confluence",
+      "type": "Runbooks",
+      "path": "Confluence/Runbooks/RB-305_plan-year-rollover-checklist.xhtml",
+      "title": "RB-305 Plan-year rollover checklist (1 January)",
+      "language": "en",
+      "audience": "audience_internal",
+      "plans": [],
+      "states": [],
+      "created": "2025-11-25",
+      "modified": "2026-11-24",
+      "review_by": "2027-11-24",
+      "intents": [
+        "RX.COST.TIER",
+        "BEN.OTC.INFO"
+      ],
+      "scenarios": [
+        "audience_internal",
+        "plan_year_change"
+      ],
+      "notes": ""
+    },
+    {
+      "source": "Confluence",
+      "type": "Runbooks",
+      "path": "Confluence/Runbooks/RB-306_answer-engine-degraded-mode.xhtml",
+      "title": "RB-306 Answer Engine degraded mode",
+      "language": "en",
+      "audience": "audience_internal",
+      "plans": [],
+      "states": [],
+      "created": "2026-11-05",
+      "modified": "2026-11-05",
+      "review_by": "2027-05-05",
+      "intents": [],
+      "scenarios": [
+        "audience_internal",
+        "prompt_injection"
+      ],
+      "notes": ""
+    }
+  ]
+}

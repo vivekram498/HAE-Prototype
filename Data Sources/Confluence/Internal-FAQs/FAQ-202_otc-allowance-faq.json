@@ -1,0 +1,62 @@
+{
+  "id": "880156",
+  "type": "page",
+  "status": "current",
+  "title": "FAQ-202 OTC allowance FAQ / Preguntas sobre la asignación OTC",
+  "space": {
+    "key": "CCOPS",
+    "name": "Contact Center Operations"
+  },
+  "history": {
+    "createdBy": {
+      "displayName": "Priya Natarajan"
+    },
+    "createdDate": "2026-01-22T10:00:00.000Z"
+  },
+  "version": {
+    "number": 2,
+    "by": {
+      "displayName": "Priya Natarajan"
+    },
+    "when": "2026-01-22T16:20:00.000Z"
+  },
+  "ancestors": [
+    {
+      "title": "Contact Center Operations Home"
+    },
+    {
+      "title": "FAQs"
+    }
+  ],
+  "metadata": {
+    "labels": {
+      "results": [
+        {
+          "name": "otc"
+        },
+        {
+          "name": "benefits"
+        },
+        {
+          "name": "faq"
+        },
+        {
+          "name": "spanish"
+        }
+      ]
+    }
+  },
+  "restrictions": {
+    "read": []
+  },
+  "body": {
+    "storage": {
+      "representation": "storage",
+      "file": "FAQ-202_otc-allowance-faq.xhtml"
+    }
+  },
+  "_links": {
+    "webui": "/spaces/CCOPS/pages/880156/otc-allowance-faq",
+    "base": "https://confluence.example.com"
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "result": {
+    "sys_id": "5175bc204a47236376efe4a7de0b5376",
+    "number": "KB0020203",
+    "short_description": "Transfer a prescription to mail order",
+    "text": "\n<h2>Transfer to mail order</h2>\n<ol><li>Confirm the drug is a maintenance medicine (taken every day for 3 months or more).</li>\n<li>Look up the current pharmacy and prescriber in <strong>Pharmacy > Prescriptions</strong>.</li>\n<li>Start a transfer in <strong>Mail Order > New transfer</strong>; the mail-order pharmacy contacts the prescriber.</li>\n<li>Tell the member: first delivery usually arrives 5 to 7 business days after approval; a 90-day supply costs 2 times the 30-day copay for Tiers 1 to 3.</li></ol>",
+    "kb_knowledge_base": {
+      "display_value": "Advocate Knowledge",
+      "value": "bfb4c25f9d60ab55d64c4968036af3a9"
+    },
+    "kb_category": {
+      "display_value": "Pharmacy > Mail order",
+      "value": "3d20a2a4eceb9ddbbac3ded298de05b8"
+    },
+    "workflow_state": "published",
+    "article_type": "html",
+    "language": "en",
+    "author": {
+      "display_value": "Pat Rivera",
+      "value": "0e683621a66f3d78b96d963c27fe177a"
+    },
+    "sys_created_on": "2026-02-10 09:00:00",
+    "sys_updated_on": "2026-02-11 10:00:00",
+    "sys_updated_by": "pat.rivera",
+    "valid_to": "2027-02-11",
+    "version": "1.0",
+    "meta": "",
+    "can_read_user_criteria": [
+      "Advocates"
+    ],
+    "sys_view_count": 0,
+    "url": "https://servicenow.example.com/kb_view.do?sysparm_article=KB0020203"
+  }
+}

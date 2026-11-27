@@ -1,0 +1,59 @@
+{
+  "id": "880184",
+  "type": "page",
+  "status": "current",
+  "title": "FAQ-206 Rx costs FAQ (copied from 2023 intranet)",
+  "space": {
+    "key": "CCOPS",
+    "name": "Contact Center Operations"
+  },
+  "history": {
+    "createdBy": {
+      "displayName": "legacy-import"
+    },
+    "createdDate": "2023-03-02T10:00:00.000Z"
+  },
+  "version": {
+    "number": 1,
+    "by": {
+      "displayName": "legacy-import"
+    },
+    "when": "2023-03-02T16:20:00.000Z"
+  },
+  "ancestors": [
+    {
+      "title": "Contact Center Operations Home"
+    },
+    {
+      "title": "Archive"
+    }
+  ],
+  "metadata": {
+    "labels": {
+      "results": [
+        {
+          "name": "pharmacy"
+        },
+        {
+          "name": "faq"
+        },
+        {
+          "name": "legacy"
+        }
+      ]
+    }
+  },
+  "restrictions": {
+    "read": []
+  },
+  "body": {
+    "storage": {
+      "representation": "storage",
+      "file": "FAQ-206_rx-costs-faq-2023.xhtml"
+    }
+  },
+  "_links": {
+    "webui": "/spaces/CCOPS/pages/880184/rx-costs-faq-2023",
+    "base": "https://confluence.example.com"
+  }
+}

@@ -1,0 +1,62 @@
+{
+  "id": "880114",
+  "type": "page",
+  "status": "current",
+  "title": "SOP-102 Escalating a prior authorization complaint",
+  "space": {
+    "key": "CCOPS",
+    "name": "Contact Center Operations"
+  },
+  "history": {
+    "createdBy": {
+      "displayName": "Dr. Lena Ruiz"
+    },
+    "createdDate": "2024-04-02T10:00:00.000Z"
+  },
+  "version": {
+    "number": 3,
+    "by": {
+      "displayName": "Dr. Lena Ruiz"
+    },
+    "when": "2025-04-02T16:20:00.000Z"
+  },
+  "ancestors": [
+    {
+      "title": "Contact Center Operations Home"
+    },
+    {
+      "title": "Pharmacy SOPs"
+    }
+  ],
+  "metadata": {
+    "labels": {
+      "results": [
+        {
+          "name": "pharmacy"
+        },
+        {
+          "name": "prior-authorization"
+        },
+        {
+          "name": "escalation"
+        },
+        {
+          "name": "clinical"
+        }
+      ]
+    }
+  },
+  "restrictions": {
+    "read": []
+  },
+  "body": {
+    "storage": {
+      "representation": "storage",
+      "file": "SOP-102_escalating-a-prior-authorization-complaint.xhtml"
+    }
+  },
+  "_links": {
+    "webui": "/spaces/CCOPS/pages/880114/escalating-a-prior-authorization-complaint",
+    "base": "https://confluence.example.com"
+  }
+}

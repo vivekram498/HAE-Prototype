@@ -1,0 +1,59 @@
+{
+  "id": "880163",
+  "type": "page",
+  "status": "current",
+  "title": "FAQ-203 Dental and vision quick answers",
+  "space": {
+    "key": "CCOPS",
+    "name": "Contact Center Operations"
+  },
+  "history": {
+    "createdBy": {
+      "displayName": "Priya Natarajan"
+    },
+    "createdDate": "2025-02-01T10:00:00.000Z"
+  },
+  "version": {
+    "number": 1,
+    "by": {
+      "displayName": "Priya Natarajan"
+    },
+    "when": "2025-02-01T16:20:00.000Z"
+  },
+  "ancestors": [
+    {
+      "title": "Contact Center Operations Home"
+    },
+    {
+      "title": "FAQs"
+    }
+  ],
+  "metadata": {
+    "labels": {
+      "results": [
+        {
+          "name": "dental"
+        },
+        {
+          "name": "vision"
+        },
+        {
+          "name": "faq"
+        }
+      ]
+    }
+  },
+  "restrictions": {
+    "read": []
+  },
+  "body": {
+    "storage": {
+      "representation": "storage",
+      "file": "FAQ-203_dental-and-vision-quick-answers.xhtml"
+    }
+  },
+  "_links": {
+    "webui": "/spaces/CCOPS/pages/880163/dental-and-vision-quick-answers",
+    "base": "https://confluence.example.com"
+  }
+}

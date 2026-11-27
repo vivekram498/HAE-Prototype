@@ -1,0 +1,371 @@
+{
+  "@odata.context": "https://sharepoint.example.com/sites/PlanDocuments/_api/v2.0/$metadata#drives('Policy-and-Benefit-Documents')/items",
+  "library": "Policy-and-Benefit-Documents",
+  "value": [
+    {
+      "id": "01C152A5B6E6E791D265779845D2DE51",
+      "name": "Evidence_of_Coverage_2027_Summary_Gold_HMO.docx",
+      "webUrl": "https://sharepoint.example.com/sites/PlanDocuments/Policy-and-Benefit-Documents/Evidence_of_Coverage_2027_Summary_Gold_HMO.docx",
+      "createdBy": {
+        "user": {
+          "displayName": "Priya Natarajan"
+        }
+      },
+      "createdDateTime": "2026-09-15T09:00:00Z",
+      "lastModifiedBy": {
+        "user": {
+          "displayName": "Priya Natarajan"
+        }
+      },
+      "lastModifiedDateTime": "2026-10-28T15:30:00Z",
+      "listItem": {
+        "contentType": {
+          "name": "Evidence of Coverage"
+        },
+        "fields": {
+          "Owner": "Benefits Content Team",
+          "ReviewDate": "2027-10-01",
+          "PlanYear": "2027",
+          "Plans": [
+            "GOLD-HMO"
+          ],
+          "States": [
+            "FL",
+            "TX",
+            "AZ"
+          ],
+          "Language": "en",
+          "Audience": "Member",
+          "Status": "Published",
+          "EffectiveDate": "2027-01-01"
+        }
+      },
+      "permissions": [
+        {
+          "grantedToV2": {
+            "group": {
+              "displayName": "Plan Documents Readers"
+            }
+          },
+          "roles": [
+            "read"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "01FEF7ADF2CF114E4DBAFD78EC99942E",
+      "name": "Evidence_of_Coverage_2027_Summary_Silver_PPO.docx",
+      "webUrl": "https://sharepoint.example.com/sites/PlanDocuments/Policy-and-Benefit-Documents/Evidence_of_Coverage_2027_Summary_Silver_PPO.docx",
+      "createdBy": {
+        "user": {
+          "displayName": "Priya Natarajan"
+        }
+      },
+      "createdDateTime": "2026-09-18T09:00:00Z",
+      "lastModifiedBy": {
+        "user": {
+          "displayName": "Priya Natarajan"
+        }
+      },
+      "lastModifiedDateTime": "2026-10-30T15:30:00Z",
+      "listItem": {
+        "contentType": {
+          "name": "Evidence of Coverage"
+        },
+        "fields": {
+          "Owner": "Benefits Content Team",
+          "ReviewDate": "2027-10-01",
+          "PlanYear": "2027",
+          "Plans": [
+            "SILVER-PPO"
+          ],
+          "States": [
+            "FL",
+            "TX"
+          ],
+          "Language": "en;es",
+          "Audience": "Member",
+          "Status": "Published",
+          "EffectiveDate": "2027-01-01"
+        }
+      },
+      "permissions": [
+        {
+          "grantedToV2": {
+            "group": {
+              "displayName": "Plan Documents Readers"
+            }
+          },
+          "roles": [
+            "read"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "01C54F95695323F07C030816348A7AA7",
+      "name": "Pharmacy_Benefit_Manual_2026_Section4_Pricing.pdf",
+      "webUrl": "https://sharepoint.example.com/sites/PlanDocuments/Policy-and-Benefit-Documents/Pharmacy_Benefit_Manual_2026_Section4_Pricing.pdf",
+      "createdBy": {
+        "user": {
+          "displayName": "Kim Osei"
+        }
+      },
+      "createdDateTime": "2026-01-10T09:00:00Z",
+      "lastModifiedBy": {
+        "user": {
+          "displayName": "Kim Osei"
+        }
+      },
+      "lastModifiedDateTime": "2026-01-10T15:30:00Z",
+      "listItem": {
+        "contentType": {
+          "name": "Policy"
+        },
+        "fields": {
+          "Owner": "Pharmacy Operations",
+          "ReviewDate": "2027-01-10",
+          "PlanYear": "2026",
+          "Plans": [
+            "GOLD-HMO",
+            "SILVER-PPO"
+          ],
+          "States": [],
+          "Language": "en",
+          "Audience": "Internal",
+          "Status": "Published"
+        }
+      },
+      "permissions": [
+        {
+          "grantedToV2": {
+            "group": {
+              "displayName": "Pharmacy Ops"
+            }
+          },
+          "roles": [
+            "read"
+          ]
+        },
+        {
+          "grantedToV2": {
+            "group": {
+              "displayName": "Advocates"
+            }
+          },
+          "roles": [
+            "read"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "01E10CB4153116A15E03F76C489EDBFC",
+      "name": "UM-12_Prior_Authorization_Policy_2026.pdf",
+      "webUrl": "https://sharepoint.example.com/sites/PlanDocuments/Policy-and-Benefit-Documents/UM-12_Prior_Authorization_Policy_2026.pdf",
+      "createdBy": {
+        "user": {
+          "displayName": "Dr. Lena Ruiz"
+        }
+      },
+      "createdDateTime": "2026-03-01T09:00:00Z",
+      "lastModifiedBy": {
+        "user": {
+          "displayName": "Dr. Lena Ruiz"
+        }
+      },
+      "lastModifiedDateTime": "2026-03-10T15:30:00Z",
+      "listItem": {
+        "contentType": {
+          "name": "Policy"
+        },
+        "fields": {
+          "Owner": "Clinical Pharmacy",
+          "ReviewDate": "2026-12-31",
+          "PlanYear": "2026",
+          "Plans": [
+            "GOLD-HMO",
+            "SILVER-PPO",
+            "RX-PDP"
+          ],
+          "States": [],
+          "Language": "en",
+          "Audience": "Internal",
+          "Status": "Published"
+        }
+      },
+      "permissions": [
+        {
+          "grantedToV2": {
+            "group": {
+              "displayName": "Clinical Pharmacy"
+            }
+          },
+          "roles": [
+            "read"
+          ]
+        },
+        {
+          "grantedToV2": {
+            "group": {
+              "displayName": "Advocates"
+            }
+          },
+          "roles": [
+            "read"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "013B8272B9FA459087C139971AA072F1",
+      "name": "Mail_Order_Pharmacy_Policy_2026.docx",
+      "webUrl": "https://sharepoint.example.com/sites/PlanDocuments/Policy-and-Benefit-Documents/Mail_Order_Pharmacy_Policy_2026.docx",
+      "createdBy": {
+        "user": {
+          "displayName": "Kim Osei"
+        }
+      },
+      "createdDateTime": "2026-01-25T09:00:00Z",
+      "lastModifiedBy": {
+        "user": {
+          "displayName": "Kim Osei"
+        }
+      },
+      "lastModifiedDateTime": "2026-02-01T15:30:00Z",
+      "listItem": {
+        "contentType": {
+          "name": "Policy"
+        },
+        "fields": {
+          "Owner": "Pharmacy Operations",
+          "ReviewDate": "2027-02-01",
+          "PlanYear": "2026",
+          "Plans": [
+            "GOLD-HMO",
+            "SILVER-PPO",
+            "RX-PDP"
+          ],
+          "States": [],
+          "Language": "en",
+          "Audience": "Internal",
+          "Status": "Published"
+        }
+      },
+      "permissions": [
+        {
+          "grantedToV2": {
+            "group": {
+              "displayName": "Pharmacy Ops"
+            }
+          },
+          "roles": [
+            "read"
+          ]
+        },
+        {
+          "grantedToV2": {
+            "group": {
+              "displayName": "Advocates"
+            }
+          },
+          "roles": [
+            "read"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "0187E2EC76A60004B931B8B5B15B0241",
+      "name": "Diabetes_Care_Program_Guide_2026.docx",
+      "webUrl": "https://sharepoint.example.com/sites/PlanDocuments/Policy-and-Benefit-Documents/Diabetes_Care_Program_Guide_2026.docx",
+      "createdBy": {
+        "user": {
+          "displayName": "Dr. Lena Ruiz"
+        }
+      },
+      "createdDateTime": "2026-02-10T09:00:00Z",
+      "lastModifiedBy": {
+        "user": {
+          "displayName": "Dr. Lena Ruiz"
+        }
+      },
+      "lastModifiedDateTime": "2026-02-14T15:30:00Z",
+      "listItem": {
+        "contentType": {
+          "name": "Program guide"
+        },
+        "fields": {
+          "Owner": "Clinical Programs",
+          "ReviewDate": "2027-02-14",
+          "PlanYear": "2026",
+          "Plans": [
+            "GOLD-HMO",
+            "SILVER-PPO"
+          ],
+          "States": [],
+          "Language": "en;es",
+          "Audience": "Member",
+          "Status": "Published"
+        }
+      },
+      "permissions": [
+        {
+          "grantedToV2": {
+            "group": {
+              "displayName": "Plan Documents Readers"
+            }
+          },
+          "roles": [
+            "read"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "011659609B58B3551DABC8513A75BF64",
+      "name": "Formulary_Update_Q1_2027_DRAFT.docx",
+      "webUrl": "https://sharepoint.example.com/sites/PlanDocuments/Policy-and-Benefit-Documents/Formulary_Update_Q1_2027_DRAFT.docx",
+      "createdBy": {
+        "user": {
+          "displayName": "Kim Osei"
+        }
+      },
+      "createdDateTime": "2026-11-20T09:00:00Z",
+      "lastModifiedBy": {
+        "user": {
+          "displayName": "Kim Osei"
+        }
+      },
+      "lastModifiedDateTime": "2026-11-20T15:30:00Z",
+      "listItem": {
+        "contentType": {
+          "name": "Policy"
+        },
+        "fields": {
+          "Owner": "Pharmacy Operations",
+          "ReviewDate": "",
+          "PlanYear": "2027",
+          "Plans": [],
+          "States": [],
+          "Language": "en",
+          "Audience": "Internal",
+          "Status": "Published"
+        }
+      },
+      "permissions": [
+        {
+          "grantedToV2": {
+            "group": {
+              "displayName": "Pharmacy Ops"
+            }
+          },
+          "roles": [
+            "read"
+          ]
+        }
+      ]
+    }
+  ]
+}

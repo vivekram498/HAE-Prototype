@@ -1,0 +1,34 @@
+{
+  "result": {
+    "sys_id": "1cdaf6373112adf23b43a4fee7b8f7c1",
+    "number": "KB0010101",
+    "short_description": "Copagos de recetas por nivel de medicamento (año del plan 2026)",
+    "text": "\n<h2>Copagos de recetas por nivel</h2>\n<p>Lo que paga el afiliado depende del nivel del medicamento y del tipo de farmacia. Las farmacias minoristas preferidas y de pedido por correo normalmente cuestan menos.</p>\n<table border=\"1\"><tr><th>Nivel</th><th>Suministro de 30 días, farmacia preferida</th></tr>\n<tr><td>Nivel 1 genéricos preferidos</td><td>$0</td></tr><tr><td>Nivel 2 genéricos</td><td>$10</td></tr>\n<tr><td>Nivel 3 marca preferida</td><td>$47</td></tr><tr><td>Nivel 4 no preferidos</td><td>40% de coseguro</td></tr></table>\n<p>La insulina no cuesta más de $35 por un suministro de 30 días en cualquier nivel.</p>\n<p><strong>Lea el aviso de precios después de cualquier precio.</strong></p>",
+    "kb_knowledge_base": {
+      "display_value": "Member Services KB",
+      "value": "68654ffba9bac699a5b3e9f0956e0b55"
+    },
+    "kb_category": {
+      "display_value": "Pharmacy > Cost",
+      "value": "1330d71704b415af7b136c1ed1aab398"
+    },
+    "workflow_state": "published",
+    "article_type": "html",
+    "language": "es",
+    "author": {
+      "display_value": "Ana Beltrán",
+      "value": "a96b040e0b36fa09b31402c602a79b93"
+    },
+    "sys_created_on": "2026-01-20 11:00:00",
+    "sys_updated_on": "2026-01-22 16:05:10",
+    "sys_updated_by": "ana.beltrán",
+    "valid_to": "2027-01-01",
+    "version": "1.0",
+    "meta": "",
+    "can_read_user_criteria": [
+      "Members - Public"
+    ],
+    "sys_view_count": 0,
+    "url": "https://servicenow.example.com/kb_view.do?sysparm_article=KB0010101"
+  }
+}

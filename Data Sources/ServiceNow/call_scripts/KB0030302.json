@@ -1,0 +1,34 @@
+{
+  "result": {
+    "sys_id": "c56b32bd69c3d8e2076ba4dc62265f5a",
+    "number": "KB0030302",
+    "short_description": "Identity verification script",
+    "text": "\n<h2>Identity verification</h2><p>Verbatim (Legal): \"Before I can discuss your account, I need to verify your identity. Please tell me your full name, date of birth, and the member ID on your card.\"</p>\n<p>Ask all three. Do not read the member's details to them. Two failed attempts: offer a callback and stop.</p>",
+    "kb_knowledge_base": {
+      "display_value": "Contact Center Script Library",
+      "value": "657f4732045ede9e267bb73f574c7380"
+    },
+    "kb_category": {
+      "display_value": "Scripts > Identity",
+      "value": "c735519a3b0ee0a9dc914a2e9860b99d"
+    },
+    "workflow_state": "published",
+    "article_type": "html",
+    "language": "en",
+    "author": {
+      "display_value": "Contact Center Compliance",
+      "value": "cbd7ce161f347d6ab497a23d65498ab4"
+    },
+    "sys_created_on": "2025-12-15 09:00:00",
+    "sys_updated_on": "2026-01-02 09:00:00",
+    "sys_updated_by": "contact.center.compliance",
+    "valid_to": "2027-01-02",
+    "version": "1.0",
+    "meta": "",
+    "can_read_user_criteria": [
+      "Advocates"
+    ],
+    "sys_view_count": 0,
+    "url": "https://servicenow.example.com/kb_view.do?sysparm_article=KB0030302"
+  }
+}

@@ -1,0 +1,7 @@
+# Keep the launchers byte-for-byte: Windows needs CRLF in the .bat, macOS needs LF in the .command
+*.bat -text
+*.command text eol=lf
+*.sh text eol=lf
+*.docx binary
+*.pdf binary
+*.xlsx binary

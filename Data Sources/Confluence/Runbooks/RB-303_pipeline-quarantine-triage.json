@@ -1,0 +1,59 @@
+{
+  "id": "880205",
+  "type": "page",
+  "status": "current",
+  "title": "RB-303 Knowledge pipeline: quarantine triage",
+  "space": {
+    "key": "AEPLAT",
+    "name": "Answer Engine Platform"
+  },
+  "history": {
+    "createdBy": {
+      "displayName": "Platform Team"
+    },
+    "createdDate": "2026-10-01T10:00:00.000Z"
+  },
+  "version": {
+    "number": 3,
+    "by": {
+      "displayName": "Platform Team"
+    },
+    "when": "2026-11-10T16:20:00.000Z"
+  },
+  "ancestors": [
+    {
+      "title": "Answer Engine Platform Home"
+    },
+    {
+      "title": "Runbooks"
+    }
+  ],
+  "metadata": {
+    "labels": {
+      "results": [
+        {
+          "name": "runbook"
+        },
+        {
+          "name": "answer-engine"
+        },
+        {
+          "name": "pipeline"
+        }
+      ]
+    }
+  },
+  "restrictions": {
+    "read": []
+  },
+  "body": {
+    "storage": {
+      "representation": "storage",
+      "file": "RB-303_pipeline-quarantine-triage.xhtml"
+    }
+  },
+  "_links": {
+    "webui": "/spaces/AEPLAT/pages/880205/pipeline-quarantine-triage",
+    "base": "https://confluence.example.com"
+  }
+}

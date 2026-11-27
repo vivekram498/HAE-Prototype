@@ -1,0 +1,21 @@
+{
+  "_note": "Fictional people for the prototype UI. Governance gate decisions use the IDs in ../Governance/roster.json (the same IDs appear here). Other roles act on the agents' holds and tasks.",
+  "users": [
+    {"user_id": "U-KR1", "name": "Sam Okafor", "roles": ["knowledge_reviewer"]},
+    {"user_id": "U-KR3", "name": "Avery Diaz", "roles": ["knowledge_reviewer"]},
+    {"user_id": "U-KR2", "name": "Jordan Lee", "roles": ["knowledge_reviewer", "author"]},
+    {"user_id": "U-AU1", "name": "Pat Rivera", "roles": ["author"]},
+    {"user_id": "U-LG1", "name": "Morgan Blake", "roles": ["legal"]},
+    {"user_id": "U-LG2", "name": "Riley Chen", "roles": ["legal"]},
+    {"user_id": "U-CL2", "name": "Dr. Ade Mensah", "roles": ["clinical"]},
+    {"user_id": "U-CL1", "name": "Dr. Lena Ruiz", "roles": ["clinical"]},
+    {"user_id": "U-CO1", "name": "Kim Osei", "roles": ["content_owner"]},
+    {"user_id": "U-CO2", "name": "Priya Natarajan", "roles": ["content_owner"]},
+    {"user_id": "U-PR1", "name": "Casey Morgan", "roles": ["privacy_reviewer"]},
+    {"user_id": "U-TR1", "name": "Ana Beltrán", "roles": ["translation_reviewer"]},
+    {"user_id": "U-SR1", "name": "Drew Patel", "roles": ["security_reviewer"]},
+    {"user_id": "U-KO1", "name": "Taylor Brooks", "roles": ["knowledge_ops"]},
+    {"user_id": "U-ADV1", "name": "Jamie Cruz", "roles": ["advocate"]},
+    {"user_id": "U-ADM1", "name": "Robin Hale", "roles": ["admin", "knowledge_ops"]}
+  ]
+}

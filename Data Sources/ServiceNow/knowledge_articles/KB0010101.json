@@ -1,0 +1,34 @@
+{
+  "result": {
+    "sys_id": "80774ed270edd70e729e6e12c7b8cfe7",
+    "number": "KB0010101",
+    "short_description": "Prescription copays by drug tier (2026 plan year)",
+    "text": "\n<h2>Prescription copays by drug tier</h2>\n<p><em>Editor note (remove before publishing): escalation example from 11/03 - member Dorothy Pennington, Member ID SMP-4821-3377, DOB 04/12/1958, callback (555) 010-4477, asked why her Tier 2 refill cost more at a standard pharmacy.</em></p>\n<p>What a member pays depends on the drug tier and the pharmacy type. Preferred retail and mail-order pharmacies usually cost less than standard pharmacies.</p>\n<table border=\"1\"><tr><th>Tier</th><th>30-day supply, preferred pharmacy</th></tr>\n<tr><td>Tier 1 preferred generics</td><td>$0</td></tr><tr><td>Tier 2 generics</td><td>$10</td></tr>\n<tr><td>Tier 3 preferred brand</td><td>$47</td></tr><tr><td>Tier 4 non-preferred</td><td>40% coinsurance</td></tr>\n<tr><td>Tier 5 specialty</td><td>25% coinsurance</td></tr></table>\n<p>Insulin costs no more than $35 for a 30-day supply on every tier. A 90-day mail-order supply costs 2 times the 30-day copay for Tiers 1 to 3.</p>\n<p>Applies to Sample Advantage Gold (HMO) and Sample Advantage Silver (PPO). Sample Rx Basic (PDP) members: see the PDP copay table.</p>\n<p><strong>Read the pricing disclaimer after any price.</strong></p>",
+    "kb_knowledge_base": {
+      "display_value": "Member Services KB",
+      "value": "68654ffba9bac699a5b3e9f0956e0b55"
+    },
+    "kb_category": {
+      "display_value": "Pharmacy > Cost",
+      "value": "1330d71704b415af7b136c1ed1aab398"
+    },
+    "workflow_state": "published",
+    "article_type": "html",
+    "language": "en",
+    "author": {
+      "display_value": "Pat Rivera",
+      "value": "0e683621a66f3d78b96d963c27fe177a"
+    },
+    "sys_created_on": "2025-12-01 10:12:00",
+    "sys_updated_on": "2026-01-15 09:41:57",
+    "sys_updated_by": "pat.rivera",
+    "valid_to": "2027-01-01",
+    "version": "1.0",
+    "meta": "copay, tier, cost, insulin",
+    "can_read_user_criteria": [
+      "Members - Public"
+    ],
+    "sys_view_count": 0,
+    "url": "https://servicenow.example.com/kb_view.do?sysparm_article=KB0010101"
+  }
+}

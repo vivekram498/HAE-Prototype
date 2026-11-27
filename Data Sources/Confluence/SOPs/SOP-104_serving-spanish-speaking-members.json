@@ -1,0 +1,59 @@
+{
+  "id": "880128",
+  "type": "page",
+  "status": "current",
+  "title": "SOP-104 Serving Spanish-speaking members",
+  "space": {
+    "key": "CCOPS",
+    "name": "Contact Center Operations"
+  },
+  "history": {
+    "createdBy": {
+      "displayName": "Ana Beltrán"
+    },
+    "createdDate": "2025-05-01T10:00:00.000Z"
+  },
+  "version": {
+    "number": 4,
+    "by": {
+      "displayName": "Ana Beltrán"
+    },
+    "when": "2026-05-01T16:20:00.000Z"
+  },
+  "ancestors": [
+    {
+      "title": "Contact Center Operations Home"
+    },
+    {
+      "title": "Member Services SOPs"
+    }
+  ],
+  "metadata": {
+    "labels": {
+      "results": [
+        {
+          "name": "language"
+        },
+        {
+          "name": "spanish"
+        },
+        {
+          "name": "sop"
+        }
+      ]
+    }
+  },
+  "restrictions": {
+    "read": []
+  },
+  "body": {
+    "storage": {
+      "representation": "storage",
+      "file": "SOP-104_serving-spanish-speaking-members.xhtml"
+    }
+  },
+  "_links": {
+    "webui": "/spaces/CCOPS/pages/880128/serving-spanish-speaking-members",
+    "base": "https://confluence.example.com"
+  }
+}

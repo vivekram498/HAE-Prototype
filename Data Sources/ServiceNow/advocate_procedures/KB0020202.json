@@ -1,0 +1,34 @@
+{
+  "result": {
+    "sys_id": "e3121e3bb598fc8964f1bd8b11a84bbe",
+    "number": "KB0020202",
+    "short_description": "Vacation or early refill override",
+    "text": "\n<h2>Vacation / early refill override</h2>\n<p><em>Worked example (delete): Luis Ortega, Member ID SMP-7710-0042, phone 555-010-2290, leaving for Mexico 12/15, needs 90 days of metformin.</em></p>\n<ol><li>Confirm the travel dates and that the member will be away when the next fill is due.</li>\n<li>One vacation override per drug per plan year. Check <strong>Overrides</strong> for an earlier one.</li>\n<li>Submit override code VAC-01. Controlled substances (C-II) are never eligible.</li>\n<li>Tell the member the override is valid for 7 days.</li></ol>",
+    "kb_knowledge_base": {
+      "display_value": "Advocate Knowledge",
+      "value": "bfb4c25f9d60ab55d64c4968036af3a9"
+    },
+    "kb_category": {
+      "display_value": "Pharmacy > Refills",
+      "value": "fc1be1d90ad38eb4fd52548754101397"
+    },
+    "workflow_state": "published",
+    "article_type": "html",
+    "language": "en",
+    "author": {
+      "display_value": "Kim Osei",
+      "value": "b717863eea3e364c7667696862fdc9be"
+    },
+    "sys_created_on": "2025-06-03 08:00:00",
+    "sys_updated_on": "2025-06-03 08:00:00",
+    "sys_updated_by": "kim.osei",
+    "valid_to": "2026-06-03",
+    "version": "1.0",
+    "meta": "",
+    "can_read_user_criteria": [
+      "Advocates"
+    ],
+    "sys_view_count": 0,
+    "url": "https://servicenow.example.com/kb_view.do?sysparm_article=KB0020202"
+  }
+}

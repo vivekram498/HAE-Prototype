@@ -1,0 +1,59 @@
+{
+  "id": "880198",
+  "type": "page",
+  "status": "current",
+  "title": "RB-302 Mail-order vendor delay: member messaging",
+  "space": {
+    "key": "AEPLAT",
+    "name": "Answer Engine Platform"
+  },
+  "history": {
+    "createdBy": {
+      "displayName": "Kim Osei"
+    },
+    "createdDate": "2026-06-20T10:00:00.000Z"
+  },
+  "version": {
+    "number": 1,
+    "by": {
+      "displayName": "Kim Osei"
+    },
+    "when": "2026-06-20T16:20:00.000Z"
+  },
+  "ancestors": [
+    {
+      "title": "Answer Engine Platform Home"
+    },
+    {
+      "title": "Runbooks"
+    }
+  ],
+  "metadata": {
+    "labels": {
+      "results": [
+        {
+          "name": "runbook"
+        },
+        {
+          "name": "mail-order"
+        },
+        {
+          "name": "pharmacy"
+        }
+      ]
+    }
+  },
+  "restrictions": {
+    "read": []
+  },
+  "body": {
+    "storage": {
+      "representation": "storage",
+      "file": "RB-302_mail-order-vendor-delay.xhtml"
+    }
+  },
+  "_links": {
+    "webui": "/spaces/AEPLAT/pages/880198/mail-order-vendor-delay",
+    "base": "https://confluence.example.com"
+  }
+}

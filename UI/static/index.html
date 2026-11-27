@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Answer Engine · Knowledge &amp; Search prototype</title>
+<link rel="stylesheet" href="/styles.css?v=10">
+</head>
+<body>
+<noscript><div class="oldbrowser"><b>JavaScript is turned off.</b> This prototype needs JavaScript. Turn it on, or open the page in a current Chrome, Edge, Firefox or Safari.</div></noscript>
+<div id="oldbrowser" class="oldbrowser" hidden><b>This browser is too old for the prototype.</b><br>Please open this address in a current Chrome, Edge, Firefox or Safari (14 or later).</div>
+
+<header class="appbar">
+  <div class="inner">
+    <div class="brand"><div class="logo">AE</div><div><b>Answer Engine</b><span>Knowledge &amp; Search · governed answers</span></div></div>
+    <nav class="tabs" id="tabs">
+      <button class="tab demo" data-tab="demo">▶ Run demo</button>
+      <button class="tab" data-tab="customer">Customer</button>
+      <button class="tab" data-tab="governance">Governance <span class="count" id="tabcount-gov"></span></button>
+      <button class="tab" data-tab="admin">Admin</button>
+    </nav>
+    <div class="status-chips" id="status-chips"></div>
+    <div class="actor"><div class="avatar" id="me-avatar"></div><div><select id="actor" aria-label="Acting as"></select><span class="role" id="me-roles"></span></div></div>
+  </div>
+</header>
+
+<main>
+  <!-- ============================================================ RUN DEMO -->
+  <section class="page" id="page-demo"></section>
+
+  <!-- ============================================================ CUSTOMER -->
+  <section class="page" id="page-customer">
+    <div class="pagehead"><div><h1>Customer channels</h1><p>Every channel asks the same Answer Engine. Answers come only from content people approved, carry their citation, and say "I don't know" (and bring in a person) when nothing approved covers the question.</p></div></div>
+    <nav class="subtabs" data-page="customer">
+      <button class="sub active" data-sub="chat">💬 Member chat</button>
+      <button class="sub" data-sub="all">⧉ All channels</button>
+      <button class="sub" data-sub="ivr">📞 IVR / voice</button>
+      <button class="sub" data-sub="sms">✉️ SMS</button>
+      <button class="sub" data-sub="email">📧 Email</button>
+      <button class="sub" data-sub="portal">🌐 Member portal</button>
+      <button class="sub" data-sub="agent">🤖 Other AI agents</button>
+    </nav>
+    <div class="subpage active" id="sub-chat"></div>
+    <div class="subpage" id="sub-all"></div>
+    <div class="subpage" id="sub-ivr"></div>
+    <div class="subpage" id="sub-sms"></div>
+    <div class="subpage" id="sub-email"></div>
+    <div class="subpage" id="sub-portal"></div>
+    <div class="subpage" id="sub-agent"></div>
+  </section>
+
+  <!-- ============================================================ GOVERNANCE -->
+  <section class="page" id="page-governance">
+    <div class="pagehead"><div><h1>Governance</h1><p>People decide. Each role sees its own work: approve, request changes, reject, escalate, edit, merge, add verbatim, correct tags and comment. Every decision is checked by the governance agent (gate order, maker-checker, re-authentication, input guard) and audited.</p></div></div>
+    <nav class="subtabs" data-page="governance">
+      <button class="sub active" data-sub="queue">My queue <span class="count" id="count-queue"></span></button>
+      <button class="sub" data-sub="cases">Review cases</button>
+      <button class="sub" data-sub="tickets">Tickets <span class="count" id="count-tickets"></span></button>
+      <button class="sub" data-sub="advocate">Advocate desktop <span class="count" id="count-handoffs"></span></button>
+      <button class="sub" data-sub="activity">Activity</button>
+    </nav>
+    <div class="subpage active" id="sub-queue"></div>
+    <div class="subpage" id="sub-cases"></div>
+    <div class="subpage" id="sub-tickets"></div>
+    <div class="subpage" id="sub-advocate"></div>
+    <div class="subpage" id="sub-activity"></div>
+  </section>
+
+  <!-- ============================================================ ADMIN -->
+  <section class="page" id="page-admin">
+    <div class="pagehead"><div><h1>Admin</h1><p>Measure quality, run and watch the pipeline, tune performance within the guardrails, track cost and usage, export reports, and use the prototype's command-line tools.</p></div></div>
+    <nav class="subtabs" data-page="admin">
+      <button class="sub active" data-sub="dashboard">Dashboard</button>
+      <button class="sub" data-sub="pipeline">Pipeline</button>
+      <button class="sub" data-sub="performance">Performance</button>
+      <button class="sub" data-sub="cost">Cost &amp; usage</button>
+      <button class="sub" data-sub="reports">Reports</button>
+      <button class="sub" data-sub="cli">CLI</button>
+    </nav>
+    <div class="note warn" id="admin-note" hidden>You're acting as someone without the admin or knowledge-ops role: you can look, but changing settings, running the pipeline and the CLI need an admin such as <a href="#" data-become="U-ADM1">Robin Hale</a>.</div>
+    <div class="subpage active" id="sub-dashboard"></div>
+    <div class="subpage" id="sub-pipeline"></div>
+    <div class="subpage" id="sub-performance"></div>
+    <div class="subpage" id="sub-cost"></div>
+    <div class="subpage" id="sub-reports"></div>
+    <div class="subpage" id="sub-cli"></div>
+  </section>
+</main>
+
+<div class="modal" id="modal" hidden><div class="box"><button class="x" id="modal-x" aria-label="Close">×</button><div id="modal-body"></div></div></div>
+<div class="toast" id="toast" hidden></div>
+<div class="busy" id="busy" hidden><div class="spin"></div><span id="busy-text">Working…</span></div>
+
+<script>
+/* ES5 only here: tell people on very old browsers what to do instead of showing a blank page */
+(function () {
+  var ok = window.fetch && window.Promise && window.CSS && CSS.supports && CSS.supports("display", "grid") && CSS.supports("--a", "0");
+  if (!ok) { document.getElementById("oldbrowser").hidden = false; document.querySelector("main").style.display = "none"; document.querySelector(".appbar").style.display = "none"; }
+})();
+</script>
+<script src="/app.js?v=10"></script>
+<script src="/customer.js?v=10"></script>
+<script src="/governance.js?v=10"></script>
+<script src="/admin.js?v=10"></script>
+<script src="/demo.js?v=10"></script>
+<script>boot();</script>
+</body>
+</html>

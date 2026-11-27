@@ -1,0 +1,34 @@
+{
+  "result": {
+    "sys_id": "0eb57de11fbdccc2c409074c7a8a4d58",
+    "number": "KB0010103",
+    "short_description": "Over-the-counter (OTC) allowance",
+    "text": "\n<h2>OTC allowance</h2>\n<p>Members get a quarterly allowance to buy approved over-the-counter health items such as pain relievers, cold medicine, vitamins and first-aid supplies. The allowance loads on the benefit card on the first day of each quarter and does not roll over.</p>\n<table border=\"1\"><tr><th>Plan</th><th>FL</th><th>TX</th><th>AZ</th></tr>\n<tr><td>Sample Advantage Gold (HMO)</td><td>$75 / quarter</td><td>$75 / quarter</td><td>$100 / quarter</td></tr>\n<tr><td>Sample Advantage Silver (PPO)</td><td>$50 / quarter</td><td>$50 / quarter</td><td>$50 / quarter</td></tr>\n<tr><td>Sample Rx Basic (PDP)</td><td colspan=\"3\">Not included</td></tr></table>\n<p>Not covered: alcohol, tobacco, cosmetics, and items for someone other than the member.</p>\n<h2>OTC order disclaimer</h2><p>Read with any OTC allowance answer.</p>\n<p>Verbatim (Legal): \"Over-the-counter items must be ordered through the plan's OTC catalog or an approved retailer. Unused allowance does not carry over to the next quarter.\"</p>\n<h2>ES: Aviso de pedidos OTC</h2><p>Verbatim (Legal): \"Los artículos de venta libre deben pedirse por el catálogo OTC del plan o en una tienda aprobada. La asignación que no use no pasa al siguiente trimestre.\"</p>",
+    "kb_knowledge_base": {
+      "display_value": "Member Services KB",
+      "value": "68654ffba9bac699a5b3e9f0956e0b55"
+    },
+    "kb_category": {
+      "display_value": "Benefits > OTC",
+      "value": "acbb534137cfed0565bff9e88ca9973b"
+    },
+    "workflow_state": "published",
+    "article_type": "html",
+    "language": "en",
+    "author": {
+      "display_value": "Pat Rivera",
+      "value": "0e683621a66f3d78b96d963c27fe177a"
+    },
+    "sys_created_on": "2026-01-06 08:30:00",
+    "sys_updated_on": "2026-11-27 10:43:42",
+    "sys_updated_by": "Pat Rivera",
+    "valid_to": "2027-01-01",
+    "version": "1.1",
+    "meta": "",
+    "can_read_user_criteria": [
+      "Members - Public"
+    ],
+    "sys_view_count": 0,
+    "url": "https://servicenow.example.com/kb_view.do?sysparm_article=KB0010103"
+  }
+}

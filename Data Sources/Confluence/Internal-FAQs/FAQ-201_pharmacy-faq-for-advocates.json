@@ -1,0 +1,56 @@
+{
+  "id": "880149",
+  "type": "page",
+  "status": "current",
+  "title": "FAQ-201 Pharmacy FAQ for advocates",
+  "space": {
+    "key": "CCOPS",
+    "name": "Contact Center Operations"
+  },
+  "history": {
+    "createdBy": {
+      "displayName": "Jordan Lee"
+    },
+    "createdDate": "2024-06-11T10:00:00.000Z"
+  },
+  "version": {
+    "number": 1,
+    "by": {
+      "displayName": "Jordan Lee"
+    },
+    "when": "2024-06-11T16:20:00.000Z"
+  },
+  "ancestors": [
+    {
+      "title": "Contact Center Operations Home"
+    },
+    {
+      "title": "FAQs"
+    }
+  ],
+  "metadata": {
+    "labels": {
+      "results": [
+        {
+          "name": "pharmacy"
+        },
+        {
+          "name": "faq"
+        }
+      ]
+    }
+  },
+  "restrictions": {
+    "read": []
+  },
+  "body": {
+    "storage": {
+      "representation": "storage",
+      "file": "FAQ-201_pharmacy-faq-for-advocates.xhtml"
+    }
+  },
+  "_links": {
+    "webui": "/spaces/CCOPS/pages/880149/pharmacy-faq-for-advocates",
+    "base": "https://confluence.example.com"
+  }
+}

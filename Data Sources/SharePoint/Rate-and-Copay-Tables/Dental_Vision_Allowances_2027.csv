@@ -1,0 +1,11 @@
+plan_code,benefit,item,amount_usd,frequency,effective_date
+GOLD-HMO,dental,annual_maximum,1500,per year,2027-01-01
+GOLD-HMO,dental,preventive_cleanings,0,2 per year,2027-01-01
+GOLD-HMO,vision,routine_eye_exam,0,1 per year,2027-01-01
+GOLD-HMO,vision,eyewear_allowance,250,per year,2027-01-01
+SILVER-PPO,dental,annual_maximum,1000,per year,2027-01-01
+SILVER-PPO,dental,preventive_cleanings,0,2 per year,2027-01-01
+SILVER-PPO,vision,routine_eye_exam,0,1 per year,2027-01-01
+SILVER-PPO,vision,eyewear_allowance,150,per year,2027-01-01
+RX-PDP,dental,not_covered,,,2027-01-01
+RX-PDP,vision,not_covered,,,2027-01-01

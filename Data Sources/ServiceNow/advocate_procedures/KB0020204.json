@@ -1,0 +1,34 @@
+{
+  "result": {
+    "sys_id": "9747ecd1906db244336eee8fc213ed2d",
+    "number": "KB0020204",
+    "short_description": "Check prior authorization status",
+    "text": "\n<h2>Check PA status</h2>\n<ol><li>Open <strong>Utilization Mgmt > PA requests</strong> and search by drug.</li>\n<li>Status meanings: <em>Received</em>, <em>In clinical review</em>, <em>Approved</em> (with end date), <em>Denied</em> (letter sent).</li>\n<li>Standard decisions within 72 hours; expedited within 24 hours.</li>\n<li>If denied, read the appeal rights statement (KB0030306) and offer to start an appeal.</li></ol>\n<p>Clinical questions about the drug go to Clinical Pharmacy; do not give medical advice.</p>",
+    "kb_knowledge_base": {
+      "display_value": "Advocate Knowledge",
+      "value": "bfb4c25f9d60ab55d64c4968036af3a9"
+    },
+    "kb_category": {
+      "display_value": "Pharmacy > Prior authorization",
+      "value": "a11acb55a950ee68762da2f7100b405d"
+    },
+    "workflow_state": "published",
+    "article_type": "html",
+    "language": "en",
+    "author": {
+      "display_value": "Clinical Pharmacy",
+      "value": "1a76f0d92ef8cf7e5f4a60752ccef813"
+    },
+    "sys_created_on": "2026-03-10 09:00:00",
+    "sys_updated_on": "2026-03-10 09:00:00",
+    "sys_updated_by": "clinical.pharmacy",
+    "valid_to": "2026-12-31",
+    "version": "1.0",
+    "meta": "",
+    "can_read_user_criteria": [
+      "Advocates"
+    ],
+    "sys_view_count": 0,
+    "url": "https://servicenow.example.com/kb_view.do?sysparm_article=KB0020204"
+  }
+}

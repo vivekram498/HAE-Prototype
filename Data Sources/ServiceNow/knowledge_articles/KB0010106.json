@@ -1,0 +1,34 @@
+{
+  "result": {
+    "sys_id": "6d9753ec6c434e7397345341564dd900",
+    "number": "KB0010106",
+    "short_description": "Dental and vision benefits (2027 plan year) - DRAFT",
+    "text": "\n<h2>Dental (2027)</h2>\n<ul><li>Two preventive cleanings and two oral exams per year at no cost, in network.</li>\n<li>Fillings and simple extractions: 50% after deductible.</li>\n<li>Annual dental maximum: <strong>Gold $1,500</strong>; <strong>Silver $1,000</strong>. PDP: no dental benefit.</li></ul>\n<h2>Vision (2027)</h2>\n<ul><li>One routine eye exam per year at no cost.</li><li>Eyewear allowance: Gold $250 (up from $200); Silver $150.</li></ul>\n<p><em>Waiting on final EOC sign-off before publishing. Effective 01/01/2027.</em></p>",
+    "kb_knowledge_base": {
+      "display_value": "Member Services KB",
+      "value": "68654ffba9bac699a5b3e9f0956e0b55"
+    },
+    "kb_category": {
+      "display_value": "Benefits > Dental and vision",
+      "value": "0717920daf1971ad72a935ab59dcf937"
+    },
+    "workflow_state": "draft",
+    "article_type": "html",
+    "language": "en",
+    "author": {
+      "display_value": "Benefits Content Team",
+      "value": "762eefebc171058c38dc28af78526b78"
+    },
+    "sys_created_on": "2026-10-02 09:15:00",
+    "sys_updated_on": "2026-11-18 17:40:00",
+    "sys_updated_by": "benefits.content.team",
+    "valid_to": "2028-01-01",
+    "version": "1.0",
+    "meta": "",
+    "can_read_user_criteria": [
+      "Members - Public"
+    ],
+    "sys_view_count": 0,
+    "url": "https://servicenow.example.com/kb_view.do?sysparm_article=KB0010106"
+  }
+}

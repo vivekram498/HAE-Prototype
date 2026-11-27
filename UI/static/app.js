@@ -97,6 +97,7 @@ $$(".tab").forEach(function (b) { b.onclick = function () { show(b.dataset.tab);
 $$(".subtabs").forEach(function (nav) { $$(".sub", nav).forEach(function (b) { b.onclick = function () { selectSub(nav.dataset.page, b.dataset.sub); }; }); });
 function onShow(tab) {
   if (tab === "demo") return renderDemo();
+  if (tab === "graph") return renderGraph();
   var nav = $('.subtabs[data-page="' + tab + '"]');
   if (tab === "admin") $("#admin-note").hidden = isAdmin();
   if (nav) onSub(tab, $(".sub.active", nav).dataset.sub);
@@ -223,7 +224,7 @@ function boot() {
     }).join("");
     become(store.get("actor") && us.some(function (u) { return u.user_id === store.get("actor"); }) ? store.get("actor") : "U-KR1", true);
     var h = (location.hash || "").replace("#", "").split("/");
-    var tab = ["demo", "customer", "governance", "admin"].indexOf(h[0]) >= 0 ? h[0] : "demo";
+    var tab = ["demo", "customer", "governance", "graph", "admin"].indexOf(h[0]) >= 0 ? h[0] : "demo";
     if (h[1]) selectSub(tab, h[1], true);
     show(tab);
     refreshChips(); setInterval(refreshChips, 15000);

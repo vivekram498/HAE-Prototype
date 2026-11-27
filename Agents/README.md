@@ -62,7 +62,7 @@ python3 run_pipeline.py --test
 - `--fresh` deletes every agent's workspace and the storage layer's data (generated output only) and runs from scratch.
 - With no options, it runs every agent once. Each one processes only new or changed items.
 - `--status` shows the human task queue (from the storage layer's knowledge store), holds, and a storage summary.
-- `--test` runs the storage layer's and every agent's test suite: 226 tests in total, including the storage layer, governance, the Answer Engine, the web UI and the launchers.
+- `--test` runs the storage layer's and every agent's test suite: 227 tests in total, including the storage layer, governance, the Answer Engine, the web UI and the launchers.
 
 `run_pipeline.py` is the **orchestrator** from Step 3. It runs the seven agents, then [Governance](../Governance/README.md) and `--promote`. It fixes the order, stops if an agent fails (a bad *document* is quarantined inside its agent, and the run continues), and collects every agent's hand-offs into one view. It doesn't do any agent's work itself.
 

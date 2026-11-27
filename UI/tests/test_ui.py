@@ -67,7 +67,7 @@ class UITests(unittest.TestCase):
         self.assertIn("Answer Engine", html)
         code, js = self.call("/app.js")
         self.assertIn("function api(", js)
-        for name in ("customer.js", "governance.js", "admin.js", "demo.js"):
+        for name in ("customer.js", "governance.js", "admin.js", "demo.js", "graph.js"):
             code, _ = self.call("/" + name)
             self.assertEqual(code, 200, name)
         _, other = self.call("/../../Storage%20Layer/storage_policy.md")
@@ -332,6 +332,19 @@ class UITests(unittest.TestCase):
         self.assertEqual(code, 200)
         self.assertTrue(any(i["id"] == "ticket|" + r["ticket_id"] for i in self.queue("content_owner", "U-CO1")))
         self.assertFalse(any(i["id"] == item["id"] for i in self.queue("advocate", "U-ADV1")))
+
+    def test_knowledge_graph(self):
+        code, g = self.call("/api/graph")
+        self.assertEqual(code, 200)
+        kinds = {n["kind"] for n in g["nodes"]}
+        self.assertTrue({"kb", "intent", "document", "unit"} <= kinds, kinds)
+        ids = {n["id"] for n in g["nodes"]}
+        self.assertTrue(all(e["src"] in ids and e["dst"] in ids for e in g["edges"]), "every edge joins two listed nodes")
+        rels = {e["rel"] for e in g["edges"]}
+        self.assertTrue({"from_document", "has_intent", "in_kb"} <= rels, rels)
+        unit = next(n for n in g["nodes"] if n["kind"] == "unit")
+        self.assertIn(unit["status"], ("serving", "scheduled", "in review", "held", "not indexed", "rejected", "retired", "retire approved"))
+        self.assertEqual(sum(g["counts"]["nodes"].values()), len(g["nodes"]))
 
     def test_flow_and_journey(self):
         code, f = self.call("/api/flow")

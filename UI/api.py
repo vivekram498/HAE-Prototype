@@ -716,6 +716,57 @@ def flow_view():
     return flow.build(storage(), gov_cases(), all_holds())
 
 
+def graph_view():
+    """The knowledge graph for the Knowledge graph tab: every node and edge, with readable labels and each unit's status."""
+    st = storage()
+    db = st.db["retrieval.db"]
+    rows = {r["id"]: {"kind": r["kind"], "props": json.loads(r["props"] or "{}")} for r in db.q("SELECT id, kind, props FROM nodes")}
+    edges = [{"src": r["src"], "rel": r["rel"], "dst": r["dst"], "props": json.loads(r["props"] or "{}")}
+             for r in db.q("SELECT src, rel, dst, props FROM edges")]
+    docs = {r["item_key"]: dict(r) for r in st.db["knowledge.db"].q("SELECT item_key, source, title, owner FROM documents")}
+    units = {u["unit_id"]: u for u in st.knowledge.units()}
+
+    def kind_of(nid):
+        for prefix, kind in (("kb:", "kb"), ("intent:", "intent"), ("disclaimer:", "disclaimer"), ("doc:", "document")):
+            if nid.startswith(prefix):
+                return kind
+        return "unit"
+
+    def status_of(u):
+        if not u:
+            return "not indexed"
+        if u.get("serving") == 1:
+            return "serving"
+        if u.get("approval_status") == "scheduled":
+            return "scheduled"
+        if u.get("approval_status") in ("rejected", "retired", "retire_approved"):
+            return u["approval_status"].replace("_", " ")
+        if u.get("ready") == 1:
+            return "in review"
+        return "held"
+    nodes = {}
+    for nid in set(rows) | {e["src"] for e in edges} | {e["dst"] for e in edges}:
+        kind = kind_of(nid)
+        props = (rows.get(nid) or {}).get("props", {})
+        n = {"id": nid, "kind": kind}
+        if kind == "unit":
+            u = units.get(nid) or {}
+            d = docs.get(nid.split("#")[0], {})
+            n.update(label=props.get("heading") or u.get("heading") or nid.split("#")[-1], document=d.get("title") or nid.split("#")[0],
+                     source=nid.split(":")[0], status=status_of(units.get(nid)), intent=u.get("intent"), type=u.get("type"),
+                     audience=u.get("audience"), lang=u.get("lang"), freshness=u.get("freshness"))
+        elif kind == "document":
+            key = nid[4:]
+            d = docs.get(key, {})
+            n.update(label=d.get("title") or key.split(":", 1)[-1], source=key.split(":")[0], owner=d.get("owner"), item_key=key)
+        else:
+            n.update(label=nid.split(":", 1)[1], **{k: v for k, v in props.items() if isinstance(v, (str, int, float))})
+        nodes[nid] = n
+    counts = {"nodes": _count(n["kind"] for n in nodes.values()), "edges": _count(e["rel"] for e in edges),
+              "units": _count(n["status"] for n in nodes.values() if n["kind"] == "unit")}
+    return {"nodes": sorted(nodes.values(), key=lambda n: n["id"]), "edges": edges, "counts": counts}
+
+
 def taxonomy():
     t = jload(os.path.join(AGENTS, "Classify and tag Agent", "taxonomy.json"), {})
     return {"intents": [{"id": i["id"], "kb": i.get("kb"), "topic": i.get("topic"), "subtopic": i.get("subtopic")} for i in t.get("intents", [])],
@@ -878,6 +929,8 @@ def handle(method, path, body=None):
                 return 200, flow_view(), "json"
             if p == "/api/journey":
                 return 200, flow.journey(storage(), q.get("item_key", ""), gov_cases()), "json"
+            if p == "/api/graph":
+                return 200, graph_view(), "json"
             if p == "/api/taxonomy":
                 return 200, taxonomy(), "json"
             if p == "/api/notes":

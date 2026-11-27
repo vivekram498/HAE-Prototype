@@ -44,6 +44,7 @@ The launcher, **Admin › Pipeline › Rebuild from scratch + baseline** and `py
 | | Tickets | Correction tickets, knowledge-gap tickets and merge tickets, with their status. Authors and content owners work them here or in their queue. |
 | | Advocate desktop | The hand-off queue (every "I don't know" from a customer channel), search of approved knowledge with the lines to read exactly, and the citation. Close a hand-off, or report a knowledge gap to the content owner. |
 | | Activity | Decisions (accepted and refused), comments, tickets and hand-offs, newest first. |
+| **Knowledge graph** | | The graph the agents build in the storage layer: knowledge bases, intents, must-read disclaimers, source documents and knowledge units, linked by "in knowledge base", "answers intent", "part of document", "must be read with", "Spanish version of", "near duplicate of", "merged into" and "conflicts with". Units are coloured by status (serving, scheduled, in review, held). Pan, zoom, drag nodes, search, filter by node or link type, and click a node to see its details and every connection. |
 | **Admin** | Dashboard | Answer quality (golden-set accuracy, correct "I don't know", consistency, wrong-topic, policy abstentions), knowledge (documents, units, serving, scheduled, staging, freshness), usage (questions, answer rate, hand-offs, latency, cache), governance and safety (open cases, queues, tickets, PHI masked, input-guard blocks, audit chain), charts, and the golden set question by question. |
 | | Pipeline | Run the pipeline, rebuild (with or without the baseline) or run all tests, with output streaming live. Below it, a CLI-style table shows **where every raw file is**, stage by stage (✔ done, ⏸ waiting for a person, ✖ quarantined, ◆ scheduled). Click a file to see its whole journey, event by event, including people's decisions. |
 | | Performance | Answer Engine settings within the guardrails, the confidence-floor trade-off on the golden set, latency, and each agent's last run time. |
@@ -94,15 +95,16 @@ All comments, verbatim and edits pass the PHI input guard: a member ID, phone nu
 | `server.py` | A local HTTP server (`http.server`) that serves `static/` and the `/api/*` routes. |
 | `api.py` | Everything behind the page. It calls the Answer Engine, the governance agent and the pipeline agents' own command lines; one lock serialises actions; it logs each action to the launcher window. |
 | `jobs.py` | Background jobs with live output (pipeline runs, rebuilds, tests, demo steps), shown on the page and in the launcher window. |
+| `api.py` · `graph_view()` | The Knowledge graph tab's data: every node and edge from the storage layer, with labels and unit status. |
 | `flow.py` | Where every raw file is in the pipeline, and one file's journey, from the storage layer's event bus, the holds and the cases. |
 | `demo.py` | The 17 Run demo steps. |
 | `seed.py` | The baseline library, through the real agents and governance. |
 | `sources.py` | The simulated source-system edit, with backups and restore. |
 | `cli.py` | The Admin CLI's allowlist and parser. |
 | `users.json` | Fictional people and their roles. |
-| `static/` | `index.html`, `styles.css`, and `app.js` (core), `customer.js`, `governance.js`, `admin.js`, `demo.js`: plain JavaScript, no framework. |
+| `static/` | `index.html`, `styles.css`, and `app.js` (core), `customer.js`, `governance.js`, `admin.js`, `demo.js`, `graph.js`: plain JavaScript, no framework. |
 | `workspace/` | Generated: tickets, task status, hand-offs, comments, CLI history and source backups. |
-| `tests/test_ui.py` | Starts the server in a temporary copy of the prototype and drives every endpoint and action type, including tag correction, merge, verbatim, hand-offs, the flow view, live jobs, the CLI and the browser-compatibility check (23 tests). |
+| `tests/test_ui.py` | Starts the server in a temporary copy of the prototype and drives every endpoint and action type, including tag correction, merge, verbatim, hand-offs, the flow view, the knowledge graph, live jobs, the CLI and the browser-compatibility check (24 tests). |
 | `tests/test_launcher.py` | First launch builds, approves the baseline and serves answers; a second launch reuses it; the Mac and Windows launchers are well-formed (5 tests). |
 
 ---

@@ -379,3 +379,30 @@ table.t tr.sel td { background: var(--brandbg); }
 
 /* author credit, quiet and out of the way */
 .credit { text-align: center; font-size: 12px; color: #94a3b8; padding: 0 0 24px; }
+
+/* ------------------------------------------------------------ knowledge graph tab */
+.kgbar { padding: 12px 14px; }
+.kgchip { border: 1px solid var(--line2); background: #fff; border-radius: 16px; padding: 3px 10px; font-size: 12.5px; cursor: pointer; display: inline-flex; gap: 6px; align-items: center; }
+.kgchip i { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
+.kgchip b { width: 18px; height: 0; border-top: 3px solid; display: inline-block; }
+.kgchip .n { background: #eef2f7; border-radius: 10px; padding: 0 6px; font-size: 11px; }
+.kgchip.off { opacity: .4; text-decoration: line-through; }
+.kgstat { font-size: 12.5px; display: inline-flex; gap: 5px; align-items: center; color: var(--ink2); margin-right: 6px; }
+.kgstat i { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
+.kgwrap { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 14px; margin-top: 14px; align-items: start; }
+@media (max-width: 1100px) { .kgwrap { grid-template-columns: minmax(0, 1fr); } }
+.kgcanvas { padding: 0; position: relative; overflow: hidden; background: #fbfcfe; }
+#kg { display: block; width: 100%; height: calc(100vh - 330px); min-height: 560px; cursor: grab; user-select: none; }
+#kg:active { cursor: grabbing; }
+#kg .kgnode { cursor: pointer; }
+.kglabel { font: 600 11px -apple-system, "Segoe UI", Roboto, sans-serif; fill: #334155; paint-order: stroke; stroke: #fbfcfe; stroke-width: 3px; pointer-events: none; }
+.kglabel.kg-kb { fill: #3730a3; font-weight: 700; }
+.kglabel.kg-intent { fill: #0f766e; }
+.kglabel.kg-disclaimer { fill: #be185d; }
+.kghint { position: absolute; left: 12px; bottom: 8px; }
+.kgtip { position: absolute; pointer-events: none; background: #0f172a; color: #fff; padding: 6px 10px; border-radius: 8px; font-size: 12.5px; max-width: 320px; box-shadow: 0 6px 20px rgba(2, 6, 23, .25); }
+.kgside { max-height: calc(100vh - 330px); min-height: 560px; overflow: auto; }
+.kgrel { margin-bottom: 10px; }
+.kglink { display: flex; gap: 8px; align-items: center; width: 100%; text-align: left; border: 0; background: none; padding: 4px 6px; border-radius: 6px; cursor: pointer; font-size: 12.5px; }
+.kglink:hover { background: #eef2f7; }
+.kglink i { width: 9px; height: 9px; border-radius: 50%; flex: none; display: inline-block; }

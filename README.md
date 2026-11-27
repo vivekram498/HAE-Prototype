@@ -75,7 +75,7 @@ python3 run_prototype.py --test
 - `--search` runs hybrid search on the staging index.
 - `--doc` follows one document through every agent.
 - `--ask "question" --channel sms` asks the Answer Engine from the command line.
-- `--test` runs every test suite: the storage layer, seven agents, governance, Answer Engine, web UI and launchers, 226 tests.
+- `--test` runs every test suite: the storage layer, seven agents, governance, Answer Engine, web UI and launchers, 227 tests.
 - `--reset-sources` undoes source edits made in the UI. Run `--fresh` after it.
 - `--queue --user U-KR1` shows a reviewer's governance queue in the terminal.
 

@@ -6,12 +6,7 @@ A runnable prototype of the production design (see [Designs and architecture dia
 
 [![Solution architecture](Designs,%20Roadmaps,%20tradeoffs%20presentation/images/1-solution-architecture.png)](Designs,%20Roadmaps,%20tradeoffs%20presentation/)
 
-The architecture, roadmap and tradeoffs are in two folders:
-
-| Folder | What's inside |
-|---|---|
-| **[Designs, Roadmaps, tradeoffs presentation](Designs,%20Roadmaps,%20tradeoffs%20presentation/)** | The two architecture diagrams (solution architecture and production design) as PNG and SVG, the interactive architecture page, the editable draw.io source, and the presentation (problem brief, service design, prototype, roadmap, tradeoffs) |
-| **[Designs](Designs/)** | The written [solution architecture](Designs/1-Solution-Architecture.md) and [production design](Designs/2-Production-Design.md), and the [problem statement](Designs/Problem-Statement.md) |
+The architecture, roadmap and tradeoffs are in the **[Designs, Roadmaps, tradeoffs presentation](Designs,%20Roadmaps,%20tradeoffs%20presentation/)** folder: the two architecture diagrams (solution architecture and production design) as PNG and SVG, the interactive architecture page, the editable draw.io source, and the presentation (problem brief, service design, prototype, roadmap, tradeoffs).
 
 **How to view the architecture diagrams**
 

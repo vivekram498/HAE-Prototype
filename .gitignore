@@ -9,3 +9,6 @@ __pycache__/
 # OS clutter
 .DS_Store
 Thumbs.db
+
+# Editor backups (draw.io and others)
+*.bkp

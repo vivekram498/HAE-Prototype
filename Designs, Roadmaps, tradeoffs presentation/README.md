@@ -2,7 +2,7 @@
 
 **Knowledge & Search / Answer Engine** · prepared by **Vivek Polisetty**
 
-Click a diagram to open it full size. The SVG versions stay sharp when you zoom in.
+Click a diagram to open it full size. The SVG versions stay sharp when you zoom in. Both diagrams are exported from the draw.io source in this folder and carry the author credit: under the heading on the production design, and at the bottom right of the solution architecture.
 
 ## 1 · Solution architecture
 

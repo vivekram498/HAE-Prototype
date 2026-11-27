@@ -117,11 +117,42 @@ function become(uid, silent) {
   ME = u; store.set("actor", uid); $("#actor").value = uid;
   $("#me-avatar").textContent = initials(u.name); $("#me-avatar").style.background = colorFor(u.user_id);
   $("#me-roles").textContent = u.roles.map(function (r) { return ROLE_LABEL[r] || r; }).join(" · ");
+  syncUserMenu();
   if (!silent) { toast("You're now acting as " + u.name + " (" + $("#me-roles").textContent + ")"); onShow(STATE.tab); }
 }
 function userName(uid) { var u = USERS.filter(function (x) { return x.user_id === uid; })[0]; return u ? u.name : uid; }
 function firstWith(role) { return USERS.filter(function (u) { return u.roles.indexOf(role) >= 0; })[0]; }
 $("#actor").onchange = function () { become(this.value); };
+
+// custom picker: always opens downward (the native one can open upward on a Mac)
+function buildUserMenu(groups) {
+  var sel = $("#actor"), wrap = sel.parentNode;
+  var btn = document.createElement("button"); btn.type = "button"; btn.className = "umenu-btn"; btn.id = "umenu-btn";
+  btn.setAttribute("aria-haspopup", "listbox"); btn.setAttribute("aria-expanded", "false"); btn.setAttribute("aria-label", "Acting as");
+  var menu = document.createElement("div"); menu.className = "umenu"; menu.id = "umenu"; menu.hidden = true; menu.setAttribute("role", "listbox");
+  menu.innerHTML = Object.keys(groups).map(function (r) {
+    return '<div class="umenu-group">' + esc(ROLE_LABEL[r] || r) + "</div>" + groups[r].map(function (u) {
+      return '<button type="button" class="umenu-item" role="option" data-uid="' + u.user_id + '"><span class="umenu-dot" style="background:' + colorFor(u.user_id) + '">' + esc(initials(u.name)) + "</span>" + esc(u.name) + "</button>";
+    }).join("");
+  }).join("");
+  sel.hidden = true; wrap.insertBefore(btn, sel); wrap.appendChild(menu);
+  function close() { menu.hidden = true; btn.setAttribute("aria-expanded", "false"); }
+  btn.onclick = function (e) {
+    e.stopPropagation(); var open = menu.hidden; menu.hidden = !open; btn.setAttribute("aria-expanded", String(open));
+    if (open) { var cur = menu.querySelector(".umenu-item.on"); if (cur) cur.scrollIntoView({ block: "nearest" }); }
+  };
+  menu.onclick = function (e) {
+    var it = e.target.closest(".umenu-item"); if (!it) return; e.stopPropagation(); close();
+    if (it.dataset.uid !== (ME && ME.user_id)) become(it.dataset.uid);
+  };
+  document.addEventListener("click", function (e) { if (!menu.hidden && !e.target.closest(".actor")) close(); });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape" && !menu.hidden) { close(); btn.focus(); } });
+}
+function syncUserMenu() {
+  var b = $("#umenu-btn"); if (!b || !ME) return;
+  b.innerHTML = esc(ME.name) + '<span class="umenu-caret">▾</span>';
+  Array.prototype.forEach.call(document.querySelectorAll(".umenu-item"), function (i) { i.classList.toggle("on", i.dataset.uid === ME.user_id); i.setAttribute("aria-selected", String(i.dataset.uid === ME.user_id)); });
+}
 
 function refreshChips() {
   return api("/api/overview").then(function (o) {
@@ -245,6 +276,7 @@ function boot() {
     $("#actor").innerHTML = Object.keys(groups).map(function (r) {
       return '<optgroup label="' + esc(ROLE_LABEL[r] || r) + '">' + groups[r].map(function (u) { return '<option value="' + u.user_id + '">' + esc(u.name) + "</option>"; }).join("") + "</optgroup>";
     }).join("");
+    buildUserMenu(groups);
     become(store.get("actor") && us.some(function (u) { return u.user_id === store.get("actor"); }) ? store.get("actor") : "U-KR1", true);
     var h = (location.hash || "").replace("#", "").split("/");
     var tab = ["demo", "customer", "governance", "graph", "admin"].indexOf(h[0]) >= 0 ? h[0] : "demo";

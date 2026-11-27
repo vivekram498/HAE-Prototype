@@ -2,6 +2,12 @@
 
 A runnable prototype of the production design (`../Designs`). It has made-up source documents, the seven pipeline agents (Steps 2 and 3), governance (Step 4), the Answer Engine (Step 5), the storage layer they all share, and a web UI for customers, reviewers and admins.
 
+## Download
+
+**[⬇ Download the prototype (zip)](https://github.com/vivekram498/HAE-Prototype/archive/refs/heads/main.zip)**, or on GitHub click **Code › Download ZIP**. Unzip it anywhere (it unzips as `HAE-Prototype-main`), then follow "Start here" below. The download has no generated data: the first launch builds it, in about 15 seconds.
+
+With git: `git clone https://github.com/vivekram498/HAE-Prototype.git`
+
 ## Start here: double-click
 
 **Needs only Python 3.9 or later**, free from [python.org](https://www.python.org/downloads/). Everything else is the standard library, including SQLite. No packages, no internet, no accounts and no other setup. Share the whole `Prototype` folder (zip it, unzip it anywhere), then:

@@ -2,7 +2,7 @@
 """Where every raw file is in the pipeline: one row per source document, one cell per stage (standard library only).
 
 Built from the storage layer's event bus (what each agent emitted for the item), the agents' current holds, the governance
-cases and the serving index. Used by Admin › Pipeline and the Run demo tab.
+cases and the serving index. Used by Admin › Pipeline and the Run Pipeline tab.
 """
 import json
 

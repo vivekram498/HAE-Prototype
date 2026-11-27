@@ -1,5 +1,5 @@
 # Prepared by Vivek Polisetty - Knowledge & Search / Answer Engine prototype
-"""Run demo: the whole prototype from an empty system to answers on every channel, one step at a time (standard library only).
+"""Run Pipeline tab: the whole prototype from an empty system to answers on every channel, one step at a time (standard library only).
 
 Every step uses the real components: the pipeline agents (run one by one), the governance agent (decisions as the fictional
 people in users.json), the Answer Engine, and the same actions the Governance tab's buttons send. Each step prints what
@@ -298,4 +298,4 @@ def start(step_id):
             return fn(job)
         finally:
             api.close_request_handles()
-    return jobs.start("demo", f"Run demo · {STEPS.index(spec) + 1}. {title}", body, lock=api.LOCK)
+    return jobs.start("demo", f"Run Pipeline · {STEPS.index(spec) + 1}. {title}", body, lock=api.LOCK)

@@ -123,7 +123,7 @@ def main(argv=None):
     url = f"http://127.0.0.1:{port}"
     say(f"\nThe prototype is running at {url}")
     say("It runs only on this computer. Keep this window open while you use it; close it (or press Ctrl+C) to stop.")
-    say("Start with the ▶ Run demo tab. Everything the page sets off (answers, decisions, pipeline runs) is logged below.\n")
+    say("Start with the ▶ Run Pipeline tab (step 1: it fills every other tab with data). Everything the page sets off (answers, decisions, pipeline runs) is logged below.\n")
     say("time      component   what happened")
     say("-" * 78)
     if not a.no_browser:

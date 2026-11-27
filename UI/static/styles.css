@@ -406,3 +406,18 @@ table.t tr.sel td { background: var(--brandbg); }
 .kglink { display: flex; gap: 8px; align-items: center; width: 100%; text-align: left; border: 0; background: none; padding: 4px 6px; border-radius: 6px; cursor: pointer; font-size: 12.5px; }
 .kglink:hover { background: #eef2f7; }
 .kglink i { width: 9px; height: 9px; border-radius: 50%; flex: none; display: inline-block; }
+
+/* step-1 banner: Run Pipeline fills every tab */
+.setup { display: flex; align-items: center; gap: 14px; border-radius: 12px; padding: 12px 16px; margin: 0 0 16px; font-size: 13.5px; border: 1px solid; }
+.setup .setup-n { width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; font-weight: 800; flex: none; color: #fff; }
+.setup span { color: inherit; }
+.setup.empty { background: #fff7e6; border-color: #fcd34d; color: #78350f; }
+.setup.empty .setup-n { background: #d97706; }
+.setup.partial { background: #eef2ff; border-color: #c7d2fe; color: #312e81; }
+.setup.partial .setup-n { background: #4f46e5; }
+.setup.done { background: #ecfdf3; border-color: #bbf7d0; color: #14532d; padding: 8px 14px; }
+.setup.done .setup-n { background: #16a34a; width: 24px; height: 24px; font-size: 12px; }
+
+/* app bar fits "Run Pipeline" and "Knowledge graph" on one line */
+.tab { white-space: nowrap; padding: 0 12px; }
+@media (max-width: 1500px) { .status-chips { display: none; } .actor { margin-left: auto; } }

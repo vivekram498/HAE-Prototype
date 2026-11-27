@@ -1,8 +1,8 @@
 /* Prepared by Vivek Polisetty - Knowledge & Search / Answer Engine prototype */
-/* Run demo tab: the whole prototype from an empty system to governed answers on every channel, step by step. */
+/* Run Pipeline tab: the whole prototype from an empty system to governed answers on every channel, step by step. */
 "use strict";
 var DEMO = { steps: [], status: {}, results: {}, cur: 0, auto: false, running: false, lines: {} };
-(function () {   // a reload keeps what the demo already showed (this browser tab only)
+(function () {   // a reload keeps what the pipeline run already showed (this browser tab only)
   try { var saved = JSON.parse(window.sessionStorage.getItem("demo") || "null"); if (saved) { DEMO.status = saved.status; DEMO.results = saved.results; DEMO.lines = saved.lines || {}; DEMO.cur = saved.cur || 0; } } catch (e) { /* ignore */ }
 })();
 function saveDemo() {
@@ -17,15 +17,15 @@ var WHO = { scratch: "Knowledge ops", ingest: "Ingest agent", phi: "PHI agent ·
 function renderDemo() {
   var el = $("#page-demo");
   if (!DEMO.steps.length) {
-    el.innerHTML = '<div class="row"><div class="spin dark"></div><span class="muted">Loading the demo…</span></div>';
+    el.innerHTML = '<div class="row"><div class="spin dark"></div><span class="muted">Loading the pipeline…</span></div>';
     return api("/api/demo/steps").then(function (s) { DEMO.steps = s; renderDemo(); }).catch(function (e) { toast(e.message, "bad"); });
   }
   var done = DEMO.steps.filter(function (s) { return DEMO.status[s.id] === "done"; }).length;
   var chapters = [];
   DEMO.steps.forEach(function (s, i) { if (!chapters.length || chapters[chapters.length - 1].name !== s.chapter) chapters.push({ name: s.chapter, steps: [] }); chapters[chapters.length - 1].steps.push(i); });
-  el.innerHTML = '<div class="hero-demo"><div class="kick">Run demo · about a minute</div><h1>From raw files to one governed answer on every channel</h1>' +
-    "<p>Watch the real agents work through the sample ServiceNow, SharePoint and Confluence content, see people approve it under the governance rules, then ask questions on chat, voice, SMS, email, the portal and AI agents. Nothing is staged: every step runs the actual components, and the terminal shows what each one prints.</p>" +
-    '<div class="row"><button class="btn primary lg" id="d-play">' + (DEMO.auto ? "❚❚ Pause after this step" : done && done < DEMO.steps.length ? "▶ Continue the demo" : done ? "▶ Play it again" : "▶ Play the whole demo") + '</button>' +
+  el.innerHTML = '<div class="hero-demo"><div class="kick">Step 1 · Run Pipeline · about a minute</div><h1>Start here: run the pipeline</h1>' +
+    "<p>This is the trigger for everything else: it takes the raw ServiceNow, SharePoint and Confluence files through the agents and governance into answers, and fills the Customer, Governance, Knowledge graph and Admin tabs with data. Watch the real agents work, see people approve content under the governance rules, then ask questions on every channel. Nothing is staged: the terminal shows what each component prints.</p>" +
+    '<div class="row"><button class="btn primary lg" id="d-play">' + (DEMO.auto ? "❚❚ Pause after this step" : done && done < DEMO.steps.length ? "▶ Continue pipeline progress" : done ? "▶ Run the pipeline again" : "▶ Watch pipeline progress") + '</button>' +
     '<button class="btn lg" id="d-next"' + (DEMO.running ? " disabled" : "") + ">Run next step</button><button class=\"btn lg\" id=\"d-restart\"" + (DEMO.running ? " disabled" : "") + ">⟲ Start over</button>" +
     '<span class="small" style="color:#8ea0bd;margin-left:6px">Step 1 clears every decision, ticket and serving unit, then it\'s all rebuilt live.</span></div>' +
     '<div class="progress"><i style="width:' + (100 * done / DEMO.steps.length) + '%"></i></div></div>' +
@@ -77,7 +77,7 @@ function playFrom(i, single) {
     .then(function () {
       DEMO.running = false; saveDemo(); refreshChips(); renderDemo();
       if (DEMO.auto && !single && DEMO.status[s.id] === "done" && i + 1 < DEMO.steps.length) setTimeout(function () { if (DEMO.auto && STATE.tab === "demo") playFrom(i + 1); }, 1600);
-      else if (DEMO.auto && i + 1 >= DEMO.steps.length) { DEMO.auto = false; toast("Demo complete: explore the Customer, Governance and Admin tabs", "good"); }
+      else if (DEMO.auto && i + 1 >= DEMO.steps.length) { DEMO.auto = false; toast("Pipeline complete: every tab now has data. Explore Customer, Governance, Knowledge graph and Admin", "good"); refreshSetup(); }
     });
 }
 

@@ -4,7 +4,7 @@
 
 What the prototype does and what it is built with. For how to run it, see the [README](README.md); for the architecture diagrams, see [Designs, Roadmaps, tradeoffs presentation](Designs,%20Roadmaps,%20tradeoffs%20presentation/).
 
-**At a glance:** Python 3.9+ standard library only (no packages, no internet, no LLM calls) · runs on macOS, Windows and Linux · 56 made-up source documents · 7 pipeline agents, a governance agent and an Answer Engine over one shared storage layer · a local web UI with 5 tabs · 227 automated tests.
+**At a glance:** Python 3.9+ standard library only (no packages, no internet, no LLM calls) · runs on macOS, Windows and Linux · 56 made-up source documents · 7 pipeline agents, a governance agent and an Answer Engine over one shared storage layer · a local web UI with 5 tabs (Run Pipeline first) · 227 automated tests.
 
 ---
 
@@ -66,7 +66,7 @@ Each agent reads the previous agent's events from the storage layer, works only 
 
 | Tab | Sub-tab | What you can do |
 |---|---|---|
-| **▶ Run demo** | – | 17 steps from an empty system to answers on every channel, each running the real components with live output; play all, step through, or rerun a step |
+| **▶ Run Pipeline** (step 1) | – | The trigger that fills every other tab: 17 steps from an empty system to answers on every channel, each running the real components with live output; watch all, step through, or rerun a step. Other tabs show a banner until it has run |
 | **Customer** | Member chat | Chat with citations, approver, confidence, effective date and feedback; "I don't know" with related topics and the advocate hand-off; a "why this answer" panel |
 | | All channels | One question, all seven channel renderings side by side, with a consistency check |
 | | IVR / voice | Caller and assistant turns, the SSML, and playback with the browser's voice |
@@ -181,7 +181,7 @@ The page talks to the server through these local routes (all JSON unless noted).
 | Customer channels | `POST /api/answer`, `POST /api/feedback`, `GET /api/handoffs` |
 | Governance | `GET /api/queue`, `GET /api/cases`, `GET /api/case/{id}`, `GET /api/unit`, `GET /api/source`, `GET /api/similar`, `GET /api/notes`, `GET /api/tickets`, `GET /api/phi_review`, `GET /api/taxonomy`, `GET /api/activity`, `POST /api/act` |
 | Knowledge graph and pipeline | `GET /api/graph`, `GET /api/flow`, `GET /api/journey` |
-| Run demo and jobs | `GET /api/demo/steps`, `POST /api/demo/run`, `GET /api/jobs`, `GET /api/jobs/{id}` |
+| Run Pipeline and jobs | `GET /api/demo/steps`, `POST /api/demo/run`, `GET /api/jobs`, `GET /api/jobs/{id}` |
 | Admin | `GET /api/admin/metrics`, `GET /api/admin/floor_sweep`, `GET /api/admin/report` (CSV), `GET` and `POST /api/admin/settings`, `POST /api/admin/cache/clear`, `POST /api/admin/evaluate`, `POST /api/admin/pipeline`, `POST /api/admin/job`, `POST /api/admin/tests`, `POST /api/admin/cli` |
 
 ---

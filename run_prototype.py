@@ -4,7 +4,7 @@
 
   python3 run_prototype.py                  # run the pipeline (only new or changed items)
   python3 run_prototype.py --fresh          # clear all generated output, run everything from scratch, approve the baseline library
-  python3 run_prototype.py --fresh --empty  # the same, but leave nothing approved (what Run demo starts from)
+  python3 run_prototype.py --fresh --empty  # the same, but leave nothing approved (what the Run Pipeline tab starts from)
   python3 run_prototype.py --ui             # the web UI, opened in your browser (same as double-clicking Launch Prototype)
   python3 run_prototype.py --test           # run every test suite (storage layer + 7 agents + governance + answers + UI)
   python3 run_prototype.py --status         # human task queue + storage layer summary

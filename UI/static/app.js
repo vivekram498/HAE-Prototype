@@ -83,6 +83,7 @@ function show(tab, sub) {
   $$(".page").forEach(function (p) { p.classList.toggle("active", p.id === "page-" + tab); });
   if (sub) selectSub(tab, sub, true);
   try { history.replaceState(null, "", "#" + tab + (STATE.subs[tab] ? "/" + STATE.subs[tab] : "")); } catch (e) { /* file:// or old browser */ }
+  drawSetup();
   onShow(tab);
   window.scrollTo(0, 0);
 }
@@ -130,8 +131,30 @@ function refreshChips() {
       '<span class="schip">people queues <i>' + total + "</i></span>";
     $("#tabcount-gov").textContent = total || "";
     window.COUNTS = o.queues;
+    window.OVERVIEW = o; drawSetup();
     return o;
   }).catch(function () { /* the page still works without the chips */ });
+}
+
+// ---------------------------------------------------------------- step 1: the pipeline fills every tab
+// Shown on every tab except Run Pipeline. With no data it tells first-time users to run the pipeline first.
+function refreshSetup() { return refreshChips(); }
+function drawSetup() {
+  var el = $("#setup-strip"), o = window.OVERVIEW; if (!el || !o) return;
+  if (STATE.tab === "demo") { el.hidden = true; return; }
+  var docs = (o.stats && o.stats["knowledge.documents"]) || 0, serving = o.serving_units || 0;
+  var go = '<button class="btn sm primary" data-go="demo">▶ Go to Run Pipeline</button>';
+  if (!docs) {
+    el.className = "setup empty";
+    el.innerHTML = '<span class="setup-n">1</span><div class="grow"><b>No data yet: run the pipeline first.</b> <span>Run Pipeline is the trigger step. It takes the sample documents through the agents and governance and fills this tab and every other one. Click “Watch pipeline progress” there; it takes about a minute.</span></div>' + go;
+  } else if (!serving) {
+    el.className = "setup partial";
+    el.innerHTML = '<span class="setup-n">1</span><div class="grow"><b>The pipeline has started, but nothing is approved yet.</b> <span>' + docs + " documents are ingested. Finish the Run Pipeline steps so content is approved and this tab fills with answers and metrics.</span></div>" + go;
+  } else {
+    el.className = "setup done";
+    el.innerHTML = '<span class="setup-n">✓</span><div class="grow"><b>Step 1 done: the pipeline has run.</b> <span>' + docs + " documents ingested, " + serving + ' units serving. Re-run it any time from ▶ Run Pipeline.</span></div><button class="btn sm ghost" data-go="demo">Run Pipeline</button>';
+  }
+  el.hidden = false;
 }
 
 // ---------------------------------------------------------------- live terminal for background jobs

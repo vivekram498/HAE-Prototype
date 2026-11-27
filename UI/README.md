@@ -31,7 +31,7 @@ The launcher, **Admin › Pipeline › Rebuild from scratch + baseline** and `py
 
 | Tab | Sub-tab | What you can do |
 |---|---|---|
-| **▶ Run demo** | | 17 steps from an empty system to answers on every channel, each running the real components with live output: raw files, the seven agents one by one (with a per-file flow table after each), review cases, an answer before and after approval, the team's queues, one answer on seven channels, "I don't know" handed to an advocate, Legal adding a missing disclaimer end to end, guardrails tried for real, and the dashboard. **Play the whole demo** runs them in order; you can also step through or rerun one. |
+| **▶ Run Pipeline** (step 1) | | The trigger step: until it has run, every other tab shows a banner saying so. 17 steps from an empty system to answers on every channel, each running the real components with live output: raw files, the seven agents one by one (with a per-file flow table after each), review cases, an answer before and after approval, the team's queues, one answer on seven channels, "I don't know" handed to an advocate, Legal adding a missing disclaimer end to end, guardrails tried for real, and the dashboard. **Watch pipeline progress** runs them in order; you can also step through or rerun one. |
 | **Customer** | Member chat | A chat assistant. Answers show their source, version, approver, confidence and effective date, with feedback buttons. "I don't know" shows related approved topics and the advocate hand-off. The side panel explains why. |
 | | All channels | Ask once and see all seven channel renderings side by side, with a check that they use the same unit and version. |
 | | IVR / voice | A call: what the caller says, the spoken reply, the SSML, and playback with your browser's voice. |
@@ -75,7 +75,7 @@ Pipeline holds have the owning agent's own decisions (keep / merge / drop, accep
 
 All comments, verbatim and edits pass the PHI input guard: a member ID, phone number or "Mr. Johnson" is refused.
 
-### Example round trip (also step 15 of the demo)
+### Example round trip (also step 15 of Run Pipeline)
 
 1. Ask "How much is my over-the-counter allowance?" The engine says it doesn't know: the OTC answer needs Legal's "OTC order disclaimer", which no source has.
 2. As **Morgan Blake** (Legal), add the disclaimer as verbatim, in English and Spanish, on `ServiceNow:KB0010103`.
@@ -86,7 +86,7 @@ All comments, verbatim and edits pass the PHI input guard: a member ID, phone nu
 ## Putting things back
 
 - **Rebuild from scratch** (Admin › Pipeline, or `python3 run_prototype.py --fresh`) clears every decision, ticket, hand-off and serving unit, then re-approves the baseline library. It does not undo source edits.
-- `python3 run_prototype.py --reset-sources` restores every source document edited in the UI to the shipped version (Run demo's first step does this too). Run `--fresh` after it. The agents' tests expect the shipped documents, so `--test` warns if sources were edited.
+- `python3 run_prototype.py --reset-sources` restores every source document edited in the UI to the shipped version (the Run Pipeline tab's first step does this too). Run `--fresh` after it. The agents' tests expect the shipped documents, so `--test` warns if sources were edited.
 
 ## Files
 
@@ -97,7 +97,7 @@ All comments, verbatim and edits pass the PHI input guard: a member ID, phone nu
 | `jobs.py` | Background jobs with live output (pipeline runs, rebuilds, tests, demo steps), shown on the page and in the launcher window. |
 | `api.py` · `graph_view()` | The Knowledge graph tab's data: every node and edge from the storage layer, with labels and unit status. |
 | `flow.py` | Where every raw file is in the pipeline, and one file's journey, from the storage layer's event bus, the holds and the cases. |
-| `demo.py` | The 17 Run demo steps. |
+| `demo.py` | The 17 Run Pipeline steps. |
 | `seed.py` | The baseline library, through the real agents and governance. |
 | `sources.py` | The simulated source-system edit, with backups and restore. |
 | `cli.py` | The Admin CLI's allowlist and parser. |

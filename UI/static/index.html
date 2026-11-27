@@ -6,7 +6,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Answer Engine · Knowledge &amp; Search prototype · Vivek Polisetty</title>
 <meta name="author" content="Vivek Polisetty">
-<link rel="stylesheet" href="/styles.css?v=12">
+<link rel="stylesheet" href="/styles.css?v=14">
 </head>
 <body>
 <noscript><div class="oldbrowser"><b>JavaScript is turned off.</b> This prototype needs JavaScript. Turn it on, or open the page in a current Chrome, Edge, Firefox or Safari.</div></noscript>
@@ -16,7 +16,7 @@
   <div class="inner">
     <div class="brand"><div class="logo">AE</div><div><b>Answer Engine</b><span>Knowledge &amp; Search · prepared by Vivek Polisetty</span></div></div>
     <nav class="tabs" id="tabs">
-      <button class="tab demo" data-tab="demo">▶ Run demo</button>
+      <button class="tab demo" data-tab="demo" title="Step 1: run this first. It fills every other tab with data">▶ Run Pipeline</button>
       <button class="tab" data-tab="customer">Customer</button>
       <button class="tab" data-tab="governance">Governance <span class="count" id="tabcount-gov"></span></button>
       <button class="tab" data-tab="graph">Knowledge graph</button>
@@ -28,7 +28,8 @@
 </header>
 
 <main>
-  <!-- ============================================================ RUN DEMO -->
+  <div class="setup" id="setup-strip" hidden></div>
+  <!-- ============================================================ RUN PIPELINE (step 1) -->
   <section class="page" id="page-demo"></section>
 
   <!-- ============================================================ CUSTOMER -->
@@ -105,11 +106,11 @@
   if (!ok) { document.getElementById("oldbrowser").hidden = false; document.querySelector("main").style.display = "none"; document.querySelector(".appbar").style.display = "none"; }
 })();
 </script>
-<script src="/app.js?v=12"></script>
-<script src="/customer.js?v=12"></script>
-<script src="/governance.js?v=12"></script>
-<script src="/admin.js?v=12"></script>
-<script src="/demo.js?v=12"></script>
+<script src="/app.js?v=13"></script>
+<script src="/customer.js?v=13"></script>
+<script src="/governance.js?v=13"></script>
+<script src="/admin.js?v=13"></script>
+<script src="/demo.js?v=13"></script>
 <script src="/graph.js?v=14"></script>
 <script>boot();</script>
 </body>

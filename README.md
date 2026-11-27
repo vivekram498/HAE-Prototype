@@ -6,13 +6,12 @@ A runnable prototype of the production design (see [Designs and architecture dia
 
 [![Solution architecture](Designs,%20Roadmaps,%20tradeoffs%20presentation/images/1-solution-architecture.png)](Designs,%20Roadmaps,%20tradeoffs%20presentation/)
 
-The architecture, roadmap and tradeoffs are in the **[Designs, Roadmaps, tradeoffs presentation](Designs,%20Roadmaps,%20tradeoffs%20presentation/)** folder: the two architecture diagrams (solution architecture and production design) as PNG and SVG, the interactive architecture page, the editable draw.io source, and the presentation (problem brief, service design, prototype, roadmap, tradeoffs).
+The architecture, roadmap and tradeoffs are in the **[Designs, Roadmaps, tradeoffs presentation](Designs,%20Roadmaps,%20tradeoffs%20presentation/)** folder: the two architecture diagrams (solution architecture and production design) as PNG and SVG, the interactive architecture page, and the presentation (problem brief, service design, prototype, roadmap, tradeoffs). All are view-only formats.
 
 **How to view the architecture diagrams**
 
 - **Right here on GitHub (quickest):** open the [Designs, Roadmaps, tradeoffs presentation](Designs,%20Roadmaps,%20tradeoffs%20presentation/) folder. Its page shows both diagrams. Click one to see it full size, or open the SVG version to zoom in without blur: [solution architecture](Designs,%20Roadmaps,%20tradeoffs%20presentation/images/1-solution-architecture.svg) · [production design](Designs,%20Roadmaps,%20tradeoffs%20presentation/images/2-production-design.svg).
 - **Interactive page, with tabs and zoom:** download the repository (below), open the folder and double-click `Solution and production Architecture.html`. It opens in your browser with no internet needed. GitHub itself shows HTML files as code, not as a page, so this one has to be opened from your computer.
-- **Edit the diagrams:** open `Solution and production Architecture.drawio` in [draw.io](https://www.drawio.com) (desktop app or web).
 - **The presentation:** `Design Roadmap tradeoffs.pptx` in the same folder opens in PowerPoint, Keynote or Google Slides.
 
 ## Download

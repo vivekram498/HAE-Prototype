@@ -12,3 +12,6 @@ Thumbs.db
 
 # Editor backups (draw.io and others)
 *.bkp
+
+# Editable diagram sources stay on the author's computer (view-only formats are shared instead)
+*.drawio

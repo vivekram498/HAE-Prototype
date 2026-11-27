@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# Prepared by Vivek Polisetty - Knowledge & Search / Answer Engine prototype
 """One entry point for the whole prototype. Needs only Python 3.9+ (standard library, including sqlite3). Nothing to install.
 
   python3 run_prototype.py                  # run the pipeline (only new or changed items)

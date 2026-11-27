@@ -1,3 +1,4 @@
+# Prepared by Vivek Polisetty - Knowledge & Search / Answer Engine prototype
 """PHI recognisers, context check, masking and residual scan. Standard library only.
 
 Design mapping: presidio.scan() -> pattern recognisers · deid_ner() -> context-cued name recogniser ·

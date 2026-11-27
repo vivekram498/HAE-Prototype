@@ -1,3 +1,4 @@
+# Prepared by Vivek Polisetty - Knowledge & Search / Answer Engine prototype
 """Governance tests (standard library only):  python3 -m unittest discover -s tests -v
 
 Runs the real pipeline (ingest -> ... -> embed & index) into a temporary storage layer, then exercises governance end to end.

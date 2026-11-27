@@ -1,3 +1,4 @@
+# Prepared by Vivek Polisetty - Knowledge & Search / Answer Engine prototype
 """Embed and index agent tests (standard library only):  python3 -m unittest discover -s tests -v"""
 import argparse
 import os

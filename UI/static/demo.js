@@ -1,3 +1,4 @@
+/* Prepared by Vivek Polisetty - Knowledge & Search / Answer Engine prototype */
 /* Run demo tab: the whole prototype from an empty system to governed answers on every channel, step by step. */
 "use strict";
 var DEMO = { steps: [], status: {}, results: {}, cur: 0, auto: false, running: false, lines: {} };

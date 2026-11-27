@@ -1,3 +1,4 @@
+# Prepared by Vivek Polisetty - Knowledge & Search / Answer Engine prototype
 """Shared catalogue of every generated document and the scenarios it is built to exercise."""
 import hashlib
 import json

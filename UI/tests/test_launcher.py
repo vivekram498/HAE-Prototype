@@ -1,3 +1,4 @@
+# Prepared by Vivek Polisetty - Knowledge & Search / Answer Engine prototype
 """Launcher tests (standard library only): the double-click launchers and launch_prototype.py.
 
 In a temporary copy of the prototype with nothing built: the first launch builds the knowledge base and serves the UI;

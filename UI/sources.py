@@ -1,3 +1,4 @@
+# Prepared by Vivek Polisetty - Knowledge & Search / Answer Engine prototype
 """Simulated source-system editing for authors (the systems of record are ServiceNow, SharePoint and Confluence).
 
 The Answer Engine never writes back to the sources. In the prototype, an author applying a correction ticket edits the

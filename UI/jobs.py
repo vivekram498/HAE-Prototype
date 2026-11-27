@@ -1,3 +1,4 @@
+# Prepared by Vivek Polisetty - Knowledge & Search / Answer Engine prototype
 """Background jobs with live output (standard library only).
 
 Long actions (pipeline runs, rebuilds, tests, demo steps) run in a thread. Every line they print is kept in the job and

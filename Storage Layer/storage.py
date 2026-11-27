@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# Prepared by Vivek Polisetty - Knowledge & Search / Answer Engine prototype
 """Storage layer command line (operator view). Standard-library Python 3.9+; nothing to install.
 
   python3 storage.py status                      # every store: counts, bus lag, keyword engine

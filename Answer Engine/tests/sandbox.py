@@ -1,3 +1,4 @@
+# Prepared by Vivek Polisetty - Knowledge & Search / Answer Engine prototype
 """Test sandbox shared by the Answer Engine and web UI tests (standard library only).
 
 Copies the whole Prototype folder (code and Data Sources, no generated output) into a temporary folder, runs the real

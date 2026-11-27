@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# Prepared by Vivek Polisetty - Knowledge & Search / Answer Engine prototype
 """Embed and index agent (Job 7 / Agent 7): searchable in staging; served only after approval.
 
 Consumes units.ready from the Readiness checks agent (read-only). Chunks each Ready unit (tables and verbatim kept whole, a

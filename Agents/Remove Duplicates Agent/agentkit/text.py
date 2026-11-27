@@ -1,3 +1,4 @@
+# Prepared by Vivek Polisetty - Knowledge & Search / Answer Engine prototype
 """Deterministic text tools (standard library only) used by jobs 3-7.
 
 These stand in for the models named in the design (fastText lid.176, LaBSE / BGE-M3, MinHash/LSH, embeddings, BM25)

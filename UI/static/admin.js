@@ -1,3 +1,4 @@
+/* Prepared by Vivek Polisetty - Knowledge & Search / Answer Engine prototype */
 /* Admin tab: dashboard, pipeline (live CLI + per-file flow), performance, cost & usage, reports, CLI. */
 "use strict";
 function kpi(label, val, sub, cls) { return '<div class="kpi ' + (cls || "") + '"><div class="lbl">' + esc(label) + '</div><div class="val">' + val + '</div>' + (sub ? '<div class="sub2">' + sub + "</div>" : "") + "</div>"; }

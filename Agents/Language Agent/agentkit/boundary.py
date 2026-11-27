@@ -1,3 +1,4 @@
+# Prepared by Vivek Polisetty - Knowledge & Search / Answer Engine prototype
 """Loads constitution.md, skills.md and guardrails.md and enforces them on every action.
 
 Shared by jobs 3-7 (each agent folder carries its own copy, so agents stay independently deployable).

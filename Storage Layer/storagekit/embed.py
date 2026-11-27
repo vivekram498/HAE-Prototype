@@ -1,3 +1,4 @@
+# Prepared by Vivek Polisetty - Knowledge & Search / Answer Engine prototype
 """The embedding model the vector store is built with (stand-in for a multilingual embedding model such as BGE-M3).
 
 Vectors record MODEL_ID; a query embedded with a different model is refused, so the index and the query always match.

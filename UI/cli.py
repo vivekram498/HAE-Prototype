@@ -1,3 +1,4 @@
+# Prepared by Vivek Polisetty - Knowledge & Search / Answer Engine prototype
 """The Admin tab's CLI view: run the prototype's own command-line tools from the browser.
 
 Safe by construction:

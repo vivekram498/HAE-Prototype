@@ -1,3 +1,4 @@
+# Prepared by Vivek Polisetty - Knowledge & Search / Answer Engine prototype
 """Base pipeline agent for jobs 3-7: consume upstream events, process, hand off, emit, audit, report.
 
 Every agent reads ONLY the previous agent's workspace (read-only) through the pointer in each event, writes ONLY its own

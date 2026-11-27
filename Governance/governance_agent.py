@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# Prepared by Vivek Polisetty - Knowledge & Search / Answer Engine prototype
 """Governance agent (Step 4 of the production design): AI prepares the evidence, people decide.
 
 Builds one review case per Ready unit and version (from units.indexed_staging events and the evidence in the storage layer),

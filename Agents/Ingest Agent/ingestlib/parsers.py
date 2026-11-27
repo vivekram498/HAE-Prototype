@@ -1,3 +1,4 @@
+# Prepared by Vivek Polisetty - Knowledge & Search / Answer Engine prototype
 """Deterministic layout parsing (no models): HTML, Confluence storage XHTML, DOCX, PDF, XLSX, CSV -> blocks.
 
 Block kinds:

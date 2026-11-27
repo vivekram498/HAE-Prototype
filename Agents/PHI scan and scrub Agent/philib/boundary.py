@@ -1,3 +1,4 @@
+# Prepared by Vivek Polisetty - Knowledge & Search / Answer Engine prototype
 """Loads constitution.md, skills.md and guardrails.md and enforces them on every action (same pattern as the ingest agent).
 
 Fails closed: if a boundary file or its JSON policy block is missing or invalid, the agent will not start.

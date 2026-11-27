@@ -98,3 +98,7 @@ python3 -m unittest discover -s tests -v
   - the signing key is owner-only.
 - **Stores:** documents, units, tasks, graph, vectors (staging only, model must match), keyword search with and without FTS5, cache purge, and that the embedding is identical to the index agent's.
 - **Command line:** `status` runs.
+
+---
+
+*Prepared by Vivek Polisetty.*

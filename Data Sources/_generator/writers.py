@@ -1,3 +1,4 @@
+# Prepared by Vivek Polisetty - Knowledge & Search / Answer Engine prototype
 """Minimal, dependency-free writers for .docx, .xlsx and .pdf sample files."""
 import zipfile
 from xml.sax.saxutils import escape

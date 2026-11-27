@@ -120,3 +120,7 @@ python3 -m unittest discover -s tests -v
   - unlisted skills are refused;
   - a dry run writes nothing;
   - no network modules are loaded.
+
+---
+
+*Prepared by Vivek Polisetty.*

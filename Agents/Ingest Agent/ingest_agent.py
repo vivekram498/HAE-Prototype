@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# Prepared by Vivek Polisetty - Knowledge & Search / Answer Engine prototype
 """Ingest agent (Job 1 / Agent 1 of the production design).
 
 Reads ServiceNow, SharePoint and Confluence items from the local Data Sources folder (read-only), keeps the original bytes

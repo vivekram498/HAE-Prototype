@@ -1,3 +1,4 @@
+# Prepared by Vivek Polisetty - Knowledge & Search / Answer Engine prototype
 """Web UI tests (standard library only):  python3 -m unittest discover -s tests -v
 
 Starts the real UI server on a free local port inside a temporary copy of the prototype (pipeline already run), then

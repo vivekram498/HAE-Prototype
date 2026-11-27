@@ -1,3 +1,4 @@
+/* Prepared by Vivek Polisetty - Knowledge & Search / Answer Engine prototype */
 /* Customer tab: member chat, all channels side by side, IVR, SMS, email, member portal, other AI agents. */
 "use strict";
 var TRY = ["How long does mail order delivery take?", "How much does a Tier 2 generic drug cost?", "What is the copay for insulin?",

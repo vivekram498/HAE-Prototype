@@ -182,3 +182,7 @@ These are the seven things we're designing for. Each has a target outcome, how t
 - Who owns the intent taxonomy, and how does it change?
 - What retention period and log format will Internal Audit sign off on?
 - How do we handle a unit that two knowledge bases both claim?
+
+---
+
+*Prepared by Vivek Polisetty.*

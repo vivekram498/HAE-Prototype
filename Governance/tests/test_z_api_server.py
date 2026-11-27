@@ -1,3 +1,4 @@
+# Prepared by Vivek Polisetty - Knowledge & Search / Answer Engine prototype
 """Smoke test for the real local API server (runs last: it loads networking modules, which the agents' guardrails forbid
 in their own processes, so it must not share a process with a governance agent being started afterwards)."""
 import os

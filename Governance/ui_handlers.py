@@ -1,3 +1,4 @@
+# Prepared by Vivek Polisetty - Knowledge & Search / Answer Engine prototype
 """Request handling for the governance web API (no networking imports here, so it can be tested directly).
 
 The web UI (built later) talks only to these endpoints. Reads come from the UI feed the governance agent writes; decisions go

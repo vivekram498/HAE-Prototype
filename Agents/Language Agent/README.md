@@ -82,3 +82,7 @@ Each run builds the real upstream chain (ingest → PHI → … → this agent) 
 - a dry run writes nothing;
 - the audit chain verifies;
 - a second run finds everything unchanged.
+
+---
+
+*Prepared by Vivek Polisetty.*

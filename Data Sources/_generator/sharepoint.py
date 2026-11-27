@@ -1,3 +1,4 @@
+# Prepared by Vivek Polisetty - Knowledge & Search / Answer Engine prototype
 """SharePoint document libraries: real .docx / .pdf / .xlsx / .csv files plus a Graph-style metadata export per library."""
 import json
 import os

@@ -4,3 +4,7 @@
 - [Solution architecture notes](1-Solution-Architecture.md) and [production design](2-Production-Design.md)
 - [Problem statement](Problem-Statement.md)
 - Diagrams as images: [solution architecture](images/1-solution-architecture.png), [production design](images/2-production-design.png)
+
+---
+
+*Prepared by Vivek Polisetty.*

@@ -102,3 +102,7 @@ Each agent reads its input from the storage layer (events on the bus, documents 
 ## Generated output (safe to delete)
 
 `Agents/*/workspace/`, `Governance/workspace/`, `Governance/ui_feed/`, `Governance/inbox/`, `Answer Engine/workspace/`, `UI/workspace/` and `Storage Layer/data/` are generated. `--fresh` clears them and rebuilds. Everything in the prototype is fictional: no real member, provider or claims data.
+
+---
+
+*Prepared by Vivek Polisetty.*

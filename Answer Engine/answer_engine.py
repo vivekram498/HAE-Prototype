@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# Prepared by Vivek Polisetty - Knowledge & Search / Answer Engine prototype
 """Answer Engine (Step 5 of the production design): one governed, extractive answer for every channel.
 
 Reads ONLY serving (governance-approved, promoted) units from the storage layer, attaches must-read disclaimers from the

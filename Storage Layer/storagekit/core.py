@@ -1,3 +1,4 @@
+# Prepared by Vivek Polisetty - Knowledge & Search / Answer Engine prototype
 """Storage layer for the prototype: every store from page 2 of the design, built on SQLite + local files (standard library only).
 
     from storagekit import Storage

@@ -104,3 +104,7 @@ All comments, verbatim and edits pass the PHI input guard: a member ID, phone nu
 | `workspace/` | Generated: tickets, task status, hand-offs, comments, CLI history and source backups. |
 | `tests/test_ui.py` | Starts the server in a temporary copy of the prototype and drives every endpoint and action type, including tag correction, merge, verbatim, hand-offs, the flow view, live jobs, the CLI and the browser-compatibility check (23 tests). |
 | `tests/test_launcher.py` | First launch builds, approves the baseline and serves answers; a second launch reuses it; the Mac and Windows launchers are well-formed (5 tests). |
+
+---
+
+*Prepared by Vivek Polisetty.*

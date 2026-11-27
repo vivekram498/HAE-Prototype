@@ -1,3 +1,4 @@
+# Prepared by Vivek Polisetty - Knowledge & Search / Answer Engine prototype
 """Baseline library: what a knowledge team has already approved before the demo starts (standard library only).
 
 A fresh build has nothing approved, so every channel would say "I don't know". This step plays the fictional reviewers,

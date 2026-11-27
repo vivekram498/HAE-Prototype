@@ -1,3 +1,4 @@
+# Prepared by Vivek Polisetty - Knowledge & Search / Answer Engine prototype
 """Run demo: the whole prototype from an empty system to answers on every channel, one step at a time (standard library only).
 
 Every step uses the real components: the pipeline agents (run one by one), the governance agent (decisions as the fictional

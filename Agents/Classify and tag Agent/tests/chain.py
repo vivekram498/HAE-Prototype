@@ -1,3 +1,4 @@
+# Prepared by Vivek Polisetty - Knowledge & Search / Answer Engine prototype
 """Test helper: build the real upstream chain (ingest -> phi -> ... -> the agent under test) in temporary folders.
 
 Every agent is run in-process from its own folder, so tests exercise the genuine event + pointer hand-offs between agents.

@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# Prepared by Vivek Polisetty - Knowledge & Search / Answer Engine prototype
 """PHI scan & scrub agent (Job 2 / Agent 2, the Privacy agent, of the production design).
 
 Consumes doc.normalized events from the ingest agent's outbox, reads the normalised documents they point to (read-only),

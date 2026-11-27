@@ -677,3 +677,7 @@ All stores: encrypted at rest (customer-managed keys) and in transit · private 
 - **Cost control:** Token budget per run and per month, enforced at the Kong AI Gateway · cost per document and per answer on the dashboard · alert at 80% of budget · small model for simple steps, cached answers · backfill throttled to the budget
 - **Sizing & performance:** Illustrative targets: backfill 50,000 documents in about 5 days at 20 parallel workflows · daily changes processed within 1 hour · workers autoscale on queue depth · load test before go-live
 - **Owners & runbooks:** Every alert has an owner team, a severity and a runbook link · on-call rota for the platform · weekly operations review of incidents, quarantines and SLA breaches
+
+---
+
+*Prepared by Vivek Polisetty.*

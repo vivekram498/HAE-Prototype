@@ -1,3 +1,4 @@
+# Prepared by Vivek Polisetty - Knowledge & Search / Answer Engine prototype
 """The UI's API: connects the web screens to every prototype component (no networking imports; server.py serves it).
 
 Customer   -> Answer Engine (serving-only answers, channel rendering, feedback)

@@ -1,3 +1,4 @@
+# Prepared by Vivek Polisetty - Knowledge & Search / Answer Engine prototype
 """Publish an agent's run into the storage layer, then project its results into the shared stores.
 
 Each agent calls publish_run() at the end of a (non-dry) run. It is incremental: only events, tasks, audit records and reports

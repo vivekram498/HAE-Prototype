@@ -96,6 +96,7 @@ def main(argv=None):
     ap.add_argument("--no-browser", action="store_true")
     a = ap.parse_args(argv)
     say("Knowledge and Search / Answer Engine prototype")
+    say("Prepared by Vivek Polisetty")
     say("=" * 47)
     if not check_python():
         return 1

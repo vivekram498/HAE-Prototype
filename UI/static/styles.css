@@ -1,3 +1,4 @@
+/* Prepared by Vivek Polisetty - Knowledge & Search / Answer Engine prototype */
 /* Answer Engine prototype: one design system for every screen. Plain CSS (no framework, no web fonts, works offline). */
 :root {
   --bg: #f4f6fa; --panel: #ffffff; --panel2: #f8fafc; --ink: #0f172a; --ink2: #334155; --mute: #64748b; --line: #e2e8f0; --line2: #cbd5e1;
@@ -375,3 +376,6 @@ table.t tr.sel td { background: var(--brandbg); }
 .timeline { display: grid; gap: 0; }
 .tl { display: grid; grid-template-columns: 150px 110px minmax(0, 1fr); gap: 10px; padding: 7px 0; border-bottom: 1px solid var(--line); font-size: 12.5px; }
 .tl:last-child { border: 0; }
+
+/* author credit, quiet and out of the way */
+.credit { text-align: center; font-size: 12px; color: #94a3b8; padding: 0 0 24px; }

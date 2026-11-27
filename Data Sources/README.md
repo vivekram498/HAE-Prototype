@@ -83,3 +83,7 @@ cd "Prototype/Data Sources/_generator" && python3 run.py ..
 ```
 
 Edit `servicenow.py`, `sharepoint.py` or `confluence.py` to add documents; tag each one with scenarios from `catalog.py`.
+
+---
+
+*Prepared by Vivek Polisetty.*

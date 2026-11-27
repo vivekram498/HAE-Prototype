@@ -1,3 +1,4 @@
+/* Prepared by Vivek Polisetty - Knowledge & Search / Answer Engine prototype */
 /* Governance tab: role queues with every human-in-the-loop action, review cases, tickets, advocate desktop, activity. */
 "use strict";
 var REASONS = ["wrong_fact", "out_of_date", "missing_spanish", "wording_not_approved", "wrong_audience", "wrong_plan", "duplicate", "not_needed", "other"];

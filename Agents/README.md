@@ -81,3 +81,7 @@ python3 run_pipeline.py --test
 | 9 Promote | Only units with `governance.approved` (and a publish date that has arrived) move to serving |
 
 The whole run takes about 4 seconds. After a person resolves a hold (for example the PHI reviewer releasing FAQ-202), the next run carries that one document through every downstream agent, and everything else is reported unchanged.
+
+---
+
+*Prepared by Vivek Polisetty.*

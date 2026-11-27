@@ -1,3 +1,4 @@
+/* Prepared by Vivek Polisetty - Knowledge & Search / Answer Engine prototype */
 /* Answer Engine prototype UI — core: helpers, navigation, the person you act as, live job terminals.
    Plain JavaScript (no libraries, no build). Avoids newer-only syntax so browsers from about 2020 on work. */
 "use strict";

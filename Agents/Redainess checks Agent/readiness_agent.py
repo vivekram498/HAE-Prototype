@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# Prepared by Vivek Polisetty - Knowledge & Search / Answer Engine prototype
 """Readiness checks agent (Job 6 / Agent 6): only current, complete units move on.
 
 Consumes units.tagged from the Classify and tag agent (read-only). For every unit it labels freshness (Current / Due soon /

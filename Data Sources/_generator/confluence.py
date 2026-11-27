@@ -1,3 +1,4 @@
+# Prepared by Vivek Polisetty - Knowledge & Search / Answer Engine prototype
 """Confluence pages: storage-format XHTML body (.xhtml) + REST-API-style page metadata (.json)."""
 import json
 import os

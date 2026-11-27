@@ -86,3 +86,7 @@ Before intent matching, the same floor got 9 right and 2 wrong. Treat these as o
 | `settings.json` | The current settings. |
 | `workspace/` | Generated: the latest evaluation. |
 | `tests/` | 13 tests. They run the real pipeline in a temporary copy of the prototype, approve through the real governance agent, then check every rule above. `sandbox.py` is shared with the UI tests. |
+
+---
+
+*Prepared by Vivek Polisetty.*

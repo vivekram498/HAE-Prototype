@@ -95,3 +95,7 @@ python3 -m unittest discover -s tests -v
   - log records with content fields are refused;
   - no network modules are loaded;
   - a dry run writes nothing.
+
+---
+
+*Prepared by Vivek Polisetty.*

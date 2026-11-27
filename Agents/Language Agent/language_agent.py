@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# Prepared by Vivek Polisetty - Knowledge & Search / Answer Engine prototype
 """Language agent (Job 3 / Agent 3): label every section EN / ES, pair Spanish with English, check facts match, report gaps.
 
 Consumes doc.scrubbed from the PHI scan & scrub agent (read-only) and emits doc.language_checked for the Remove Duplicates agent.

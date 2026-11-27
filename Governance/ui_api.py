@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# Prepared by Vivek Polisetty - Knowledge & Search / Answer Engine prototype
 """Local JSON API for the governance web UI (to be built later). Standard library only; listens on 127.0.0.1 only.
 
   python3 ui_api.py                  # http://127.0.0.1:8765/api

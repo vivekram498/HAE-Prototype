@@ -1,4 +1,5 @@
 @echo off
+REM Prepared by Vivek Polisetty - Knowledge & Search / Answer Engine prototype
 rem Double-click to start the prototype on Windows. It opens in your web browser.
 rem If Windows shows a security warning the first time, choose More info, then Run anyway.
 setlocal

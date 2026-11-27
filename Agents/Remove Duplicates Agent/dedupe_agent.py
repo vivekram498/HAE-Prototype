@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# Prepared by Vivek Polisetty - Knowledge & Search / Answer Engine prototype
 """Remove Duplicates agent (Job 4 / Agent 4): one copy of each piece of knowledge.
 
 Consumes doc.language_checked from the Language agent (read-only). Splits each document into units (one per section with

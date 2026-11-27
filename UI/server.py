@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# Prepared by Vivek Polisetty - Knowledge & Search / Answer Engine prototype
 """Local web server for the prototype UI. Standard-library Python 3.9+; nothing to install. Listens on 127.0.0.1 only.
 
   python3 server.py              # then open http://127.0.0.1:8080

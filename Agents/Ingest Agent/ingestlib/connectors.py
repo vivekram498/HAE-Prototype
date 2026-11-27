@@ -1,3 +1,4 @@
+# Prepared by Vivek Polisetty - Knowledge & Search / Answer Engine prototype
 """Read-only connectors for the three systems of record, working against the local Data Sources export."""
 import glob
 import json

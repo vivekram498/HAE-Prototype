@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# Prepared by Vivek Polisetty - Knowledge & Search / Answer Engine prototype
 """Classify and tag agent (Job 5 / Agent 5): each unit typed and tagged to an intent, audience and applicability.
 
 Consumes units.deduped from the Remove Duplicates agent (read-only). Two methods must agree on the intent: a lexicon classifier

@@ -1,4 +1,5 @@
 #!/bin/bash
+# Prepared by Vivek Polisetty - Knowledge & Search / Answer Engine prototype
 # Double-click to start the prototype on a Mac. It opens in your web browser.
 # First time only: if macOS says it "cannot be opened", right-click this file, choose Open, then Open again.
 cd "$(dirname "$0")" || exit 1

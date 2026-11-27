@@ -1,3 +1,4 @@
+# Prepared by Vivek Polisetty - Knowledge & Search / Answer Engine prototype
 """ServiceNow knowledge records, shaped like a Table API (kb_knowledge) response: one JSON file per record."""
 import json
 import os

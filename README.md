@@ -21,6 +21,7 @@ A runnable prototype of the production design (see [Designs and architecture dia
 - [How to test the prototype, step by step](#how-to-test-the-prototype-step-by-step)
 - [Run it from a terminal](#run-it-from-a-terminal)
 - [Designs and architecture diagrams](#designs-and-architecture-diagrams)
+- [Guardrails: production design and prototype](#guardrails-production-design-and-prototype)
 - [What's inside](#whats-inside)
 - [How the parts connect](#how-the-parts-connect)
 - [Generated output](#generated-output)
@@ -135,6 +136,47 @@ The architecture, roadmap and tradeoffs are in the **[Designs, Roadmaps, tradeof
 - **Right here on GitHub (quickest):** open the [Designs, Roadmaps, tradeoffs presentation](Designs,%20Roadmaps,%20tradeoffs%20presentation/) folder. Its page shows both diagrams. Click one to see it full size, or open the SVG version to zoom in without blur: [solution architecture](Designs,%20Roadmaps,%20tradeoffs%20presentation/images/1-solution-architecture.svg) · [production design](Designs,%20Roadmaps,%20tradeoffs%20presentation/images/2-production-design.svg).
 - **Interactive page, with tabs and zoom:** download the repository ([above](#download)), open the folder and double-click `Solution and production Architecture.html`. It opens in your browser with no internet needed. GitHub itself shows HTML files as code, not as a page, so this one has to be opened from your computer.
 - **The presentation:** `Design Roadmap tradeoffs.pptx` in the same folder opens in PowerPoint, Keynote or Google Slides.
+
+## Guardrails: production design and prototype
+
+The production design sets the guardrails for the real service. The prototype builds the ones it can with standard-library Python and made-up data, and enforces them in code, with tests. Where the prototype does less, the table says what stands in for the real thing.
+
+| Area | Guardrail | Production design | Prototype |
+|---|---|---|---|
+| **Sources and triggers** | Sources are read-only | Connectors read through MCP servers; nothing is written back to ServiceNow, SharePoint or Confluence | ✅ Ingest opens source files read-only, and only inside `Data Sources/` |
+| | One secured front door | Webhooks enter through Kong Gateway: IP allow-list, rate limits, mTLS, signature and source check; debounce and idempotency key | ⚪ Not built: runs on one computer with no network; pipeline runs start from the UI or the command line |
+| | Restricted items never fetched | Source permissions respected; restricted items skipped | ✅ Items readable only by denied groups (for example Legal) and restricted Confluence pages are skipped before their bytes are read |
+| | Retirements need approval | Removed or archived source items raise a retire request; nothing is auto-deleted from serving | ✅ Retirements go through the knowledge reviewer, then the content owner |
+| **PHI and privacy** | PHI never past ingest | PHI scrub (Presidio, de-identification NER, LLM context check on a BAA endpoint) before any other job | ✅ Pattern- and context-based PHI agent masks at confidence 0.85 or above and holds the whole document for a privacy reviewer below it |
+| | PHI only in the raw zone | Encrypted raw zone, readable only by jobs 1–2, short retention | ✅ Raw and normalised zones are restricted in the storage layer; only the PHI agent reads them |
+| | Input guard | Blocks PHI typed by people anywhere they type: comments, edits, verbatim, feedback, tickets, search | ✅ Comments, verbatim text, source edits and CLI commands are refused if they look like PHI |
+| | No content in logs | Run reports and answer logs hold IDs, counts and pointers only | ✅ Events, tasks, holds, run reports and audit logs carry only IDs, hashes, counts and reason codes; questions are scrubbed before logging |
+| **Agents and AI** | Content-injection guard | Source text is data, never instructions | ✅ Documents with instructions aimed at an AI (including hidden text) are quarantined for security review |
+| | No agent can publish | AI prepares, people decide; no agent approves, signs or publishes | ✅ Agents index to staging only; only governance approval promotes a unit to serving |
+| | Agents stay in their lane | Kong per-agent identity, per-agent MCP tool allow-list, rate limits, every call audited | ✅ Each agent has its own `constitution.md`, `guardrails.md` and `skills.md`, reads only its storage zones and writes only its workspace |
+| | Approved model endpoints only | Kong AI Gateway: BAA endpoints, pinned models, PII sanitiser, prompt guard, token limits | ⚪ No LLM calls at all; each agent checks at start-up that it has no network or model access |
+| | Confidence decides alone or hands off | Thresholds per agent; below them, a person decides; max retries, then a person | ✅ Every agent holds uncertain items for a person (PHI, translation, duplicates, tags, readiness) |
+| | AI may narrow audience, never widen it | Only a reviewer can make content member-facing | ✅ Classification needs two methods to agree; tags are corrected only by a reviewer |
+| | Freshness and drift | Expired or undated units go to the owner; regulated fact changes get a stricter gate; recall drop blocks the release | ✅ Readiness labels Current, Due soon, Scheduled or Expired and holds stale units; the embed agent checks recall on a golden set |
+| **Governance** | Maker-checker | The author can't approve; one person can't hold two gates on the same version | ✅ Enforced on every decision: an editor can't approve, and one person per case |
+| | Required gates | Knowledge reviewer on every unit; Legal for verbatim and legal; Clinical for clinical | ✅ Deterministic routing: reviewer first, then Legal and Clinical where needed |
+| | Signed approvals | Legal and Clinical sign with re-authentication (e-signature), stored with the version hash | ✅ Legal and Clinical approvals need re-authentication (simulated sign-in) |
+| | Reasons required | Reject and request changes need a reason | ✅ Reason codes required |
+| | Byte-for-byte verbatim | Approvers see exactly what goes live; Spanish verbatim supplied by Legal, never AI-translated | ✅ Verbatim is copied exactly; no machine translation anywhere |
+| | Emergency withdraw | Any approver can pull a unit at once; putting it back needs the normal gates | ⚪ Not built; a unit leaves serving only through an approved retirement |
+| | Tamper-evident audit | Immutable audit log kept 6 years | ✅ Hash-chained audit log per agent and an append-only audit log in the storage layer |
+| **Answers** | Approved content only | Retrieval returns published units only | ✅ Serving units only, plus fully approved units scheduled for a later date, which always say "Starting <date>:" |
+| | Audience per channel | Each channel authenticates and gets only its audience's content | ✅ Member channels see member content only; advocate-only content stays on the advocate desktop |
+| | Question scrub and injection guard | PHI scrub of the question first; instructions in the question refused | ✅ Both, before anything is stored or searched |
+| | Abstain rather than guess | Coverage guard, confidence floor, and conflicting units mean abstain and hand off to a person | ✅ "I don't know" below the confidence floor (default 0.25), with no matching unit, a missing disclaimer or no approved Spanish; hand-off to an advocate |
+| | Extractive, never generated | Answers copied from the approved unit; an LLM may only pick sentence IDs, validated against the unit | ✅ Fully extractive: no LLM |
+| | Must-read disclaimers | Attached from the knowledge graph, byte-identical | ✅ Attached from the knowledge graph; abstains if a disclaimer isn't approved yet |
+| | Same answer on every channel | Channels may format but never rephrase; nightly cross-channel consistency test | ✅ One unit and version on all 7 channels; consistency is measured in the Admin tab |
+| | Citation on every answer | Target 100% citation | ✅ Every answer shows its unit, version and approver |
+| **Operations** | Settings within limits | Changes reviewed like code (pull request plus golden-set run) | ✅ Settings change only inside the ranges in `guardrails.md`, and only by admin or knowledge-ops users |
+| | Quality is measured | Golden-set accuracy, correct abstention, wrong-answer feedback, consistency, SLA breaches | ✅ Golden-set evaluation, correct abstention, consistency and the floor trade-off in the Admin tab |
+
+✅ built and tested in the prototype · ⚪ in the production design only
 
 ## What's inside
 

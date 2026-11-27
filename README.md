@@ -22,6 +22,23 @@ The architecture, roadmap and tradeoffs are in the **[Designs, Roadmaps, tradeof
 
 With git: `git clone https://github.com/vivekram498/HAE-Prototype.git`
 
+### Prerequisites
+
+**The only thing to install is [Python 3.9 or later](https://www.python.org/downloads/).** Everything else comes with Python or is already on your computer:
+
+| Need | Details |
+|---|---|
+| **Python 3.9+** | Only its standard library is used, including SQLite. No packages, so there is nothing to `pip install`. If SQLite's full-text search (FTS5) is missing, a built-in keyword search is used instead. |
+| **A web browser** | Chrome, Edge, Firefox, Safari 14+, Opera or Brave, from about 2020 on. |
+| **Nothing else** | No internet connection, accounts, API keys or AI services. Everything runs on your computer (127.0.0.1). |
+
+Setup notes:
+
+- **Windows:** when you install Python from python.org, tick **"Add python.exe to PATH"**, or `Launch Prototype.bat` won't find it.
+- **Mac:** a recent macOS may already have Python 3.9+ through Apple's command-line developer tools. If not, the launcher opens the python.org download page.
+- **Linux:** a few stripped-down Python builds leave out the `sqlite3` module. The launcher checks for it first and tells you if it's missing.
+- **First launch** takes about 15 seconds to build the knowledge base. Unzip to a normal folder such as Downloads or Documents, because Windows limits how long file paths can be.
+
 ## Start here: double-click
 
 **Needs only Python 3.9 or later**, free from [python.org](https://www.python.org/downloads/). Everything else is the standard library, including SQLite. No packages, no internet, no accounts and no other setup. Share the whole `Prototype` folder (zip it, unzip it anywhere), then:

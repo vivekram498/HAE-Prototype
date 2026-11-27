@@ -29,7 +29,7 @@ A runnable prototype of the production design (see [Designs and architecture dia
 
 ## Download
 
-**[⬇ Download the prototype (zip)](https://github.com/vivekram498/HAE-Prototype/archive/refs/heads/main.zip)**, or on GitHub click **Code › Download ZIP**. Unzip it anywhere (it unzips as `HAE-Prototype-main`), then follow [Start here: double-click](#start-here-double-click) below. The download has no generated data: the first launch builds it, in about 15 seconds.
+**[⬇ Download the prototype (zip)](https://github.com/vivekram498/HAE-Prototype/archive/refs/heads/main.zip)**, or on GitHub click **Code › Download ZIP**. Unzip it anywhere (it unzips as `HAE-Prototype-main`), then follow [Start here: double-click](#start-here-double-click) below. The download has no generated data: ▶ Run Pipeline (step 1 in the browser) builds it, in about a minute.
 
 With git: `git clone https://github.com/vivekram498/HAE-Prototype.git`
 
@@ -48,7 +48,7 @@ Setup notes:
 - **Windows:** when you install Python from python.org, tick **"Add python.exe to PATH"**, or `Launch Prototype.bat` won't find it.
 - **Mac:** a recent macOS may already have Python 3.9+ through Apple's command-line developer tools. If not, the launcher opens the python.org download page.
 - **Linux:** a few stripped-down Python builds leave out the `sqlite3` module. The launcher checks for it first and tells you if it's missing.
-- **First launch** takes about 15 seconds to build the knowledge base. Unzip to a normal folder such as Downloads or Documents, because Windows limits how long file paths can be.
+- **First launch** opens in a few seconds with every tab empty; ▶ Run Pipeline then builds the data in about a minute. Unzip to a normal folder such as Downloads or Documents, because Windows limits how long file paths can be.
 
 ## Start here: double-click
 
@@ -59,9 +59,9 @@ Setup notes:
 | **Mac** | `Launch Prototype.command` | If macOS says it "cannot be opened because it is from an unidentified developer", right-click the file, choose **Open**, then **Open** again. If it says you "don't have access privileges" (some zip tools drop the permission), open Terminal in the folder and run `python3 launch_prototype.py` instead. |
 | **Windows** | `Launch Prototype.bat` | If Windows shows "Windows protected your PC", click **More info**, then **Run anyway**. When you install Python, tick **Add python.exe to PATH**. |
 
-A small window opens. The first time, it builds the knowledge base and approves a baseline library through the real governance rules, which takes about 15 seconds. Then the prototype opens in your web browser. **Start with the ▶ Run Pipeline tab**: it's the trigger step that fills every other tab with data. Click **▶ Watch pipeline progress** to watch it rebuild everything from an empty system, in about a minute. Then follow [How to test the prototype](#how-to-test-the-prototype-step-by-step).
+A small window opens, then the prototype opens in your web browser. It starts empty: nothing is built or approved yet, so the other tabs show a banner pointing to step 1. **Start with the ▶ Run Pipeline tab**: it's the trigger step that fills every other tab with data. Click **▶ Start pipeline** to watch it build everything from the raw files, in about a minute. Then follow [How to test the prototype](#how-to-test-the-prototype-step-by-step).
 
-The small window is the prototype's live command-line view: it shows each agent as it builds, then a line for everything the page sets off (answers, "I don't know" hand-offs, governance decisions, pipeline runs, pipeline steps). Keep it open while you use the prototype, and close it to stop. If the prototype is already running, double-clicking again just opens the browser.
+The small window is the prototype's live command-line view: a line for everything the page sets off (answers, "I don't know" hand-offs, governance decisions, pipeline runs, pipeline steps). Keep it open while you use the prototype, and close it to stop. If the prototype is already running, double-clicking again just opens the browser.
 
 - **Python missing:** the launcher says so and opens the Python download page.
 - **Port 8080 busy:** the launcher uses the next free port.
@@ -77,7 +77,7 @@ Every tab gets its data from the pipeline, so **Run Pipeline is always step 1**.
 
 | Step | Where | What to do | What you'll see |
 |---|---|---|---|
-| **1. Run the pipeline** | **▶ Run Pipeline** tab (opens first) | Click **▶ Watch pipeline progress** and wait about a minute, until the "Pipeline complete" message. Or use **Run next step** to go one step at a time. | 17 steps with live output: the raw files, each of the 7 agents (with a table of where every file is), review cases, an answer before and after approval, the team's approvals, one answer on 7 channels, "I don't know" handed to an advocate, Legal adding a missing disclaimer, the guardrails, and the dashboard. The banner on the other tabs turns green. |
+| **1. Run the pipeline** | **▶ Run Pipeline** tab (opens first) | Click **▶ Start pipeline** and wait about a minute, until the "Pipeline complete" message. Or use **Run next step** to go one step at a time. | 17 steps with live output: the raw files, each of the 7 agents (with a table of where every file is), review cases, an answer before and after approval, the team's approvals, one answer on 7 channels, "I don't know" handed to an advocate, Legal adding a missing disclaimer, the guardrails, and the dashboard. The banner on the other tabs turns green. |
 | **2. Ask questions** | **Customer › Member chat** | Click the **Try asking** questions, then the **guardrails** examples (acupuncture, a member ID, an injection attempt). | Cited answers with the approver and effective date; an honest "I don't know" with related topics and a hand-off to an advocate; PHI masked. Try **All channels** to see one answer on every channel. |
 | **3. Work a review queue** | **Governance › My queue** | Pick **Acting as: Sam Okafor** (knowledge reviewer, top right). Open an item, read its tabs, then **Approve**, or try **Request changes**, **Edit content**, **Merge into…**, **Correct tags** or **Comment**. | The governance agent checks each decision. Approving promotes the unit to serving straight away. |
 | **4. Sign as Legal or Clinical** | **Governance › My queue** | Switch to **Morgan Blake** (Legal) or **Dr. Lena Ruiz** (Clinical). Approve the next gate and tick the re-authentication box. | Gate order and maker-checker are enforced: trying out of order is refused. |

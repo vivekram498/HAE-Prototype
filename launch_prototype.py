@@ -3,7 +3,7 @@
 
 Double-click "Launch Prototype.command" (Mac) or "Launch Prototype.bat" (Windows), or run:
 
-  python3 launch_prototype.py                # build on first run, start the web UI, open the browser
+  python3 launch_prototype.py                # start the web UI and open the browser (Run Pipeline builds the data)
   python3 launch_prototype.py --port 9000    # use another port
   python3 launch_prototype.py --no-browser   # start the server only
 
@@ -13,7 +13,6 @@ import argparse
 import json
 import os
 import socket
-import subprocess
 import sys
 import threading
 import urllib.request
@@ -27,9 +26,7 @@ for _stream in (sys.stdout, sys.stderr):        # print UTF-8 on every OS
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 UI = os.path.join(HERE, "UI")
-AGENTS = os.path.join(HERE, "Agents")
 STORAGE_DATA = os.path.join(HERE, "Storage Layer", "data")
-UTF8_ENV = dict(os.environ, PYTHONUTF8="1", PYTHONIOENCODING="utf-8")
 
 
 def say(msg=""):
@@ -67,27 +64,20 @@ def port_free(port):
             return False
 
 
-def build_if_needed():
-    if os.path.isdir(STORAGE_DATA):
-        return True
-    say("First run: building the knowledge base from the sample documents (about 15 seconds) ...\n")
-    p = subprocess.Popen([sys.executable, "run_pipeline.py"], cwd=AGENTS, env=dict(UTF8_ENV, PYTHONUNBUFFERED="1"), stdout=subprocess.PIPE,
-                         stderr=subprocess.STDOUT, encoding="utf-8", errors="replace")
-    tail = []
-    for line in p.stdout:              # the CLI view: each agent's line as it finishes
-        tail = (tail + [line.rstrip()])[-60:]
-        if line.startswith("■"):
-            say("  " + line.rstrip())
-    if p.wait() != 0:
-        say("\n".join(tail))
-        say("The build failed; the messages above say why.")
+def has_data():
+    """True once Run Pipeline (or run_prototype.py) has built the storage layer."""
+    db = os.path.join(STORAGE_DATA, "knowledge.db")
+    if not os.path.isfile(db):
         return False
-    say("\nApproving the baseline library (the reviewers, Legal and Clinical, through the real governance rules) ...")
-    sys.path.insert(0, UI)
-    import seed                        # noqa: E402  (UI/seed.py)
-    seed.seed()
-    say("Built.")
-    return True
+    try:
+        import sqlite3
+        c = sqlite3.connect(f"file:{db}?mode=ro", uri=True)
+        try:
+            return c.execute("SELECT COUNT(*) FROM documents").fetchone()[0] > 0
+        finally:
+            c.close()
+    except Exception:  # noqa: BLE001  (an empty or half-written store counts as nothing built)
+        return False
 
 
 def main(argv=None):
@@ -114,8 +104,8 @@ def main(argv=None):
         say(f"No free port between {a.port} and {a.port + 19}. Close other programs or use --port.")
         return 1
 
-    if not build_if_needed():
-        return 1
+    if not has_data():
+        say("Nothing is built yet: the prototype starts empty. Run Pipeline (step 1 in the browser) builds everything from the raw files.")
 
     sys.path.insert(0, UI)
     import server                              # the UI's own server module (static page + /api)

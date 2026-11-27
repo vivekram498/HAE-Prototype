@@ -27,7 +27,7 @@ var SVGNS = "http://www.w3.org/2000/svg";
 
 function renderGraph() {
   var el = $("#page-graph");
-  if (KG.data) { if (!el.dataset.ready) drawGraphPage(); return; }
+  if (KG.data && KG.data.nodes.length) { if (!el.dataset.ready) drawGraphPage(); return; }
   el.innerHTML = '<div class="row"><div class="spin dark"></div><span class="muted">Loading the knowledge graph from the storage layer…</span></div>';
   return api("/api/graph").then(function (g) { KG.data = g; prepGraph(); drawGraphPage(); })
     .catch(function (e) { el.innerHTML = '<div class="card">Could not load the graph: ' + esc(e.message) + "</div>"; });

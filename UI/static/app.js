@@ -162,7 +162,7 @@ function refreshChips() {
       '<span class="schip">people queues <i>' + total + "</i></span>";
     $("#tabcount-gov").textContent = total || "";
     window.COUNTS = o.queues;
-    window.OVERVIEW = o; drawSetup();
+    window.OVERVIEW = o; drawSetup(); graphStaleCheck(o);
     return o;
   }).catch(function () { /* the page still works without the chips */ });
 }
@@ -170,6 +170,14 @@ function refreshChips() {
 // ---------------------------------------------------------------- step 1: the pipeline fills every tab
 // Shown on every tab except Run Pipeline. With no data it tells first-time users to run the pipeline first.
 function refreshSetup() { return refreshChips(); }
+// the knowledge graph keeps what it loaded; when a pipeline run changes the data, drop it so the tab loads it again
+function graphStaleCheck(o) {
+  var st = o.stats || {}, sig = [st["knowledge.documents"] || 0, st["knowledge.units"] || 0, o.serving_units || 0].join("/");
+  if (graphStaleCheck.sig && graphStaleCheck.sig !== sig && typeof KG !== "undefined" && KG.data) {
+    if (STATE.tab === "graph") reloadGraph(); else { KG.data = null; KG.sel = null; $("#page-graph").dataset.ready = ""; }
+  }
+  graphStaleCheck.sig = sig;
+}
 function drawSetup() {
   var el = $("#setup-strip"), o = window.OVERVIEW; if (!el || !o) return;
   if (STATE.tab === "demo") { el.hidden = true; return; }
@@ -177,7 +185,7 @@ function drawSetup() {
   var go = '<button class="btn sm primary" data-go="demo">▶ Go to Run Pipeline</button>';
   if (!docs) {
     el.className = "setup empty";
-    el.innerHTML = '<span class="setup-n">1</span><div class="grow"><b>No data yet: run the pipeline first.</b> <span>Run Pipeline is the trigger step. It takes the sample documents through the agents and governance and fills this tab and every other one. Click “Watch pipeline progress” there; it takes about a minute.</span></div>' + go;
+    el.innerHTML = '<span class="setup-n">1</span><div class="grow"><b>No data yet: run the pipeline first.</b> <span>Run Pipeline is the trigger step. It takes the sample documents through the agents and governance and fills this tab and every other one. Click “Start pipeline” there; it takes about a minute.</span></div>' + go;
   } else if (!serving) {
     el.className = "setup partial";
     el.innerHTML = '<span class="setup-n">1</span><div class="grow"><b>The pipeline has started, but nothing is approved yet.</b> <span>' + docs + " documents are ingested. Finish the Run Pipeline steps so content is approved and this tab fills with answers and metrics.</span></div>" + go;

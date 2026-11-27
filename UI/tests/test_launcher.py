@@ -1,8 +1,8 @@
 # Prepared by Vivek Polisetty - Knowledge & Search / Answer Engine prototype
 """Launcher tests (standard library only): the double-click launchers and launch_prototype.py.
 
-In a temporary copy of the prototype with nothing built: the first launch builds the knowledge base and serves the UI;
-a second launch finds the running copy instead of starting another. The .command / .bat wrappers are checked for shape.
+In a temporary copy of the prototype with nothing built: the first launch starts the UI empty (Run Pipeline is the step
+that builds the data); a second launch finds the running copy instead of starting another. The .command / .bat wrappers are checked for shape.
 """
 import json
 import os
@@ -51,21 +51,21 @@ class LauncherTests(unittest.TestCase):
             cls.proc.kill()
         cls.sb.close()
 
-    def test_first_launch_builds_and_serves(self):
+    def test_first_launch_serves_the_ui(self):
         self.assertTrue(self.up, "the launcher did not start the UI")
-        self.assertTrue(os.path.isdir(os.path.join(self.sb.root, "Storage Layer", "data")))
         with urllib.request.urlopen(f"http://127.0.0.1:{self.port}/") as r:
             self.assertIn("Answer Engine", r.read().decode("utf-8"))
 
-    def test_first_launch_approves_the_baseline_library(self):
+    def test_first_launch_starts_empty(self):
+        """Nothing is built or approved until the user runs the pipeline, so every tab shows the Run Pipeline banner."""
         with urllib.request.urlopen(f"http://127.0.0.1:{self.port}/api/overview") as r:
             o = json.loads(r.read().decode())
-        self.assertGreater(o["serving_units"], 20, "the baseline library should be serving, so the channels can answer")
-        self.assertGreater(o["queues"]["knowledge_reviewer"], 0, "some work is left in the queues on purpose")
+        self.assertEqual(o["stats"]["knowledge.documents"], 0)
+        self.assertEqual(o["serving_units"], 0)
         req = urllib.request.Request(f"http://127.0.0.1:{self.port}/api/answer", data=json.dumps(
             {"question": "How long does mail order delivery take?", "channel": "member_chat"}).encode(), headers={"Content-Type": "application/json"})
         with urllib.request.urlopen(req) as r:
-            self.assertEqual(json.loads(r.read().decode())["status"], "answered")
+            self.assertNotEqual(json.loads(r.read().decode())["status"], "answered", "with nothing approved the engine must say I don't know")
 
     def test_second_launch_reuses_the_running_copy(self):
         p = subprocess.run([sys.executable, "launch_prototype.py", "--no-browser", "--port", str(self.port)], cwd=self.sb.root,

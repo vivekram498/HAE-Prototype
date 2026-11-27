@@ -35,11 +35,11 @@ What the prototype does and what it is built with. For how to run it, see the [R
 
 | Feature | What it does | Options | Where |
 |---|---|---|---|
-| Double-click launchers | Find Python 3.9+, build on first run, approve the baseline library, start the web UI and open the browser | Mac `Launch Prototype.command`, Windows `Launch Prototype.bat` | Prototype root |
+| Double-click launchers | Find Python 3.9+, start the web UI and open the browser; a first launch starts empty until ▶ Run Pipeline builds the data | Mac `Launch Prototype.command`, Windows `Launch Prototype.bat` | Prototype root |
 | Launcher (any OS) | Same as the double-click files, from a terminal; reuses a copy that is already running; picks the next free port if 8080 is busy | `--port`, `--no-browser` | `launch_prototype.py` |
-| Live CLI log | The launcher window shows each agent's line during the build, then one line per answer, hand-off, decision, promotion, edit, pipeline run and demo step | – | `launch_prototype.py`, `UI/api.py` |
+| Live CLI log | The launcher window shows one line per answer, hand-off, decision, promotion, edit, pipeline run and demo step | – | `launch_prototype.py`, `UI/api.py` |
 | One command-line entry point | Run, rebuild, test, inspect and ask from a terminal | `--fresh`, `--empty`, `--test`, `--status`, `--search`, `--audience`, `--doc`, `--queue`, `--user`, `--ask`, `--channel`, `--ui`, `--port`, `--api`, `--reset-sources` | `run_prototype.py` |
-| Baseline library | Plays the fictional team through the real governance rules so the channels can answer; leaves curated work in every queue | Runs on first launch and with `--fresh`; skip with `--empty` | `UI/seed.py` |
+| Baseline library | Plays the fictional team through the real governance rules so the channels can answer; leaves curated work in every queue | Runs in ▶ Run Pipeline and with `--fresh`; skip with `--empty` | `UI/seed.py` |
 | Reset sources | Puts every source document edited in the UI back to the shipped version | `--reset-sources` | `UI/sources.py` |
 
 ### 1.2 Pipeline agents (Steps 2–3 of the production design)
@@ -215,6 +215,6 @@ The page talks to the server through these local routes (all JSON unless noted).
 | Taxonomy | 25 intents across 5 knowledge bases, with example questions, keywords and must-read disclaimers (23 of them are used by the sample content) | `Agents/Classify and tag Agent/taxonomy.json` |
 | Golden set | 21 questions with their expected intents | `Agents/Embed and index agent/golden_set.json` |
 | People | 16 fictional users and their roles | `UI/users.json`, `Governance/roster.json` |
-| Generated | Workspaces, the storage layer's databases, review cases, tickets and logs, rebuilt on first launch | `*/workspace/`, `Storage Layer/data/` (not in the repository) |
+| Generated | Workspaces, the storage layer's databases, review cases, tickets and logs, built by ▶ Run Pipeline or `--fresh` | `*/workspace/`, `Storage Layer/data/` (not in the repository) |
 
 All data is fictional. © 2026 Vivek Polisetty. All rights reserved; see [LICENSE](LICENSE).

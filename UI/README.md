@@ -8,9 +8,9 @@ Double-click **Launch Prototype.command** (Mac) or **Launch Prototype.bat** (Win
 python3 ../launch_prototype.py
 ```
 
-The launcher builds the knowledge base on first run, approves the baseline library (below), starts the server on this computer only (127.0.0.1, port 8080 or the next free one) and opens your browser.
+The launcher starts the server on this computer only (127.0.0.1, port 8080 or the next free one) and opens your browser. It builds nothing: a first launch starts empty, and the ▶ Run Pipeline tab (step 1) builds the knowledge base from the raw files and approves the baseline library. `python3 run_prototype.py --fresh` does the same from a terminal.
 
-**The launcher window is the CLI view.** It shows each agent's line as the first build runs, then one line for everything the page sets off: answers and "I don't know" hand-offs, governance decisions (accepted or refused, and why), promotions to serving, tag corrections, source edits, pipeline runs and demo steps. Keep it open while you use the UI, and close it to stop.
+**The launcher window is the CLI view.** It shows one line for everything the page sets off: answers and "I don't know" hand-offs, governance decisions (accepted or refused, and why), promotions to serving, tag corrections, source edits, pipeline runs and demo steps. Keep it open while you use the UI, and close it to stop.
 
 **Browsers:** current Chrome, Edge, Firefox, Safari (14 or later), Opera or Brave. No framework and no newer-only syntax (a test checks every script). Very old browsers get a message instead of a blank page.
 
@@ -43,7 +43,7 @@ The launcher, **Admin › Pipeline › Rebuild from scratch + baseline** and `py
 
 | Tab | Sub-tab | What you can do |
 |---|---|---|
-| **▶ Run Pipeline** (step 1) | | The trigger step: until it has run, every other tab shows a banner saying so. 17 steps from an empty system to answers on every channel, each running the real components with live output: raw files, the seven agents one by one (with a per-file flow table after each), review cases, an answer before and after approval, the team's queues, one answer on seven channels, "I don't know" handed to an advocate, Legal adding a missing disclaimer end to end, guardrails tried for real, and the dashboard. **Watch pipeline progress** runs them in order; you can also step through or rerun one. |
+| **▶ Run Pipeline** (step 1) | | The trigger step: until it has run, every other tab shows a banner saying so. 17 steps from an empty system to answers on every channel, each running the real components with live output: raw files, the seven agents one by one (with a per-file flow table after each), review cases, an answer before and after approval, the team's queues, one answer on seven channels, "I don't know" handed to an advocate, Legal adding a missing disclaimer end to end, guardrails tried for real, and the dashboard. **Start pipeline** runs them in order; you can also step through or rerun one. |
 | **Customer** | Member chat | A chat assistant. Answers show their source, version, approver, confidence and effective date, with feedback buttons. "I don't know" shows related approved topics and the advocate hand-off. The side panel explains why. |
 | | All channels | Ask once and see all seven channel renderings side by side, with a check that they use the same unit and version. |
 | | IVR / voice | A call: what the caller says, the spoken reply, the SSML, and playback with your browser's voice. |
@@ -117,7 +117,7 @@ All comments, verbatim and edits pass the PHI input guard: a member ID, phone nu
 | `static/` | `index.html`, `styles.css`, and `app.js` (core), `customer.js`, `governance.js`, `admin.js`, `demo.js`, `graph.js`: plain JavaScript, no framework. |
 | `workspace/` | Generated: tickets, task status, hand-offs, comments, CLI history and source backups. |
 | `tests/test_ui.py` | Starts the server in a temporary copy of the prototype and drives every endpoint and action type, including tag correction, merge, verbatim, hand-offs, the flow view, the knowledge graph, live jobs, the CLI and the browser-compatibility check (24 tests). |
-| `tests/test_launcher.py` | First launch builds, approves the baseline and serves answers; a second launch reuses it; the Mac and Windows launchers are well-formed (5 tests). |
+| `tests/test_launcher.py` | First launch starts empty (nothing built or approved, chat says "I don't know") and serves the UI; a second launch reuses it; the Mac and Windows launchers are well-formed (5 tests). |
 
 ---
 

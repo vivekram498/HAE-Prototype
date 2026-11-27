@@ -23,7 +23,7 @@ A runnable prototype of the production design (see [Designs and architecture dia
 - [Designs and architecture diagrams](#designs-and-architecture-diagrams)
 - [What's inside](#whats-inside)
 - [How the parts connect](#how-the-parts-connect)
-- [Generated output (safe to delete)](#generated-output-safe-to-delete)
+- [Generated output](#generated-output)
 
 <!-- /contents -->
 
@@ -168,7 +168,7 @@ The web UI is where people make the decisions the agents hold for: reviewers, Le
 
 Each agent reads its input from the storage layer (events on the bus, documents in the previous agent's zone) and publishes its results back. Access is checked twice: by the agent's own guardrails, and by the storage layer's policy.
 
-## Generated output (safe to delete)
+## Generated output
 
 `Agents/*/workspace/`, `Governance/workspace/`, `Governance/ui_feed/`, `Governance/inbox/`, `Answer Engine/workspace/`, `UI/workspace/` and `Storage Layer/data/` are generated. `--fresh` clears them and rebuilds. Everything in the prototype is fictional: no real member, provider or claims data.
 

@@ -4,6 +4,19 @@ Agent 2 / Job 2 (`phi`) from page 2 of the production design: the **Privacy agen
 
 **Nothing to install.** Standard-library Python 3.9 or later. No network calls and no LLM in this prototype.
 
+<!-- contents -->
+**Contents**
+
+- [How it relates to the ingest agent](#how-it-relates-to-the-ingest-agent)
+- [Boundaries](#boundaries)
+- [How it decides](#how-it-decides)
+- [Run it](#run-it)
+- [Result on the sample data](#result-on-the-sample-data)
+- [Workspace (output)](#workspace-output)
+- [Tests](#tests)
+
+<!-- /contents -->
+
 ## How it relates to the ingest agent
 
 It follows the same design as the [Ingest Agent](../Ingest%20Agent/README.md): the same three boundary files enforced in code, the same workspace layout, the same hash-chained audit log, and logs that hold IDs and counts only. The two agents talk only through events and pointers, as the event bus does in Step 3 of the design:

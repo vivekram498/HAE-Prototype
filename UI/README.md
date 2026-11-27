@@ -16,6 +16,18 @@ The launcher builds the knowledge base on first run, approves the baseline libra
 
 Pick who you are with the **Acting as** menu (top right). The 16 people in `users.json` are fictional, and each has the roles from the governance roster. Queues, buttons and permissions follow that choice. In production this would come from single sign-on.
 
+<!-- contents -->
+**Contents**
+
+- [The baseline library](#the-baseline-library)
+- [Tabs](#tabs)
+- [Governance actions](#governance-actions)
+  - [Example round trip (also step 15 of Run Pipeline)](#example-round-trip-also-step-15-of-run-pipeline)
+- [Putting things back](#putting-things-back)
+- [Files](#files)
+
+<!-- /contents -->
+
 ## The baseline library
 
 A clean build has nothing approved, so every channel would say "I don't know". `seed.py` plays the fictional team through the **real** components, so the prototype starts the way a running knowledge base would:

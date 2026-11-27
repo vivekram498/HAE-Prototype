@@ -12,6 +12,16 @@ python3 answer_engine.py evaluate
 
 The web UI ([../UI](../UI/README.md)) uses this engine for every customer channel, for the advocate desktop and for the Admin dashboard.
 
+<!-- contents -->
+**Contents**
+
+- [How an answer is made](#how-an-answer-is-made)
+- [Settings (Admin › Performance)](#settings-admin--performance)
+- [Evaluation (Admin › Dashboard)](#evaluation-admin--dashboard)
+- [Files](#files)
+
+<!-- /contents -->
+
 ## How an answer is made
 
 1. **Scrub the question.** Member IDs, SSNs, dates, phone numbers, emails and "my name is …" are masked before anything else, including the log.

@@ -4,6 +4,17 @@ The governance layer from Step 4 of the production design: **AI prepares the evi
 
 **Nothing to install.** Standard-library Python 3.9 or later. The governance agent makes no network calls and uses no LLM. The case summary is a labelled template built from the agents' evidence.
 
+<!-- contents -->
+**Contents**
+
+- [Where it sits](#where-it-sits)
+- [The jobs it performs](#the-jobs-it-performs)
+- [Run it](#run-it)
+- [For the web UI (to be built later)](#for-the-web-ui-to-be-built-later)
+- [Tests](#tests)
+
+<!-- /contents -->
+
 ## Where it sits
 
 ```

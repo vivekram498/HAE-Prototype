@@ -4,6 +4,15 @@
 
 Click a diagram to open it full size. The SVG versions stay sharp when you zoom in. Both diagrams carry the author credit: under the heading on the production design, and at the bottom right of the solution architecture.
 
+<!-- contents -->
+**Contents**
+
+- [1 · Solution architecture](#1--solution-architecture)
+- [2 · Production design](#2--production-design)
+- [Other files in this folder](#other-files-in-this-folder)
+
+<!-- /contents -->
+
 ## 1 · Solution architecture
 
 One governed source of knowledge, one extractive and cited answer on every channel: sources → triggers → seven-agent DataOps pipeline → governance gates → answer engine → channels.

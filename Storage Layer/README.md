@@ -4,6 +4,17 @@ The data stores from the storage layer on page 2 of the production design, built
 
 Every agent exchanges data **only through this layer**. It publishes its run here, and the next agent reads its input from here. No agent reads another agent's folder.
 
+<!-- contents -->
+**Contents**
+
+- [The stores](#the-stores)
+- [Who may do what](#who-may-do-what)
+- [How an agent uses it](#how-an-agent-uses-it)
+- [Operator command line](#operator-command-line)
+- [Tests](#tests)
+
+<!-- /contents -->
+
 ## The stores
 
 | Design store (page 2) | Here | File |

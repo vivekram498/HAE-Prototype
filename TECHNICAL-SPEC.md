@@ -8,6 +8,27 @@ What the prototype does and what it is built with. For how to run it, see the [R
 
 ---
 
+<!-- contents -->
+**Contents**
+
+- [1 · Features and options](#1--features-and-options)
+  - [1.1 Launch and run](#11-launch-and-run)
+  - [1.2 Pipeline agents (Steps 2–3 of the production design)](#12-pipeline-agents-steps-23-of-the-production-design)
+  - [1.3 Governance (Step 4)](#13-governance-step-4)
+  - [1.4 Answer Engine (Step 5)](#14-answer-engine-step-5)
+  - [1.5 Web UI](#15-web-ui)
+  - [1.6 Security, privacy and compliance controls](#16-security-privacy-and-compliance-controls)
+  - [1.7 Testing](#17-testing)
+- [2 · Tools, models and tech stack](#2--tools-models-and-tech-stack)
+  - [2.1 Back end](#21-back-end)
+  - [2.2 Front end](#22-front-end)
+  - [2.3 Models and algorithms](#23-models-and-algorithms)
+  - [2.4 Tools used to build it](#24-tools-used-to-build-it)
+- [3 · Web API](#3--web-api)
+- [4 · Data](#4--data)
+
+<!-- /contents -->
+
 ## 1 · Features and options
 
 ### 1.1 Launch and run

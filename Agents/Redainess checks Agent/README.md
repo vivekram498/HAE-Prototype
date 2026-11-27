@@ -4,6 +4,19 @@ Agent 6 / Job 6 (`readiness`) from page 2 of the production design: **Only curre
 
 **Nothing to install.** Standard-library Python 3.9 or later. No network calls and no LLM: each model named in the design has a deterministic stand-in (see [skills.md](skills.md)).
 
+<!-- contents -->
+**Contents**
+
+- [Where it sits](#where-it-sits)
+- [What it does](#what-it-does)
+- [Boundaries](#boundaries)
+- [Run it](#run-it)
+- [Result on the sample data](#result-on-the-sample-data)
+- [Workspace (output)](#workspace-output)
+- [Tests](#tests)
+
+<!-- /contents -->
+
 ## Where it sits
 
 ```

@@ -1,24 +1,35 @@
 # Knowledge and Search / Answer Engine · Prototype
 
-A runnable prototype of the production design (see [Designs and architecture diagrams](#designs-and-architecture-diagrams) below). It has made-up source documents, the seven pipeline agents (Steps 2 and 3), governance (Step 4), the Answer Engine (Step 5), the storage layer they all share, and a web UI for customers, reviewers and admins.
+A runnable prototype of the production design (see [Designs and architecture diagrams](#designs-and-architecture-diagrams)). It has made-up source documents, the seven pipeline agents (Steps 2 and 3), governance (Step 4), the Answer Engine (Step 5), the storage layer they all share, and a web UI for customers, reviewers and admins.
 
-**[Technical specification](TECHNICAL-SPEC.md):** every feature and option in tables, and the tools, models and tech stack behind the back end and front end.
+**Documents in this repository**
 
-## Designs and architecture diagrams
+| Document | What it covers |
+|---|---|
+| [README](README.md) (this page) | Download, prerequisites, how to launch, how to test step by step, the designs, and what's inside |
+| [Technical specification](TECHNICAL-SPEC.md) | Every feature and option in tables, and the tools, models and tech stack behind the back end and front end |
+| [Designs, roadmaps and tradeoffs](Designs,%20Roadmaps,%20tradeoffs%20presentation/README.md) | The architecture diagrams, the interactive architecture page and the presentation |
+| [Web UI](UI/README.md) | Every tab, the governance actions and the files behind the page |
+| [Notice](NOTICE.md) · [License](LICENSE) | Authorship, and what others may do with this work |
 
-[![Solution architecture](Designs,%20Roadmaps,%20tradeoffs%20presentation/images/1-solution-architecture.png)](Designs,%20Roadmaps,%20tradeoffs%20presentation/)
+<!-- contents -->
+**Contents**
 
-The architecture, roadmap and tradeoffs are in the **[Designs, Roadmaps, tradeoffs presentation](Designs,%20Roadmaps,%20tradeoffs%20presentation/)** folder: the two architecture diagrams (solution architecture and production design) as PNG and SVG, the interactive architecture page, and the presentation (problem brief, service design, prototype, roadmap, tradeoffs). All are view-only formats.
+- [Download](#download)
+  - [Prerequisites](#prerequisites)
+- [Start here: double-click](#start-here-double-click)
+- [How to test the prototype, step by step](#how-to-test-the-prototype-step-by-step)
+- [Run it from a terminal](#run-it-from-a-terminal)
+- [Designs and architecture diagrams](#designs-and-architecture-diagrams)
+- [What's inside](#whats-inside)
+- [How the parts connect](#how-the-parts-connect)
+- [Generated output (safe to delete)](#generated-output-safe-to-delete)
 
-**How to view the architecture diagrams**
-
-- **Right here on GitHub (quickest):** open the [Designs, Roadmaps, tradeoffs presentation](Designs,%20Roadmaps,%20tradeoffs%20presentation/) folder. Its page shows both diagrams. Click one to see it full size, or open the SVG version to zoom in without blur: [solution architecture](Designs,%20Roadmaps,%20tradeoffs%20presentation/images/1-solution-architecture.svg) · [production design](Designs,%20Roadmaps,%20tradeoffs%20presentation/images/2-production-design.svg).
-- **Interactive page, with tabs and zoom:** download the repository (below), open the folder and double-click `Solution and production Architecture.html`. It opens in your browser with no internet needed. GitHub itself shows HTML files as code, not as a page, so this one has to be opened from your computer.
-- **The presentation:** `Design Roadmap tradeoffs.pptx` in the same folder opens in PowerPoint, Keynote or Google Slides.
+<!-- /contents -->
 
 ## Download
 
-**[⬇ Download the prototype (zip)](https://github.com/vivekram498/HAE-Prototype/archive/refs/heads/main.zip)**, or on GitHub click **Code › Download ZIP**. Unzip it anywhere (it unzips as `HAE-Prototype-main`), then follow "Start here" below. The download has no generated data: the first launch builds it, in about 15 seconds.
+**[⬇ Download the prototype (zip)](https://github.com/vivekram498/HAE-Prototype/archive/refs/heads/main.zip)**, or on GitHub click **Code › Download ZIP**. Unzip it anywhere (it unzips as `HAE-Prototype-main`), then follow [Start here: double-click](#start-here-double-click) below. The download has no generated data: the first launch builds it, in about 15 seconds.
 
 With git: `git clone https://github.com/vivekram498/HAE-Prototype.git`
 
@@ -112,6 +123,18 @@ python3 run_prototype.py --test
 - `--test` runs every test suite: the storage layer, seven agents, governance, Answer Engine, web UI and launchers, 227 tests.
 - `--reset-sources` undoes source edits made in the UI. Run `--fresh` after it.
 - `--queue --user U-KR1` shows a reviewer's governance queue in the terminal.
+
+## Designs and architecture diagrams
+
+[![Solution architecture](Designs,%20Roadmaps,%20tradeoffs%20presentation/images/1-solution-architecture.png)](Designs,%20Roadmaps,%20tradeoffs%20presentation/)
+
+The architecture, roadmap and tradeoffs are in the **[Designs, Roadmaps, tradeoffs presentation](Designs,%20Roadmaps,%20tradeoffs%20presentation/)** folder: the two architecture diagrams (solution architecture and production design) as PNG and SVG, the interactive architecture page, and the presentation (problem brief, service design, prototype, roadmap, tradeoffs). All are view-only formats.
+
+**How to view the architecture diagrams**
+
+- **Right here on GitHub (quickest):** open the [Designs, Roadmaps, tradeoffs presentation](Designs,%20Roadmaps,%20tradeoffs%20presentation/) folder. Its page shows both diagrams. Click one to see it full size, or open the SVG version to zoom in without blur: [solution architecture](Designs,%20Roadmaps,%20tradeoffs%20presentation/images/1-solution-architecture.svg) · [production design](Designs,%20Roadmaps,%20tradeoffs%20presentation/images/2-production-design.svg).
+- **Interactive page, with tabs and zoom:** download the repository ([above](#download)), open the folder and double-click `Solution and production Architecture.html`. It opens in your browser with no internet needed. GitHub itself shows HTML files as code, not as a page, so this one has to be opened from your computer.
+- **The presentation:** `Design Roadmap tradeoffs.pptx` in the same folder opens in PowerPoint, Keynote or Google Slides.
 
 ## What's inside
 

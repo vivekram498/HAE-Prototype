@@ -2,6 +2,15 @@
 
 Seven agents, one per pipeline job, plus an orchestrator that runs them in order. **Nothing to install:** standard-library Python 3.9 or later. No network calls and no LLM: wherever the design names a model, each agent uses a deterministic stand-in, listed in its `skills.md`.
 
+<!-- contents -->
+**Contents**
+
+- [How they relate](#how-they-relate)
+- [Run the whole pipeline](#run-the-whole-pipeline)
+- [Result on the sample data (fresh run)](#result-on-the-sample-data-fresh-run)
+
+<!-- /contents -->
+
 ## How they relate
 
 ```

@@ -4,6 +4,17 @@ Made-up source content for **Sample Health Plan** (fictional), arranged the way 
 
 > **Everything here is fictional.** Names, member IDs (`SMP-…`), dates of birth, phone numbers (555-01xx) and SSNs (000-…) are invented. The organisation, plans and URLs (`*.example.com`) do not exist. Do not add real member, provider or claims data.
 
+<!-- contents -->
+**Contents**
+
+- [Plans, states and dates](#plans-states-and-dates)
+- [What's in each folder](#whats-in-each-folder)
+- [Scenarios built into the data](#scenarios-built-into-the-data)
+- [Key cross-source stories](#key-cross-source-stories)
+- [Regenerating](#regenerating)
+
+<!-- /contents -->
+
 ## Plans, states and dates
 
 | Code | Plan | States |

@@ -8,6 +8,17 @@ Agent 1 / Job 1 (`ingest`) from page 2 of the production design. It reads Servic
 
 **Nothing to install.** Standard-library Python 3.9 or later. No network calls and no LLM: ingestion runs before the PHI scrub, so no model may see the text yet.
 
+<!-- contents -->
+**Contents**
+
+- [Boundaries](#boundaries)
+- [Run it](#run-it)
+- [What it does with each item](#what-it-does-with-each-item)
+- [Workspace (output)](#workspace-output)
+- [Tests](#tests)
+
+<!-- /contents -->
+
 ## Boundaries
 
 The agent loads three files at start-up and **refuses to run** if any is missing or its JSON policy block is invalid. Every read, write, skill call and log record is checked against them in code (`ingestlib/boundary.py`).

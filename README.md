@@ -2,6 +2,8 @@
 
 A runnable prototype of the production design (see [Designs and architecture diagrams](#designs-and-architecture-diagrams) below). It has made-up source documents, the seven pipeline agents (Steps 2 and 3), governance (Step 4), the Answer Engine (Step 5), the storage layer they all share, and a web UI for customers, reviewers and admins.
 
+**[Technical specification](TECHNICAL-SPEC.md):** every feature and option in tables, and the tools, models and tech stack behind the back end and front end.
+
 ## Designs and architecture diagrams
 
 [![Solution architecture](Designs,%20Roadmaps,%20tradeoffs%20presentation/images/1-solution-architecture.png)](Designs,%20Roadmaps,%20tradeoffs%20presentation/)
